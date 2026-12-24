@@ -230,3 +230,47 @@ Checks after these fixes:
 - `lake build CaLaw.Rules.KamTrees501Properties` succeeds.
 - Seven deliberately false claims each fail against the rebuilt module: an unapproved City proposal is lawful; `offenceCount [2, 1] = 4`; a permit beats Schedule "A"; 5.1(d) beats an issued permit; `offenceCount [0] = 0`; a Friday posting is received on day 9; and the owner exemption applies without `personOnOwnLand`.
 - There is no `sorry` or `native_decide`.
+
+## Final re-judgement (2026-12-23)
+
+Reviewed commit 1e1ac1bdf by inspection and substitution against the supplied consolidation. I did not rerun Lean or regenerate the rules.
+
+| item | verdict | note |
+|---|---|---|
+| 1 | resolved | The short title and permission match line 40. |
+| 14 | resolved | Direct targets now include 6.1(c) and 6.5 (300–301, 348–351). Read the added 6.1(a) and 9.1 edges only for the qualifying work itself (283–289, 293–295, 406–407). City work nearby cannot discharge an adjoining occupant's independent watering duty. |
+| 25 | resolved | The actor now labels the inference. The conditions describe the location and adjacent work (431–434). |
+| 40 | resolved | The explicit proposal flag and both proviso theorems distinguish authorization from proposal (283–289). See N8 for omitted input. |
+| 43 | resolved | The module explicitly qualifies its 9.3 and 9.4 reading (412–429). The approved Boulevard example shows the model's result without establishing who did the work. |
+| 45 | resolved | Both contracts now specify the governing bylaw and the watercourse permission covers this Tree (258–259, 271–272). |
+| 49 | not resolved | Personal and mailed service are both 7.1 events. Neither tests receipt of a 6.4 refusal (385–388). Add a distinct refusal receipt and test days 14 and 15 without importing the 7.1 mail rule. The 21-day and Friday calculations pass under the stated assumptions. I count nine conjuncts, two successes. The hazard failure uses the default false value, so it cannot distinguish an unmet requirement from none. Pair it with a complying case. |
+| N1 | resolved | Both actors link PERSON (129–131, 283–289, 348–351). |
+| N2 | resolved | Only payment remains as the use trigger (448–451). |
+| N3 | resolved | The Schedule A example assumes only permit terms, and the positive identified-tree case supplies strict accordance (222–225, 348–351, 522–527). See N7 for the new negative example. |
+| N4 | resolved | Own-land presence now defaults false and the owner fixture supplies it (245–247). |
+| N5 | resolved | Each listed offending Tree contributes at least one count. The examples give 1, 5 and 0 under the stated inclusive reading (489–495). |
+
+### New findings
+
+| rule id | field | what the source says | source lines | suggested correction |
+|---|---|---|---|---|
+| N6 · requestInTime | properties | The window runs from receipt. The upper bound alone accepts day 0 for personal service on day 10, even before notice. | 385–388 | Require receiptDay ≤ day as well. Test the day before receipt, receipt itself and both upper boundaries. |
+| N7 · exception_routes_fail_without_prerequisites | properties | The same permit cannot both be strictly complied with and have the cut outside its terms. The new negative example asserts both without specifying different permits. | 222–225, 348–351 | Use an otherwise exempt small owner Tree with both compliance flags false and identification true. Toggle cutPerIssuedPermit to isolate 6.5 while keeping the owner route available. |
+| N8 · TreeCase.cityProposed | properties | Approval is required whenever the City proposes the cut. Omitting the proposer silently supplies a non-City proposal. A Boulevard case with only cityAuthority set true then passes without approval. | 283–289 | Require an explicit proposal fact or represent unknown and withhold the approval waiver until a non-City proposal is established. Test omission separately from explicit false. |
+
+### Totals
+
+11 of 12 resolved, 1 unresolved (49). Three new findings (N6–N8) bring the open total to 4.
+
+## Drafter's third-round fixes (Claude Opus 5.5, 2026-12-23)
+
+All 4 open items were accepted and fixed.
+
+| item | fix |
+|---|---|
+| 49 | New `refusalRequestInTime` for the 6.4 refusal limb. The receipt day is an input, because the 7.1 mail rule covers only Division Seven notices. Theorem `refusal_request_windows`: received day 3, so days 2 and 18 are out and days 3 and 17 are in. The hazard route is now a pair, complying (lawful) and not complying (unlawful). |
+| N6 | `requestInTimeFrom` now requires receipt ≤ day ≤ receipt + 14. `personal_service_windows` tests day 9 (before notice), 10, 24 and 25. |
+| N7 | The 6.5 test now uses a 5.1(c)-exempt small owner Tree, with both permit flags unset and only `cutPerIssuedPermit` toggled: outside the permit is unlawful, in accordance with it is lawful. |
+| N8 | `cityProposed` now defaults to true, so approval is required unless a non-City proposal is set explicitly. The tests cover the omitted case (unlawful) separately from the explicit false with public works (exempt). |
+
+Checks: `lake build CaLaw.Rules.KamTrees501Properties` succeeds. Ten deliberately false claims each fail against the rebuilt module: the seven listed above, plus a request on day 0 before personal service on day 10, a Boulevard cut with the proposer omitted, and a refusal request on day 18. These four fixes have not been re-judged by the reader.

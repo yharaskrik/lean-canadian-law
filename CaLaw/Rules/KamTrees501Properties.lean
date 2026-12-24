@@ -112,8 +112,10 @@ structure TreeCase where
       in accordance with this bylaw. -/
   hazardRemovalUnderBylaw : Bool := false
   /-- 5.2 proviso: the City itself proposes the work (as opposed to work merely
-      carried out under City authority on someone else's proposal). -/
-  cityProposed : Bool := false
+      carried out under City authority on someone else's proposal). Defaults
+      to true, so the approval requirement applies unless a non-City proposal
+      is established explicitly. -/
+  cityProposed : Bool := true
   /-- 5.2 proviso: the Director first reviewed and approved the proposed work. -/
   directorApproved : Bool := false
   deriving Repr
@@ -409,15 +411,32 @@ def receiptDay : Service → Nat
 /-- 7.1: last day for the owner to have the Hazardous Tree Cut Down. -/
 def removalDeadline (s : Service) : Nat := receiptDay s + 21
 
-/-- 8.2(a): whether a reconsideration request submitted on `day` is in time
-    (14 days from the owner's receipt of the 7.1 notice). This says nothing
-    about the rest of 8.2 (writing, Corporate Officer, 8.2(b) particulars). -/
-def requestInTime (s : Service) (day : Nat) : Bool := decide (day ≤ receiptDay s + 14)
+/-- 8.2(a): a request submitted on `day` is in time if it falls on or after
+    the receipt day and within 14 days of it. This says nothing about the
+    rest of 8.2 (writing, Corporate Officer, 8.2(b) particulars). -/
+def requestInTimeFrom (receipt day : Nat) : Bool := decide (receipt ≤ day ∧ day ≤ receipt + 14)
 
-/-- Personal service on day 0: removal by day 21, request by day 14, not 15. -/
+/-- 8.2(a), first limb: 14 days from the owner's receipt of the 7.1 notice. -/
+def requestInTime (s : Service) (day : Nat) : Bool := requestInTimeFrom (receiptDay s) day
+
+/-- 8.2(a), second limb: 14 days from receiving notice that the Director is
+    refusing a permit under 6.4. The bylaw sets no deemed-receipt rule for
+    this notice (the 7.1 mail rule covers only Division Seven notices), so
+    the receipt day is an input. -/
+def refusalRequestInTime (refusalReceivedDay day : Nat) : Bool := requestInTimeFrom refusalReceivedDay day
+
+/-- Personal service on day 10: removal by day 31; a request is in time from
+    day 10 to day 24, not on day 9 (before notice) or day 25. -/
 theorem personal_service_windows :
-    removalDeadline (.personal 0) = 21 ∧
-    requestInTime (.personal 0) 14 = true ∧ requestInTime (.personal 0) 15 = false := by decide
+    removalDeadline (.personal 10) = 31 ∧
+    requestInTime (.personal 10) 9 = false ∧ requestInTime (.personal 10) 10 = true ∧
+    requestInTime (.personal 10) 24 = true ∧ requestInTime (.personal 10) 25 = false := by decide
+
+/-- A 6.4 refusal notice received on day 3: a request is in time from day 3
+    to day 17, not on day 2 or day 18. -/
+theorem refusal_request_windows :
+    refusalRequestInTime 3 2 = false ∧ refusalRequestInTime 3 3 = true ∧
+    refusalRequestInTime 3 17 = true ∧ refusalRequestInTime 3 18 = false := by decide
 
 /-- Mailed on a Friday (day 4): deemed received the next Friday (day 11),
     skipping the weekend; request by day 25, not 26; removal by day 32. -/
@@ -480,12 +499,20 @@ theorem exception_routes_fail_without_prerequisites :
     -- construction: Schedule "A" still forbids the cut (and so 4.1(ii)'s
     -- "provisions of this bylaw" limb fails)
     cuttingLawful { ownerCase 1000 500 with land := .otherCity, adjacentActivity := true, permitCompliedWithTerms := true } = false ∧
-    -- a Division Seven requirement that the Person is not complying with
+    -- on someone else's land, complying with a Division Seven requirement: lawful
+    cuttingLawful { ownerCase 1000 500 with land := .otherPrivate, complyingWithHazardRequirement := true } = true ∧
+    -- the same case not complying with it: unlawful
     cuttingLawful { ownerCase 1000 500 with land := .otherPrivate, complyingWithHazardRequirement := false } = false ∧
-    -- an identified Tree cut outside the issued permit's terms
-    cuttingLawful { ownerCase 1000 500 with identifiedInIssuedPermit := true, cutPerIssuedPermit := false, permitCompliedWithTerms := true } = false ∧
-    -- the same Tree cut in accordance with the permit and its terms: lawful
-    cuttingLawful { ownerCase 1000 500 with identifiedInIssuedPermit := true, cutPerIssuedPermit := true, permitCompliedWithTerms := true } = true ∧
+    -- a small owner Tree (5.1(c) exempt), identified in an issued permit, cut
+    -- outside it: 6.5 makes it unlawful despite the exemption
+    cuttingLawful { ownerCase 499 99 with identifiedInIssuedPermit := true, cutPerIssuedPermit := false } = false ∧
+    -- the same Tree cut in accordance with the permit: the exemption applies
+    cuttingLawful { ownerCase 499 99 with identifiedInIssuedPermit := true, cutPerIssuedPermit := true } = true ∧
+    -- City authority on a Boulevard with the proposer left unstated: approval
+    -- is still required
+    cuttingLawful { ownerCase 1000 500 with land := .boulevard, cityAuthority := true } = false ∧
+    -- explicitly not a City proposal, public works: exempt without approval
+    cuttingLawful { ownerCase 1000 500 with land := .boulevard, cityAuthority := true, cityProposed := false, publicWorks := true } = true ∧
     -- a City-proposed cut on City Lands without Director approval
     cuttingLawful { ownerCase 1000 500 with land := .otherCity, cityAuthority := true, cityProposed := true } = false := by
   decide
