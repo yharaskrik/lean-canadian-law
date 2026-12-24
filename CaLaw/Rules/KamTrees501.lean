@@ -14,6 +14,21 @@ open CaLaw.Rules
 def sectionLabels : List String := ["1", "2", "3", "1.1", "1.2", "1.3", "1.4", "1.5", "2.1", "3.1", "4.1", "4.2", "4.3", "5.1", "5.2", "6.1", "6.2", "6.3", "6.4", "6.5", "7.1", "7.2", "8.1", "8.2", "8.3", "8.4", "8.5", "9.1", "9.2", "9.3", "9.4", "9.5", "10.1", "11.1", "12.1", "12.2", "12.3", "12.4", "12.5", "SchA"]
 def definitionIds : List String := ["K501-2", "K501-1.1", "K501-1.2", "K501-1.4", "K501-1.5", "K501-2.1-ACTUAL-COST", "K501-2.1-APPROVING-OFFICER", "K501-2.1-BOULEVARD", "K501-2.1-CERTIFIED-ARBORIST", "K501-2.1-CITY", "K501-2.1-CITY-COUNCIL", "K501-2.1-CITY-LANDS", "K501-2.1-CUT-DOWN", "K501-2.1-DIRECTOR", "K501-2.1-HAZARDOUS-TREE", "K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-REPLACEMENT-COST-AMOUNT", "K501-2.1-REPLACEMENT-TREES", "K501-2.1-TREE", "K501-2.1-TREE-CUTTING-PERMIT", "K501-2.1-TREE-DAMAGING-ACTIVITY", "K501-2.1-TREE-PROTECTION-ZONE", "K501-2.1-TREE-RISK-ASSESSOR", "K501-7.1-B", "K501-7.1-C", "K501-12.3", "K501-12.4", "K501-SchA-DRIP-LINE", "K501-SchA-DBH"]
 
+def rule_K501_1 : Rule :=
+  { id := "K501-1",
+    provision := "1",
+    sectionLabel := "1",
+    kind := .permission,
+    actor := "any Person",
+    statement := "This bylaw may be cited as the \"Tree Protection Bylaw No. 50-1, 2017.\"",
+    conditions := [],
+    overrides := [
+    ],
+    quote := "This bylaw may be cited as the “Tree Protection Bylaw No. 50-1, 2017.”",
+    formula := none,
+    amounts := [],
+    defLinks := ["K501-2.1-PERSON"] }
+
 def rule_K501_2 : Rule :=
   { id := "K501-2",
     provision := "2",
@@ -661,11 +676,15 @@ def rule_K501_5_2_A : Rule :=
       { kind := .exception, target := "SchA(13)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
       { kind := .exception, target := "SchA(14)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
       { kind := .exception, target := "SchA(15)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
+      { kind := .exception, target := "6.1(a)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
+      { kind := .exception, target := "6.1(c)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
+      { kind := .exception, target := "6.5", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
+      { kind := .exception, target := "9.1", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
     ],
     quote := "The provisions of this bylaw shall not apply to work carried out by or under the authority of the City on City Lands",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-CITY", "K501-2.1-CITY-LANDS", "K501-2.1-CUT-DOWN", "K501-2.1-HAZARDOUS-TREE", "K501-2.1-TREE", "K501-2.1-TREE-DAMAGING-ACTIVITY", "K501-2.1-DIRECTOR"] }
+    defLinks := ["K501-2.1-CITY", "K501-2.1-CITY-LANDS", "K501-2.1-CUT-DOWN", "K501-2.1-HAZARDOUS-TREE", "K501-2.1-TREE", "K501-2.1-TREE-DAMAGING-ACTIVITY", "K501-2.1-DIRECTOR", "K501-2.1-PERSON"] }
 
 def rule_K501_5_2_B : Rule :=
   { id := "K501-5.2-B",
@@ -817,7 +836,7 @@ def rule_K501_6_5 : Rule :=
     quote := "may only be Cut Down strictly in accordance with the Tree Cutting Permit",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-DIRECTOR", "K501-2.1-TREE-CUTTING-PERMIT", "K501-2.1-TREE", "K501-2.1-CUT-DOWN", "K501-2.1-TREE-DAMAGING-ACTIVITY"] }
+    defLinks := ["K501-2.1-DIRECTOR", "K501-2.1-TREE-CUTTING-PERMIT", "K501-2.1-TREE", "K501-2.1-CUT-DOWN", "K501-2.1-TREE-DAMAGING-ACTIVITY", "K501-2.1-PERSON"] }
 
 def rule_K501_7_1_A : Rule :=
   { id := "K501-7.1-A",
@@ -1114,9 +1133,9 @@ def rule_K501_9_5 : Rule :=
     provision := "9.5",
     sectionLabel := "9.5",
     kind := .duty,
-    actor := "a Person carrying out work on Private Lands adjoining a Boulevard or City Lands",
+    actor := "a Person undertaking excavation or construction on the adjacent Private Lands (inferred; the section is passive, and Schedule \"A\" places the protection measures on the Person undertaking construction)",
     statement := "Trees on a Boulevard or other City Lands that are near, or may be affected by, excavation or construction of a building, structure, street or utility works on adjacent Private Lands must be protected under the Tree Protection Guidelines in Schedule \"A\".",
-    conditions := ["The Tree is located on a Boulevard or otherwise on City Lands.", "The Tree is near to, or may be affected by, excavation or construction of a building, structure, street or utility works occurring on adjacent Private Lands.", "The section is in the passive voice; the bearer of the duty is read from Schedule \"A\", which places the protection measures on the Person undertaking construction."],
+    conditions := ["The Tree is located on a Boulevard or otherwise on City Lands.", "The Tree is near to, or may be affected by, excavation or construction of a building, structure, street or utility works occurring on adjacent Private Lands."],
     overrides := [
     ],
     quote := "shall be protected in accordance with the Tree Protection Guidelines as set out in Schedule “A”.",
@@ -1161,7 +1180,7 @@ def rule_K501_10_1_b_USE : Rule :=
     kind := .duty,
     actor := "the City",
     statement := "The City must use a Replacement Cost Amount paid under 10.1(b) to plant and maintain Replacement Trees on the City Lands affected.",
-    conditions := ["A Replacement Cost Amount has been paid to the City under 10.1(b).", "Read as a duty from \"to be used by the City\"; the text has no \"shall\"."],
+    conditions := ["A Replacement Cost Amount has been paid to the City under 10.1(b)."],
     overrides := [
     ],
     quote := "to be used by the City to plant and maintain Replacement Trees on the City Lands affected.",
@@ -1517,7 +1536,7 @@ def rule_K501_SchA_15 : Rule :=
     amounts := [],
     defLinks := ["K501-2.1-TREE"] }
 
-def rules : List Rule := [rule_K501_2, rule_K501_1_1, rule_K501_1_2, rule_K501_1_3, rule_K501_1_4, rule_K501_1_5, rule_K501_2_1_ACTUAL_COST, rule_K501_2_1_APPROVING_OFFICER, rule_K501_2_1_BOULEVARD, rule_K501_2_1_CERTIFIED_ARBORIST, rule_K501_2_1_CITY, rule_K501_2_1_CITY_COUNCIL, rule_K501_2_1_CITY_LANDS, rule_K501_2_1_CUT_DOWN, rule_K501_2_1_DIRECTOR, rule_K501_2_1_HAZARDOUS_TREE, rule_K501_2_1_PERSON, rule_K501_2_1_PRIVATE_LANDS, rule_K501_2_1_REPLACEMENT_COST_AMOUNT, rule_K501_2_1_REPLACEMENT_TREES, rule_K501_2_1_TREE, rule_K501_2_1_TREE_CUTTING_PERMIT, rule_K501_2_1_TREE_DAMAGING_ACTIVITY, rule_K501_2_1_TREE_PROTECTION_ZONE, rule_K501_2_1_TREE_RISK_ASSESSOR, rule_K501_3_1, rule_K501_4_1_a, rule_K501_4_1_b, rule_K501_4_2, rule_K501_4_3, rule_K501_5_1_a, rule_K501_5_1_b, rule_K501_5_1_c, rule_K501_5_1_d, rule_K501_5_1_e, rule_K501_5_1_f, rule_K501_5_1_g, rule_K501_5_1_h, rule_K501_5_2_A, rule_K501_5_2_B, rule_K501_6_1_a, rule_K501_6_1_b, rule_K501_6_1_c, rule_K501_6_2, rule_K501_6_3_a, rule_K501_6_3_b, rule_K501_6_3_c, rule_K501_6_4, rule_K501_6_5, rule_K501_7_1_A, rule_K501_7_1_B, rule_K501_7_1_C, rule_K501_7_2, rule_K501_8_1, rule_K501_8_2_a, rule_K501_8_2_b, rule_K501_8_3, rule_K501_8_4_A, rule_K501_8_4_B, rule_K501_8_5, rule_K501_9_1, rule_K501_9_2, rule_K501_9_3_A, rule_K501_9_3_B, rule_K501_9_4_A, rule_K501_9_4_B, rule_K501_9_4_C, rule_K501_9_4_D, rule_K501_9_5, rule_K501_10_1_a, rule_K501_10_1_b, rule_K501_10_1_b_USE, rule_K501_11_1, rule_K501_12_1, rule_K501_12_2, rule_K501_12_3, rule_K501_12_4, rule_K501_12_5, rule_K501_SchA_DRIP_LINE, rule_K501_SchA_DBH, rule_K501_SchA_1, rule_K501_SchA_2, rule_K501_SchA_3, rule_K501_SchA_4, rule_K501_SchA_5, rule_K501_SchA_6, rule_K501_SchA_7, rule_K501_SchA_8, rule_K501_SchA_9, rule_K501_SchA_10, rule_K501_SchA_11, rule_K501_SchA_12, rule_K501_SchA_13, rule_K501_SchA_14, rule_K501_SchA_15]
+def rules : List Rule := [rule_K501_1, rule_K501_2, rule_K501_1_1, rule_K501_1_2, rule_K501_1_3, rule_K501_1_4, rule_K501_1_5, rule_K501_2_1_ACTUAL_COST, rule_K501_2_1_APPROVING_OFFICER, rule_K501_2_1_BOULEVARD, rule_K501_2_1_CERTIFIED_ARBORIST, rule_K501_2_1_CITY, rule_K501_2_1_CITY_COUNCIL, rule_K501_2_1_CITY_LANDS, rule_K501_2_1_CUT_DOWN, rule_K501_2_1_DIRECTOR, rule_K501_2_1_HAZARDOUS_TREE, rule_K501_2_1_PERSON, rule_K501_2_1_PRIVATE_LANDS, rule_K501_2_1_REPLACEMENT_COST_AMOUNT, rule_K501_2_1_REPLACEMENT_TREES, rule_K501_2_1_TREE, rule_K501_2_1_TREE_CUTTING_PERMIT, rule_K501_2_1_TREE_DAMAGING_ACTIVITY, rule_K501_2_1_TREE_PROTECTION_ZONE, rule_K501_2_1_TREE_RISK_ASSESSOR, rule_K501_3_1, rule_K501_4_1_a, rule_K501_4_1_b, rule_K501_4_2, rule_K501_4_3, rule_K501_5_1_a, rule_K501_5_1_b, rule_K501_5_1_c, rule_K501_5_1_d, rule_K501_5_1_e, rule_K501_5_1_f, rule_K501_5_1_g, rule_K501_5_1_h, rule_K501_5_2_A, rule_K501_5_2_B, rule_K501_6_1_a, rule_K501_6_1_b, rule_K501_6_1_c, rule_K501_6_2, rule_K501_6_3_a, rule_K501_6_3_b, rule_K501_6_3_c, rule_K501_6_4, rule_K501_6_5, rule_K501_7_1_A, rule_K501_7_1_B, rule_K501_7_1_C, rule_K501_7_2, rule_K501_8_1, rule_K501_8_2_a, rule_K501_8_2_b, rule_K501_8_3, rule_K501_8_4_A, rule_K501_8_4_B, rule_K501_8_5, rule_K501_9_1, rule_K501_9_2, rule_K501_9_3_A, rule_K501_9_3_B, rule_K501_9_4_A, rule_K501_9_4_B, rule_K501_9_4_C, rule_K501_9_4_D, rule_K501_9_5, rule_K501_10_1_a, rule_K501_10_1_b, rule_K501_10_1_b_USE, rule_K501_11_1, rule_K501_12_1, rule_K501_12_2, rule_K501_12_3, rule_K501_12_4, rule_K501_12_5, rule_K501_SchA_DRIP_LINE, rule_K501_SchA_DBH, rule_K501_SchA_1, rule_K501_SchA_2, rule_K501_SchA_3, rule_K501_SchA_4, rule_K501_SchA_5, rule_K501_SchA_6, rule_K501_SchA_7, rule_K501_SchA_8, rule_K501_SchA_9, rule_K501_SchA_10, rule_K501_SchA_11, rule_K501_SchA_12, rule_K501_SchA_13, rule_K501_SchA_14, rule_K501_SchA_15]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide

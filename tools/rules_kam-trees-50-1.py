@@ -70,10 +70,12 @@ EX41_NOTE = ('Section 5.1 takes the listed trees out of both Section 4.1 prohibi
              'on their own Private Lands only. It does not reach Section 9.2 or Schedule "A".')
 
 DATA = [
-    # Enacting clauses. Sections 1 (citation) and 3 (division list) are left out by
-    # scope decision: neither imposes, permits or changes anything. The repeal in
-    # section 2 is carried as kind definition by convention (the rule shape has no
-    # repeal kind).
+    # Enacting clauses. Section 3 (division list) is left out: it is an index and
+    # neither imposes, permits nor changes anything. The repeal in section 2 is
+    # carried as kind definition by convention (the rule shape has no repeal kind).
+    R('K501-1', '1', 'permission', 'any Person',
+      'This bylaw may be cited as the "Tree Protection Bylaw No. 50-1, 2017."',
+      'This bylaw may be cited as the “Tree Protection Bylaw No. 50-1, 2017.”', d=(PERSON,)),
     R('K501-2', '2', 'definition', 'the bylaw',
       'Tree Protection Bylaw No. 24-35, 1998, and all its amendments are repealed.',
       'City of Kamloops Tree Protection Bylaw No. 24-35, 1998, and all amendments thereto, are hereby repealed.'),
@@ -253,7 +255,7 @@ DATA = [
          *[('exception', t, 'The provisions of this bylaw shall not apply', '') for t in (
              '9.5', '10.1(a)', '10.1(b)', '11.1', '12.1')],
          *[('exception', f'SchA({n})', 'The provisions of this bylaw shall not apply', '') for n in range(1, 16)]),
-      d=(CITY, CL, CUT, HAZ, TREE, TDA, DIR)),
+      d=(CITY, CL, CUT, HAZ, TREE, TDA, DIR, PERSON)),
     R('K501-5.2-B', '5.2', 'applicationGate', 'the Director (review and approval); the City as proposer',
       'Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the proposed work must first be reviewed and approved by the Director. The section 5.2 exemption reaches that work only after this review and approval. The text does not say that approval must be given.',
       'whenever it is proposed by the City to Cut Down a Tree or carry out a Tree-damaging Activity, the proposed work shall first be reviewed and approved by the Director',
@@ -300,7 +302,7 @@ DATA = [
     R('K501-6.5', '6.5', 'prohibition', 'any Person',
       'Where a Tree Cutting Permit is issued, the Trees it identifies may be Cut Down, and any Tree-damaging Activity undertaken, only strictly in accordance with the permit.',
       'may only be Cut Down strictly in accordance with the Tree Cutting Permit',
-      c=('The Director has issued a Tree Cutting Permit.',), d=(DIR, TCP, TREE, CUT, TDA)),
+      c=('The Director has issued a Tree Cutting Permit.',), d=(DIR, TCP, TREE, CUT, TDA, PERSON)),
     # Division Seven - Removal of Hazardous Trees
     R('K501-7.1-A', '7.1', 'duty', 'the Director',
       'If the Director determines a Tree on Private Lands is a Hazardous Tree, the Director must forthwith notify the owner in writing of that condition and require the owner to have the Hazardous Tree Cut Down, or a portion of it removed, within 21 days from the date of delivery of the notice.',
@@ -388,12 +390,11 @@ DATA = [
       'The City bears the cost of a survey it obtains under 9.4.',
       'the City will bear the cost of such survey.',
       c=('The City has obtained a survey to locate the property line.',), d=(CITY,)),
-    R('K501-9.5', '9.5', 'duty', 'a Person carrying out work on Private Lands adjoining a Boulevard or City Lands',
+    R('K501-9.5', '9.5', 'duty', 'a Person undertaking excavation or construction on the adjacent Private Lands (inferred; the section is passive, and Schedule "A" places the protection measures on the Person undertaking construction)',
       'Trees on a Boulevard or other City Lands that are near, or may be affected by, excavation or construction of a building, structure, street or utility works on adjacent Private Lands must be protected under the Tree Protection Guidelines in Schedule "A".',
       'shall be protected in accordance with the Tree Protection Guidelines as set out in Schedule “A”.',
       c=('The Tree is located on a Boulevard or otherwise on City Lands.',
-         'The Tree is near to, or may be affected by, excavation or construction of a building, structure, street or utility works occurring on adjacent Private Lands.',
-         'The section is in the passive voice; the bearer of the duty is read from Schedule "A", which places the protection measures on the Person undertaking construction.'),
+         'The Tree is near to, or may be affected by, excavation or construction of a building, structure, street or utility works occurring on adjacent Private Lands.'),
       d=(TREE, BLVD, CL, PL)),
     # Division Ten - Replacement Trees
     R('K501-10.1-a', '10.1(a)', 'duty', 'a Person who commits an act, or permits an act or thing to be done, in contravention of this bylaw',
@@ -413,8 +414,8 @@ DATA = [
     R('K501-10.1-b-USE', '10.1(b)', 'duty', 'the City',
       'The City must use a Replacement Cost Amount paid under 10.1(b) to plant and maintain Replacement Trees on the City Lands affected.',
       'to be used by the City to plant and maintain Replacement Trees on the City Lands affected.',
-      c=('A Replacement Cost Amount has been paid to the City under 10.1(b).',
-         'Read as a duty from "to be used by the City"; the text has no "shall".'),
+      # Read as a duty from "to be used by the City"; the text has no "shall".
+      c=('A Replacement Cost Amount has been paid to the City under 10.1(b).',),
       d=(CITY, RCA, RT, CL)),
     # Division Eleven - Root Damage or Interference
     R('K501-11.1', '11.1', 'duty', 'a Person who causes or allows roots from a Tree on Private Lands to damage or interfere with the listed infrastructure',
@@ -519,6 +520,22 @@ DATA = [
          ('The Tree is to be retained.',), (TREE,)),
     ]
 ]
+
+# Section 5.2 disapplies "the provisions of this bylaw" to the listed City work.
+# Beyond the explicit targets above, give 5.2-A an edge to every other encoded
+# provision that imposes a duty or prohibition on the Persons doing the work.
+# Provisions binding only the bylaw's administrators (Director, Corporate
+# Officer) or the City itself are left out, as are the 8.2 reconsideration
+# request duties (they govern a request, not the work) and 5.2 itself.
+_A = next(r for r in DATA if r['id'] == 'K501-5.2-A')
+_have = {e['target'] for e in _A['overrides']}
+for _r in DATA:
+    if (_r['kind'] in ('duty', 'prohibition') and _r['section'] not in ('5.2', '8.2')
+            and _r['provision'] not in _have
+            and not _r['actor'].startswith(('the Director', 'the Corporate Officer', 'the City'))):
+        _A['overrides'].append({'kind': 'exception', 'target': _r['provision'], 'targetEncoded': False,
+                                'words': 'The provisions of this bylaw shall not apply', 'note': ''})
+        _have.add(_r['provision'])
 
 _TERMS = {CUT: 'cut down (alias: cutting)', TDA: 'tree-damaging activity'}
 _ENC = [{'term': _TERMS.get(r['id'], r['id'].split('2.1-')[-1].replace('-', ' ').lower()), 'ruleId': r['id']}
@@ -694,7 +711,7 @@ def main():
     # Coverage: every division section in the source is encoded by at least one rule.
     encoded = {r['section'] for r in DATA}
     for lab in labels:
-        if lab not in encoded and lab not in ('1', '3'):
+        if lab not in encoded and lab != '3':
             errors.append(f'section {lab} has no rule')
     if errors:
         raise SystemExit('\n'.join(errors))

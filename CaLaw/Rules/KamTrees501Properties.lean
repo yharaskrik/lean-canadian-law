@@ -29,7 +29,12 @@ Not modelled: the interaction between the Section 5.2 whole-bylaw exemption
 and the Section 9.4 cost-sharing precondition for City Boulevard work. Read
 literally, 5.2 disapplies 9.4 as well, which would leave 9.4 nothing to
 govern; the text does not resolve this, so the decision below does not
-consult 9.4. Trees straddling a property line are also not modelled beyond
+consult 9.4. The same applies to the 9.3 rule that only the City's Parks,
+Recreation, and Cultural Services Department may do Boulevard tree work:
+`cuttingLawful` follows the literal 5.2 reading, so approved work under City
+authority (an outside contractor, say) is lawful on a Boulevard even if the
+Department does not do it. Whether 9.3 survives 5.2 is not settled by the
+text, and no theorem here depends on it. Trees straddling a property line are also not modelled beyond
 the Boolean inputs: the 50% trunk rule in 4.3 and 11.1 is local to those
 sections and is not applied to Section 5.1.
 -/
@@ -56,11 +61,14 @@ inductive Land where
 structure TreeCase where
   land : Land
   /-- 5.1: the Person acting is on their own Private Lands (the Tree's
-      location alone does not establish this). -/
-  personOnOwnLand : Bool := true
+      location alone does not establish this). Defaults to false: it must be
+      supplied. -/
+  personOnOwnLand : Bool := false
   heightCm : Nat
   diameterMm : Nat
   parcelAreaM2 : Nat
+  /-- 5.1(d): the parcel is zoned Residential in accordance with the City's
+      Zoning Bylaw (K501-5.1-d). -/
   zonedResidential : Bool := false
   /-- 5.1(a): hazardous with immediate danger or likely damage, per a Tree Risk Assessor. -/
   hazardPerTreeRiskAssessor : Bool := false
@@ -73,14 +81,19 @@ structure TreeCase where
   /-- 5.1(f): the Approving Officer or the Building and Engineering Development
       Manager requested the cut under the Urban/Wildland Interface Policy (K501-5.1-f). -/
   wildlandInterfaceRequest : Bool := false
-  /-- 5.1(g): in a watercourse, with a Watercourses Regulations Bylaw permit. -/
+  /-- 5.1(g): this Tree is located in a watercourse, and a Person has obtained a
+      permit under the City's Watercourses Regulations Bylaw to Cut Down this
+      Tree (K501-5.1-g). -/
   watercoursePermit : Bool := false
   /-- 5.1(h): Russian olive, Siberian elm or Tree of Heaven. -/
   listedInvasive : Bool := false
-  /-- 4.1(ii): first obtained a Tree Cutting Permit that specifically permits the
-      cut, and strictly complies with all its terms and conditions and the
-      provisions of this bylaw (K501-4.1-a). -/
-  compliantCuttingPermit : Bool := false
+  /-- 4.1(ii), first part: first obtained a Tree Cutting Permit that
+      specifically permits the Person to Cut Down this Tree, and strictly
+      complies with all its terms and conditions (K501-4.1-a). The second
+      part of 4.1(ii), compliance with "the provisions of this bylaw", is not
+      an input: `cuttingLawful` checks the other provisions it models
+      (9.2, Schedule "A", 6.5) itself. -/
+  permitCompliedWithTerms : Bool := false
   /-- 4.1(iii): complying with a requirement of the Director, under Division
       Seven, to Cut Down a Hazardous Tree (K501-4.1-a, K501-7.1-A). -/
   complyingWithHazardRequirement : Bool := false
@@ -98,6 +111,9 @@ structure TreeCase where
   /-- 5.2, third branch: Cutting Down or removal of a portion of a Hazardous Tree
       in accordance with this bylaw. -/
   hazardRemovalUnderBylaw : Bool := false
+  /-- 5.2 proviso: the City itself proposes the work (as opposed to work merely
+      carried out under City authority on someone else's proposal). -/
+  cityProposed : Bool := false
   /-- 5.2 proviso: the Director first reviewed and approved the proposed work. -/
   directorApproved : Bool := false
   deriving Repr
@@ -124,17 +140,17 @@ def onCityLands (c : TreeCase) : Bool :=
   c.land == .boulevard || c.land == .otherCity
 
 /-- Section 5.2: work by or under the authority of the City, in one of the
-    three listed classes, and (because a Cut Down is always proposed work)
-    first reviewed and approved by the Director. City authority alone is not
-    enough. -/
+    three listed classes. Where the City proposes to Cut Down the Tree, the
+    Director must first have reviewed and approved the work. City authority
+    alone is not enough. -/
 def cityExempt (c : TreeCase) : Bool :=
-  c.cityAuthority && c.directorApproved &&
-    (onCityLands c || c.publicWorks || c.hazardRemovalUnderBylaw)
+  c.cityAuthority && (onCityLands c || c.publicWorks || c.hazardRemovalUnderBylaw) &&
+    (!c.cityProposed || c.directorApproved)
 
 /-- Section 4.1(a) with its exception routes: Division Five (5.1 and 5.2),
     a complied-with permit (6.2), or a Division Seven requirement (7.1). -/
 def section41Allows (c : TreeCase) : Bool :=
-  ownerExempt c || cityExempt c || c.compliantCuttingPermit || c.complyingWithHazardRequirement
+  ownerExempt c || cityExempt c || c.permitCompliedWithTerms || c.complyingWithHazardRequirement
 
 /-- Whether Cutting Down the tree is lawful under the bylaw.
 
@@ -182,12 +198,22 @@ theorem boulevard_tree_needs_city_work (c : TreeCase)
     cuttingLawful c = false := by
   simp [cuttingLawful, hLand, hCity]
 
-/-- City authority alone does not exempt: without the Director's prior
-    review and approval, City work to cut a Boulevard tree is unlawful. -/
+/-- City authority alone does not exempt: where the City proposes to cut a
+    Boulevard tree, without the Director's prior review and approval the
+    work is unlawful. -/
 theorem city_work_needs_director_approval (c : TreeCase)
-    (hLand : c.land = .boulevard) (hApp : c.directorApproved = false) :
+    (hLand : c.land = .boulevard) (hProp : c.cityProposed = true)
+    (hApp : c.directorApproved = false) :
     cuttingLawful c = false := by
-  simp [cuttingLawful, cityExempt, hLand, hApp]
+  simp [cuttingLawful, cityExempt, hLand, hProp, hApp]
+
+/-- The proviso reaches only City proposals: public-service work under City
+    authority that someone else proposed is exempt without Director approval. -/
+theorem proviso_only_reaches_city_proposals (c : TreeCase)
+    (hAuth : c.cityAuthority = true) (hPW : c.publicWorks = true)
+    (hProp : c.cityProposed = false) :
+    cityExempt c = true := by
+  simp [cityExempt, hAuth, hPW, hProp]
 
 /-- City work off City Lands is exempt only in the public-works or
     hazard-removal classes. -/
@@ -207,7 +233,7 @@ theorem owner_exemption_requires_own_land (c : TreeCase) (h : ownerExempt c = tr
 /-- On someone else's Private Lands, with no permit, no hazard requirement and
     no City work, cutting is unlawful, even if every Section 5.1 fact holds. -/
 theorem other_private_land_needs_permit (c : TreeCase)
-    (hLand : c.land = .otherPrivate) (hP : c.compliantCuttingPermit = false)
+    (hLand : c.land = .otherPrivate) (hP : c.permitCompliedWithTerms = false)
     (hH : c.complyingWithHazardRequirement = false) (hC : cityExempt c = false) :
     cuttingLawful c = false := by
   simp [cuttingLawful, section41Allows, ownerExempt, hLand, hP, hH, hC]
@@ -215,7 +241,7 @@ theorem other_private_land_needs_permit (c : TreeCase)
 /-- A permit holder who complies strictly may cut on Private Lands. -/
 theorem compliant_permit_suffices_on_private_lands (c : TreeCase)
     (hLand : c.land = .ownPrivate ∨ c.land = .otherPrivate)
-    (hP : c.compliantCuttingPermit = true)
+    (hP : c.permitCompliedWithTerms = true)
     (h65 : c.identifiedInIssuedPermit = false ∨ c.cutPerIssuedPermit = true) :
     cuttingLawful c = true := by
   rcases hLand with h | h <;> rcases h65 with h6 | h6 <;>
@@ -230,9 +256,9 @@ theorem schedule_a_blocks_permit_on_city_lands (c : TreeCase)
     cuttingLawful c = false := by
   simp [cuttingLawful, hLand, hAdj, hCity]
 
-/-- A bare owner case: own land, large parcel, nothing else. -/
+/-- A bare owner case: the owner, on their own land, large parcel, nothing else. -/
 def ownerCase (heightCm diameterMm : Nat) : TreeCase :=
-  { land := .ownPrivate, heightCm, diameterMm, parcelAreaM2 := 40000 }
+  { land := .ownPrivate, personOnOwnLand := true, heightCm, diameterMm, parcelAreaM2 := 40000 }
 
 /-- Section 5.1(c) is conjunctive, and both limits are strict. Boundary
     cases on each side of each limit. -/
@@ -293,10 +319,13 @@ theorem open_ended_row_conflicts_with_rule :
     (unauthorized Cutting or Tree-damaging Activity, or failure to replace or
     maintain): one offence per tree, and one per day each tree's offence
     continues. The input is the number of days each tree's offence
-    continues, so trees with different durations count correctly. Combining
+    continues, so trees with different durations count correctly. Each
+    listed tree counts at least once (a duration of 0 counts as one day),
+    because 12.4 makes a separate offence per tree whether or not it
+    continues; the empty list means no tree offences. Combining
     the two deeming rules this way is this file's reading; the bylaw states
     each separately. Offences not tied to a tree are counted outside this. -/
-def offenceCount (daysPerTree : List Nat) : Nat := daysPerTree.sum
+def offenceCount (daysPerTree : List Nat) : Nat := (daysPerTree.map (fun d => max d 1)).sum
 
 /-- Section 12.2(b): $1,000 to $10,000 per offence, before costs, if every
     count proceeds under (b). The ticket route (a) and combinations (c) are
@@ -307,6 +336,10 @@ def courtFineRange (daysPerTree : List Nat) : Nat × Nat :=
 /-- Two trees, one offence continuing two days and the other one day: three
     offences, not four. -/
 theorem offence_count_unequal_durations : offenceCount [2, 1] = 3 := by decide
+
+/-- A listed tree whose offence never continues still counts once. -/
+theorem offence_count_minimum_one_per_tree :
+    offenceCount [0] = 1 ∧ offenceCount [0, 0, 3] = 5 ∧ offenceCount [] = 0 := by decide
 
 theorem court_fine_range_example : courtFineRange [2, 2, 2] = (6000, 60000) := by decide
 
@@ -342,23 +375,56 @@ theorem only_refusals_and_hazard_notices_reconsiderable :
     reconsiderable .replacementNotice = false ∧
     reconsiderable .repairCostNotice = false := by decide
 
-/-- Section 8.2(a): a request is in time if submitted within 14 days of
-    receipt of the 7.1 notice, or of notice of a 6.4 refusal. "Within
-    fourteen days" is read as day 14 inclusive. This says nothing about the
-    rest of 8.2 (writing, Corporate Officer, 8.2(b) particulars). -/
-def requestInTime (daysAfterReceipt : Nat) : Bool := decide (daysAfterReceipt ≤ 14)
+/-! ### Notice timing (7.1 and 8.2(a))
 
-/-- Section 7.1: a notice sent by registered mail is deemed received five
-    business days after posting. Counted here in business days. -/
-def mailedNoticeReceiptBusinessDay (postedBusinessDay : Nat) : Nat := postedBusinessDay + 5
+Days are calendar day numbers, with day 0 a Monday; days whose number mod 7
+is 5 or 6 are the weekend. Statutory holidays are not modelled, so a
+business day here is any weekday. "Within N days" is read as day N
+inclusive. -/
 
-theorem request_window_boundary : requestInTime 14 = true ∧ requestInTime 15 = false := by decide
+def isBusinessDay (d : Nat) : Bool := d % 7 < 5
 
-/-- The two 7.1 time anchors differ: the 21-day removal period runs from
-    delivery, while the 14-day reconsideration window in 8.2(a) runs from the
-    owner's receipt, which for registered mail is deemed five business days
-    after posting. -/
-theorem mailed_notice_receipt_example : mailedNoticeReceiptBusinessDay 0 = 5 := by decide
+/-- The next business day after day `d`. -/
+def nextBusinessDay (d : Nat) : Nat :=
+  if isBusinessDay (d + 1) then d + 1 else if isBusinessDay (d + 2) then d + 2 else d + 3
+
+/-- The day `n` business days after day `d`. -/
+def addBusinessDays : Nat → Nat → Nat
+  | d, 0 => d
+  | d, n + 1 => addBusinessDays (nextBusinessDay d) n
+
+/-- How a 7.1 notice was given (the two methods 7.1 deems valid). -/
+inductive Service where
+  | personal (day : Nat)
+  | registeredMail (postedDay : Nat)
+
+/-- The day the notice counts as delivered and received. Personal service:
+    that day. Registered mail: deemed received five business days after
+    posting. The bylaw runs the 21-day period from "delivery"; treating the
+    deemed receipt as delivery for mail is this file's reading. -/
+def receiptDay : Service → Nat
+  | .personal d => d
+  | .registeredMail p => addBusinessDays p 5
+
+/-- 7.1: last day for the owner to have the Hazardous Tree Cut Down. -/
+def removalDeadline (s : Service) : Nat := receiptDay s + 21
+
+/-- 8.2(a): whether a reconsideration request submitted on `day` is in time
+    (14 days from the owner's receipt of the 7.1 notice). This says nothing
+    about the rest of 8.2 (writing, Corporate Officer, 8.2(b) particulars). -/
+def requestInTime (s : Service) (day : Nat) : Bool := decide (day ≤ receiptDay s + 14)
+
+/-- Personal service on day 0: removal by day 21, request by day 14, not 15. -/
+theorem personal_service_windows :
+    removalDeadline (.personal 0) = 21 ∧
+    requestInTime (.personal 0) 14 = true ∧ requestInTime (.personal 0) 15 = false := by decide
+
+/-- Mailed on a Friday (day 4): deemed received the next Friday (day 11),
+    skipping the weekend; request by day 25, not 26; removal by day 32. -/
+theorem mailed_notice_windows :
+    receiptDay (.registeredMail 4) = 11 ∧
+    requestInTime (.registeredMail 4) 25 = true ∧ requestInTime (.registeredMail 4) 26 = false ∧
+    removalDeadline (.registeredMail 4) = 32 := by decide
 
 /-- The lifted reconsideration list agrees with the encoded rule's condition. -/
 theorem reconsideration_rule_names_6_4_and_7_1 :
@@ -399,18 +465,29 @@ theorem lift_matches_schedule_a_prohibition :
   decide
 
 /-- Exception tests with a failed prerequisite: each route fails when its
-    own condition fails. -/
+    own condition fails. (The lift theorems above check the encoding's
+    metadata; these check the decision function's behaviour.) -/
 theorem exception_routes_fail_without_prerequisites :
-    -- City authority on a Boulevard without Director approval
-    cuttingLawful { ownerCase 1000 500 with land := .boulevard, cityAuthority := true } = false ∧
+    -- a City-proposed cut on a Boulevard without Director approval
+    cuttingLawful { ownerCase 1000 500 with land := .boulevard, cityAuthority := true, cityProposed := true } = false ∧
     -- with approval, it is exempt
-    cuttingLawful { ownerCase 1000 500 with land := .boulevard, cityAuthority := true, directorApproved := true } = true ∧
+    cuttingLawful { ownerCase 1000 500 with land := .boulevard, cityAuthority := true, cityProposed := true, directorApproved := true } = true ∧
     -- City authority and approval on someone else's land, outside the listed classes
-    cuttingLawful { ownerCase 1000 500 with land := .otherPrivate, cityAuthority := true, directorApproved := true } = false ∧
+    cuttingLawful { ownerCase 1000 500 with land := .otherPrivate, cityAuthority := true, cityProposed := true, directorApproved := true } = false ∧
     -- owner exemption facts, but the Person is not on their own land
     cuttingLawful { ownerCase 499 99 with personOnOwnLand := false } = false ∧
-    -- compliant permit on other City Lands during adjacent construction
-    cuttingLawful { ownerCase 1000 500 with land := .otherCity, adjacentActivity := true, compliantCuttingPermit := true } = false := by
+    -- a permit complied with on its terms, on other City Lands during adjacent
+    -- construction: Schedule "A" still forbids the cut (and so 4.1(ii)'s
+    -- "provisions of this bylaw" limb fails)
+    cuttingLawful { ownerCase 1000 500 with land := .otherCity, adjacentActivity := true, permitCompliedWithTerms := true } = false ∧
+    -- a Division Seven requirement that the Person is not complying with
+    cuttingLawful { ownerCase 1000 500 with land := .otherPrivate, complyingWithHazardRequirement := false } = false ∧
+    -- an identified Tree cut outside the issued permit's terms
+    cuttingLawful { ownerCase 1000 500 with identifiedInIssuedPermit := true, cutPerIssuedPermit := false, permitCompliedWithTerms := true } = false ∧
+    -- the same Tree cut in accordance with the permit and its terms: lawful
+    cuttingLawful { ownerCase 1000 500 with identifiedInIssuedPermit := true, cutPerIssuedPermit := true, permitCompliedWithTerms := true } = true ∧
+    -- a City-proposed cut on City Lands without Director approval
+    cuttingLawful { ownerCase 1000 500 with land := .otherCity, cityAuthority := true, cityProposed := true } = false := by
   decide
 
 end CaLaw.Rules.KamTrees501

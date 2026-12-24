@@ -1,5 +1,21 @@
 [
   {
+    "id": "K501-1",
+    "provision": "1",
+    "section": "1",
+    "kind": "permission",
+    "actor": "any Person",
+    "statement": "This bylaw may be cited as the \"Tree Protection Bylaw No. 50-1, 2017.\"",
+    "conditions": [],
+    "overrides": [],
+    "quote": "This bylaw may be cited as the “Tree Protection Bylaw No. 50-1, 2017.”",
+    "formula": null,
+    "amounts": [],
+    "defLinks": [
+      "K501-2.1-PERSON"
+    ]
+  },
+  {
     "id": "K501-2",
     "provision": "2",
     "section": "2",
@@ -1224,6 +1240,34 @@
         "targetEncoded": true,
         "words": "The provisions of this bylaw shall not apply",
         "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "6.1(a)",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "6.1(c)",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "6.5",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "9.1",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
       }
     ],
     "quote": "The provisions of this bylaw shall not apply to work carried out by or under the authority of the City on City Lands",
@@ -1236,7 +1280,8 @@
       "K501-2.1-HAZARDOUS-TREE",
       "K501-2.1-TREE",
       "K501-2.1-TREE-DAMAGING-ACTIVITY",
-      "K501-2.1-DIRECTOR"
+      "K501-2.1-DIRECTOR",
+      "K501-2.1-PERSON"
     ]
   },
   {
@@ -1457,7 +1502,8 @@
       "K501-2.1-TREE-CUTTING-PERMIT",
       "K501-2.1-TREE",
       "K501-2.1-CUT-DOWN",
-      "K501-2.1-TREE-DAMAGING-ACTIVITY"
+      "K501-2.1-TREE-DAMAGING-ACTIVITY",
+      "K501-2.1-PERSON"
     ]
   },
   {
@@ -1862,12 +1908,11 @@
     "provision": "9.5",
     "section": "9.5",
     "kind": "duty",
-    "actor": "a Person carrying out work on Private Lands adjoining a Boulevard or City Lands",
+    "actor": "a Person undertaking excavation or construction on the adjacent Private Lands (inferred; the section is passive, and Schedule \"A\" places the protection measures on the Person undertaking construction)",
     "statement": "Trees on a Boulevard or other City Lands that are near, or may be affected by, excavation or construction of a building, structure, street or utility works on adjacent Private Lands must be protected under the Tree Protection Guidelines in Schedule \"A\".",
     "conditions": [
       "The Tree is located on a Boulevard or otherwise on City Lands.",
-      "The Tree is near to, or may be affected by, excavation or construction of a building, structure, street or utility works occurring on adjacent Private Lands.",
-      "The section is in the passive voice; the bearer of the duty is read from Schedule \"A\", which places the protection measures on the Person undertaking construction."
+      "The Tree is near to, or may be affected by, excavation or construction of a building, structure, street or utility works occurring on adjacent Private Lands."
     ],
     "overrides": [],
     "quote": "shall be protected in accordance with the Tree Protection Guidelines as set out in Schedule “A”.",
@@ -1942,8 +1987,7 @@
     "actor": "the City",
     "statement": "The City must use a Replacement Cost Amount paid under 10.1(b) to plant and maintain Replacement Trees on the City Lands affected.",
     "conditions": [
-      "A Replacement Cost Amount has been paid to the City under 10.1(b).",
-      "Read as a duty from \"to be used by the City\"; the text has no \"shall\"."
+      "A Replacement Cost Amount has been paid to the City under 10.1(b)."
     ],
     "overrides": [],
     "quote": "to be used by the City to plant and maintain Replacement Trees on the City Lands affected.",

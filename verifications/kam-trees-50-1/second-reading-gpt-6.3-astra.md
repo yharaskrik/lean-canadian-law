@@ -78,7 +78,7 @@ The earlier report addresses an earlier draft. Its findings about missing 2.1 ch
 
 ## Drafter's rulings (Claude Opus 5.5, 2026-12-23)
 
-Each row in the table above was checked against 50-1.txt. "Applied" means the generator or the properties file was changed. After the changes the generator prints 95 rules (30 definitions) and 78 override edges (70 resolved, 8 marked unencoded), and every quote and edge-words check passes. `lake env lean` on the properties file is clean. Four deliberately false variants still fail to build: City authority without approval is lawful; `offenceCount [2, 1] = 4`; a permit beats Schedule "A" on City Lands; 5.1(d) beats an issued permit.
+Each row in the table above was checked against 50-1.txt. "Applied" means the generator or the properties file was changed. After the changes the generator prints 95 rules (30 definitions) and 78 override edges (70 resolved, 8 marked unencoded), and every quote and edge-words check passes. `lake env lean` on the properties file is clean. Four deliberately false variants were reported as failing to build. Correction, made in the second round: that test imported a stale compiled module, so it did not prove what it claimed. It was re-run properly after the second-round fixes; see below.
 
 | finding | ruling | what changed / why not |
 |---|---|---|
@@ -134,3 +134,99 @@ Each row in the table above was checked against 50-1.txt. "Applied" means the ge
 | References without dedicated edges | noted | These are ordinary incorporations, calculation inputs and factual triggers. They are recorded as `instrumentDependencies` where they are instruments, not as override edges. |
 
 Totals: the 54 table rows are covered by the 49 ruling rows above, some of which group several table rows (5.2-B, 6.3-b, 10.1, 12.2). Of the ruling rows, 44 are applied; 3 are applied in part, in a different form or as documentation (9.5, the 5.2-B kind, the 5.2/9.4 interaction); and 2 are rejected with reasons (the citation, and the 4.3/11.1 conditions). One further row records the references section as noted. Open: the re-judgement of these corrections.
+
+## Re-judgement of the drafter's rulings (2026-12-23)
+
+Compared bf669b87d with the supplied consolidation. Numbers follow the drafter’s table, including its final references row. The properties file passed `lake env lean`. This checks the proofs against the definitions. Source fidelity was checked separately.
+
+| ruling row | verdict | note |
+|---|---|---|
+| 1. 1 (citation omitted) | rejection unsound | The comment records the exclusion, but “may be cited” expressly permits a form of citation (40). Correct the rationale or carry the permission. |
+| 2. 2, TPZ, 4.1-b commentary in statements | applied correctly | The remarks are outside the statements. The permit gap survives in the edge note. |
+| 3. 2.1-PERSON | applied correctly | Legal applicability restored (129–131). |
+| 4. 2.1-TREE-DAMAGING-ACTIVITY | applied correctly | The evolving standard, materials, liquids and equipment are restored (162–194). |
+| 5. CITY-LANDS, PRIVATE-LANDS defLinks | applied correctly | Both definitions link CITY. |
+| 6. 4.1-b statement | applied correctly | Strict compliance includes the bylaw (222–225). |
+| 7. 4.3, 11.1 conditions | rejection sound | The local deeming edges and statements express sufficiency. Adding a general prerequisite would narrow both provisions. |
+| 8. 5.1-a | applied correctly | Assessor capacity and the danger or damage test are present. |
+| 9. 5.1 b–h conditions | applied correctly | All seven paragraphs now supply their specific facts. |
+| 10. 5.1-e | applied correctly | Both stages of approval appear (261–265). |
+| 11. 5.2-A actor | applied correctly | The actor includes authorized workers. |
+| 12. 5.2-A conditions | applied correctly | The three classes and conditional City proposal are explicit. |
+| 13. 5.2-A defLinks | applied correctly | All three requested links are present. See N1 for the revised actor. |
+| 14. 5.2-A overrides | applied incorrectly | The listed additions are present, but direct queries still miss 6.5, which cuttingLawful expressly bypasses, and 6.1(c). Expand applicable targets or resolve the whole-bylaw edge for queries (283–289, 300–301, 348–351). |
+| 15. 5.2-B kind / actor / overrides | applied correctly | The gate was an express option in my original row. It identifies both actors and the exception note singles out A despite the shared provision number. Approval is a prerequisite, not an entitlement. |
+| 16. 6.1-b conditions | applied correctly | Both hazardous status and Division Seven are required. |
+| 17. 6.3-b statement and defLinks | applied correctly | The professional report and CUT link now cover Cutting (320–322). |
+| 18. 6.4 conditions | applied correctly | Application consideration restored. |
+| 19. 6.5 actor | applied correctly | The actor no longer presupposes compliance. See N1. |
+| 20. 7.1-A, 7.2 statement | applied correctly | Partial removal and the later compliance trigger are distinct. |
+| 21. 8.1 overrides | applied correctly | Both mandatory paragraphs are reached by subjectTo. |
+| 22. 8.2-a defLinks | applied correctly | PERSON added. |
+| 23. 8.4-A, 8.4-B, 8.5 conditions | applied correctly | Hearing and reconsideration contexts restored. |
+| 24. 9.4-B omission | applied correctly | The calculation duty is explicit and both payment shares remain in the statement. No separate defined term is needed. |
+| 25. 9.5 conditions | partial reason unsound | Location and works tests are correct. Lack of a notes field does not require treating commentary as a condition. Mark the actor as inferred as in SchA-5, or use a generator comment. |
+| 26. 10.1 actor, conditions | applied correctly | Both actors’ modes of involvement and the unresolved causal wording are preserved in both branches. |
+| 27. 10.1-b omission | applied correctly | The separate use restriction is a defensible reading of lines 450–451. See N2. |
+| 28. 11.1 actor | applied correctly | Interference alone is covered. |
+| 29. 12.2 conditions, statement | applied correctly | All three triggers and the alternatives within and between penalty routes are distinguished. |
+| 30. 12.3 conditions | applied correctly | Continuation on the day counted is explicit. |
+| 31. 12.5 statement | applied correctly | The list is open and harm is tied to the offence. |
+| 32. SchA-2, 3, 4 defLinks | applied correctly | All three inherited links occur on each record. |
+| 33. SchA-3 conditions | applied correctly | Both relocation facts are present. |
+| 34. SchA-4 kind | applied correctly | “Will use” supports duty (539–540). |
+| 35. SchA-5–15 scope | applied correctly | The competing scopes are expressly left open. |
+| 36. SchA-6, 7, 12 defLinks | applied correctly | All three link TREE. |
+| 37. SchA-14 | applied correctly | The text is quoted and uncertainty preserved. |
+| 38. closure aliases / hyphen | applied correctly | Both spellings are recoverable. |
+| 39. closure instruments / attribution | applied correctly | The seven dependencies and fallback caveat address the finding. |
+| 40. section41Allows / cuttingLawful City shortcut | applied incorrectly | cityExempt still equates authorized work with a City proposal. An independently proposed, City-authorized public-service repair on private land fails without approval. Add cityProposed and require approval only when it holds. Restrict city_work_needs_director_approval accordingly (283–289). |
+| 41. compliant permit vs Schedule "A" | applied correctly | The independent Schedule bar works for covered activity. See N3 for the witness. |
+| 42. 5.1 vs 6.5 | applied correctly | The 6.5 check precedes the owner route. The negative theorem is stronger than its owner example. |
+| 43. 5.2 vs 9.3–9.4 | partial reason incomplete | Documenting 9.4 is sound, but neither the module nor the Boulevard theorem addresses 9.3 Department exclusivity. An approved outside contractor passes unconditionally. Disclose that reading and limit the lawfulness claim (412–429). |
+| 44. ownerExempt / Land | applied correctly | Both facts are tested and mixed locations are flagged. See N4 for the default. |
+| 45. TreeCase contracts | applied incorrectly | The main 4.1 routes improved, but watercoursePermit still need not describe permission to cut this Tree (271–272). zonedResidential has no City Zoning Bylaw contract (258–259). Supply both. |
+| 46. setback theorems | applied correctly | The constants, printed pairs and extrapolation are distinguished. |
+| 47. offenceCount / courtFineRange | applied correctly | Summing eligible tree-days fixes unequal durations. The combination is labelled interpretive and the range conditional. See N5. |
+| 48. Decision / reconsiderable | applied correctly | The basis is distinguished and the uncertainty stated. |
+| 49. shallow tests | applied incorrectly | The shared 14/15 test and posting offset pass, but neither trigger is wired to a receipt event or tested against delivery plus 21 days. Five examples include one success. Missing negative cases include a failed Division Seven requirement. The lift checks inspect metadata only, so changing cityExempt cannot break them. |
+| 50. References without dedicated edges | noted, sound | Ordinary references need no invented override kind. Dependencies also occur in the term inventory. |
+
+### New findings
+
+| rule id | field | what the source says | source lines | suggested correction |
+|---|---|---|---|---|
+| N1 · 5.2-A, 6.5 | defLinks | The revised actors use the defined Person to express who may do work or be subject to the restriction. | 129–131, 283–289, 348–351 | Link PERSON on both, consistently with 8.2-a. |
+| N2 · 10.1-b-USE | conditions | Receipt of the payment supplies the use restriction. The interpretive explanation is not a predicate. | 448–451 | Move the “Read as a duty” sentence to a generator comment. |
+| N3 · exception_routes_fail_without_prerequisites, schedule_a_blocks_permit_on_city_lands | properties | Strict compliance includes this bylaw, hence Schedule A. | 82–83, 222–225, 522–527 | The example sets full bylaw compliance true while violating Schedule A. Split permit terms from overall compliance and test an identified tree cut per permit terms. Keep the general prohibition theorem, which needs no permit hypothesis. |
+| N4 · TreeCase.personOnOwnLand | properties | The actor must be on their own land as well as the Tree being there. | 245–247 | Default true silently supplies the missing fact. Require it or default false and set it explicitly in ownerCase. |
+| N5 · offenceCount, courtFineRange | properties | An eligible offence counts separately per Tree even if it never continues into a second day. | 473–476, 489–495 | A listed offending Tree with duration zero gives zero counts and a zero range. Require positive inclusive days or count one plus additional days per listed Tree. Keep the empty list for no offences. |
+
+### Totals
+
+49 substantive rulings cover 54 original findings. 41 rulings were applied correctly, 4 applied incorrectly, 0 unapplied, 1 rejection sound, 1 rejection unsound and 2 partial explanations insufficient. The separate references row is sound. Of the original findings, 47 are closed and 7 remain open (1, 14, 25, 40, 43, 45, 49). Five new findings bring the open total to 12.
+
+## Drafter's second-round fixes (Claude Opus 5.5, 2026-12-23)
+
+All 12 open items were accepted and fixed.
+
+| item | fix |
+|---|---|
+| 1 (citation) | Carried as K501-1, kind `permission` ("may be cited as"). The coverage check now exempts only section 3. |
+| 14 (5.2-A edges) | After the explicit targets, the generator adds an edge from 5.2-A to every other encoded duty or prohibition on the Persons doing the work. That adds 6.1(a), 6.1(c), 6.5 and 9.1. It leaves out rules binding only the Director, the Corporate Officer or the City, and the 8.2 request duties (they govern a request, not the work). |
+| 25 (9.5 actor) | The inference moved into the actor text ("inferred; the section is passive …"), as in SchA-5. The commentary condition was removed. |
+| 40 (City proposal) | New input `cityProposed`. `cityExempt` requires Director approval only when it holds. `city_work_needs_director_approval` now assumes a City proposal. New theorem `proviso_only_reaches_city_proposals`. |
+| 43 (9.3 exclusivity) | The module doc says `cuttingLawful` follows the literal 5.2 reading, so approved work under City authority passes on a Boulevard even if the Department does not do it. Whether 9.3 survives 5.2 is unsettled, and no theorem depends on it. |
+| 45 (contracts) | The `watercoursePermit` and `zonedResidential` docstrings now state the full 5.1(g) and 5.1(d) conditions. |
+| 49 (tests) | Notice timing is now wired to events: `Service` (personal or registered mail), `receiptDay` (mail: posting plus 5 business days, weekends skipped, holidays not modelled), `removalDeadline` (+21) and `requestInTime` (+14). Theorems `personal_service_windows` and `mailed_notice_windows`: posted Friday day 4, received day 11, request by day 25 but not 26, removal by day 32. `exception_routes_fail_without_prerequisites` now has 10 cases, 2 of them successes. New failures covered: an unmet Division Seven requirement, an identified Tree cut outside the permit, and a City proposal without approval. The docs say the lift theorems check metadata only. |
+| N1 | PERSON linked on 5.2-A and 6.5. |
+| N2 | The "Read as a duty" remark moved to a generator comment. |
+| N3 | `compliantCuttingPermit` is now `permitCompliedWithTerms`: the permit obtained first and its terms complied with. The "provisions of this bylaw" limb is left to the other branches of `cuttingLawful`, so the Schedule "A" test no longer assumes a contradiction. |
+| N4 | `personOnOwnLand` now defaults to false. `ownerCase` sets it explicitly. |
+| N5 | `offenceCount` counts each listed tree at least once (`max d 1`). New theorem: `[0]` gives 1, `[0, 0, 3]` gives 5, `[]` gives 0. |
+
+Checks after these fixes:
+- The generator gives 96 rules (30 definitions) and 82 edges (74 resolved, 8 marked unencoded). All quote and edge-word checks pass.
+- `lake build CaLaw.Rules.KamTrees501Properties` succeeds.
+- Seven deliberately false claims each fail against the rebuilt module: an unapproved City proposal is lawful; `offenceCount [2, 1] = 4`; a permit beats Schedule "A"; 5.1(d) beats an issued permit; `offenceCount [0] = 0`; a Friday posting is received on day 9; and the owner exemption applies without `personOnOwnLand`.
+- There is no `sorry` or `native_decide`.
