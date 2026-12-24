@@ -5,7 +5,7 @@
     "section": "2",
     "kind": "definition",
     "actor": "the bylaw",
-    "statement": "Tree Protection Bylaw No. 24-35, 1998, and all its amendments are repealed; this bylaw replaces it.",
+    "statement": "Tree Protection Bylaw No. 24-35, 1998, and all its amendments are repealed. A repeal is carried as kind definition by convention; the rule shape has no repeal kind.",
     "conditions": [],
     "overrides": [],
     "quote": "City of Kamloops Tree Protection Bylaw No. 24-35, 1998, and all amendments thereto, are hereby repealed.",
@@ -34,7 +34,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "A word or expression this bylaw does not define has its meaning under the Local Government Act, the Community Charter, the Interpretation Act, or successor legislation.",
-    "conditions": [],
+    "conditions": [
+      "The word or expression is not defined in this bylaw."
+    ],
     "overrides": [],
     "quote": "Unless otherwise defined herein, all words or expressions used in this bylaw shall have the same meaning as defined in the Local Government Act, the Community Charter, the Interpretation Act, or any successor legislation",
     "formula": null,
@@ -100,7 +102,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Actual Cost means, for work done by the City or its agents under this bylaw, all direct costs of the work plus 15% of those direct costs for administration and indirect costs.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "the value of all direct costs of work, including, without limitation, wages, contracted services, materials, and supplies plus an additional 15% of the value of such direct costs",
     "formula": null,
@@ -116,7 +120,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Approving Officer means the Person appointed by Council under the Land Titles Act, and includes that Person's deputy.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means the Person duly appointed by Council in accordance with the Land Titles Act and includes that Person’s deputy",
     "formula": null,
@@ -132,7 +138,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Boulevard means the part of a highway between the curb line or lateral line of a roadway and the adjoining property or roadway, including curbs, sidewalks, slopes, ditches, flat lands and cycle paths.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means that portion of a highway between the curb line or the lateral line of a roadway and the adjoining property or roadway",
     "formula": null,
@@ -146,7 +154,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Certified Arborist means a Person certified by the International Society of Arboriculture or the National Arborist Association, or certified as an Arborist Technician by the Industry Training Authority of BC.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means a Person certified by the International Society of Arboriculture and/or the National Arborist Association",
     "formula": null,
@@ -162,7 +172,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "City means the City of Kamloops.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "“CITY” means the City of Kamloops.",
     "formula": null,
@@ -176,7 +188,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "City Council means the municipal Council of the City of Kamloops.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "“CITY COUNCIL” means the municipal Council of the City of Kamloops.",
     "formula": null,
@@ -190,7 +204,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "City Lands means all land within the City's boundaries that is under the City's care, management or jurisdiction, or vested in, owned or held by the City.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means all areas or lands within the municipal boundaries of the City of Kamloops that are under the care, management, or jurisdiction of the City of Kamloops",
     "formula": null,
@@ -204,7 +220,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Cut Down or Cutting means to cut down, kill or remove a Tree by any means, including pulling up, pushing, pulling over or otherwise felling it.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means to cut down, kill, or remove a Tree by any means and includes to pull up, push, pull over, or otherwise fall a Tree",
     "formula": null,
@@ -220,7 +238,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Director means the City's Parks, Recreation, and Cultural Services Director and any duly authorized delegate.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means the Person appointed by the City as the Parks, Recreation, and Cultural Services Director and any duly authorized delegate",
     "formula": null,
@@ -237,7 +257,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Hazardous Tree means a Tree that the Director, taking into account a Certified Arborist's information, has determined is a hazard to the safety of Persons on City Lands, or is damaging or interfering with, or likely to damage or interfere with, City improvements, roads, sidewalks, pathways or utility infrastructure, or private utility infrastructure on, over or under a Boulevard or City Lands.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "the Director, taking into account information provided by a Certified Arborist, has determined to be a hazard to the safety of Persons on city Lands",
     "formula": null,
@@ -248,7 +270,8 @@
       "K501-2.1-CERTIFIED-ARBORIST",
       "K501-2.1-PERSON",
       "K501-2.1-CITY-LANDS",
-      "K501-2.1-BOULEVARD"
+      "K501-2.1-BOULEVARD",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -258,7 +281,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Person includes a natural person, company, corporation, partnership, firm, association, society or party, and their personal or other legal representatives.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "includes a natural Person, a company, corporation, partnership, firm, association, society, or party",
     "formula": null,
@@ -272,7 +297,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Private Lands means all land within the City's boundaries that is not City Lands.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means all lands within the municipal boundaries of the City of Kamloops that are not City Lands.",
     "formula": null,
@@ -288,7 +315,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Replacement Cost Amount means the Actual Cost of planting Replacement Trees, as the Director determines under the Guide for Plant Appraisal (9th edition or its replacement), plus the Director's estimate of the Actual Cost of maintaining them for one year.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "the estimated Actual Cost of maintaining the Replacement Trees for a period of one (1) year, as determined by the Director.",
     "formula": null,
@@ -306,7 +335,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Replacement Trees means two replacement Trees for each Tree Cut Down in contravention, planted as close as viably possible to the same location, of a species and size the Director determines, and generally of the largest stock that can viably be planted.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means two (2) replacement Trees for each Tree that is Cut Down in contravention",
     "formula": null,
@@ -324,7 +355,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Tree means a member of any coniferous or deciduous species with one or more self-supporting trunks or stems, including its roots, branches, trunk or stems, crown, or any part of it.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means a member of any coniferous or deciduous species having one or more self-supporting trunks/stems",
     "formula": null,
@@ -338,14 +371,17 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Tree Cutting Permit means a permit issued under Division Six by the Parks, Recreation, and Cultural Services Department allowing the Cutting, removal and replacement of Trees under the permit's conditions.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means a Tree Cutting Permit issued pursuant to Division Six of this bylaw",
     "formula": null,
     "amounts": [],
     "defLinks": [
       "K501-2.1-CUT-DOWN",
-      "K501-2.1-TREE"
+      "K501-2.1-TREE",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -354,8 +390,10 @@
     "section": "2.1",
     "kind": "definition",
     "actor": "the bylaw",
-    "statement": "Tree-damaging Activity means any activity that causes a Tree to die, or to decline so that it will die sooner than it otherwise would, including girdling, ringing, poisoning or damaging the trunk; excessive or non-ANSI A300 pruning, crown raising or topping; and, inside a Tree Protection Zone, cutting, damaging or undermining roots, placing fill, materials, asphalt or harmful substances, operating heavy equipment over roots, building or placing a structure, removing soil, and blasting (inside or outside the zone) that damages roots or disturbs soil in the zone. The list is not exhaustive.",
-    "conditions": [],
+    "statement": "Tree-damaging Activity means any activity that causes a Tree to die, or to decline so that it will die sooner than it otherwise would, including girdling, ringing, poisoning or damaging the trunk; removing bark, denting or gouging; excessive pruning, crown raising or topping, or pruning not in accordance with ANSI A300; and, inside a Tree Protection Zone, cutting, damaging or undermining roots, placing fill, materials, asphalt or harmful substances, operating heavy equipment over roots, building or placing a structure, removing soil, and blasting (inside or outside the zone) that damages roots or disturbs soil in the zone. The list is not exhaustive.",
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means any activity or action that causes a Tree to die or to decline in health to the extent that it will die sooner than it would have had the activity or action not occurred",
     "formula": null,
@@ -372,7 +410,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Tree Protection Zone means the area around a Tree, including at least the canopy and root zone, as the Director determines. The bylaw sets no formula for it; Schedule \"A\" separately sets a construction fencing setback.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means the area around a Tree, including, but not limited to, the area occupied by the canopy and root zone and is to be determined by the Director.",
     "formula": null,
@@ -389,7 +429,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Tree Risk Assessor means a Certified Arborist with a current Tree Risk Assessment Qualification from the International Society of Arboriculture.",
-    "conditions": [],
+    "conditions": [
+      "Unless the context otherwise requires."
+    ],
     "overrides": [],
     "quote": "means a Certified Arborist who has obtained a current Tree Risk Assessment Qualification from the International Society of Arboriculture.",
     "formula": null,
@@ -421,17 +463,68 @@
     "section": "4.1",
     "kind": "prohibition",
     "actor": "any Person",
-    "statement": "No Person may Cut Down a Tree or permit a Tree to be Cut Down, unless the Person is exempt under Division Five for that Tree, holds a Tree Cutting Permit that specifically permits the Cutting and strictly complies with it and the bylaw, or is complying with a Director's Division Seven requirement to Cut Down a Hazardous Tree.",
+    "statement": "No Person may Cut Down a Tree, on any land in the City, or permit a Tree to be Cut Down, unless the Person is exempt under Division Five for that Tree, holds a Tree Cutting Permit that specifically permits the Cutting and strictly complies with it and the bylaw, or is complying with a Director's Division Seven requirement to Cut Down a Hazardous Tree.",
     "conditions": [
-      "The Tree is on any land in the City; the prohibition is not limited to Private Lands."
+      "Exception (i): the Person is not specifically exempt under Division Five with respect to the Tree.",
+      "Exception (ii): the Person has not first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or does not strictly comply with all its terms and conditions and the bylaw.",
+      "Exception (iii): the Person is not complying with a requirement of the Director to Cut Down a Hazardous Tree under Division Seven."
     ],
     "overrides": [
       {
         "kind": "exception",
-        "target": "5.1",
-        "targetEncoded": false,
+        "target": "5.1(a)",
+        "targetEncoded": true,
         "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
-        "note": "Division Five comprises sections 5.1 and 5.2; the one phrase carries an edge to each."
+        "note": "Division Five comprises 5.1(a)-(h) and 5.2; the one phrase carries an edge to each encoded paragraph."
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(b)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(c)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(d)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(e)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(f)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(g)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(h)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
       },
       {
         "kind": "exception",
@@ -473,15 +566,68 @@
     "section": "4.1",
     "kind": "prohibition",
     "actor": "any Person",
-    "statement": "No Person may undertake a Tree-damaging Activity or permit one to occur, unless the Person is exempt under Division Five for that Tree, holds and strictly complies with a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or is complying with a Director's Division Seven requirement to Cut Down a Hazardous Tree. The permit exception, read literally, names only a permit to Cut Down a Tree; it does not mention a permit for a Tree-damaging Activity, although section 6.5 contemplates one.",
-    "conditions": [],
+    "statement": "No Person may undertake a Tree-damaging Activity or permit one to occur, unless the Person is exempt under Division Five for that Tree, has first obtained, and strictly complies with, a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or is complying with a Director's Division Seven requirement to Cut Down a Hazardous Tree. The permit exception, read literally, names only a permit to Cut Down a Tree; it does not mention a permit for a Tree-damaging Activity, although section 6.5 contemplates one.",
+    "conditions": [
+      "Exception (i): the Person is not specifically exempt under Division Five with respect to the Tree.",
+      "Exception (ii): the Person has not first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or does not strictly comply with all its terms and conditions and the bylaw.",
+      "Exception (iii): the Person is not complying with a requirement of the Director to Cut Down a Hazardous Tree under Division Seven."
+    ],
     "overrides": [
       {
         "kind": "exception",
-        "target": "5.1",
-        "targetEncoded": false,
+        "target": "5.1(a)",
+        "targetEncoded": true,
         "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
-        "note": "The 4.1 exceptions qualify both paragraphs (a) and (b)."
+        "note": "Division Five comprises 5.1(a)-(h) and 5.2; the one phrase carries an edge to each encoded paragraph."
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(b)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(c)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(d)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(e)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(f)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(g)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "5.1(h)",
+        "targetEncoded": true,
+        "words": "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw",
+        "note": ""
       },
       {
         "kind": "exception",
@@ -495,7 +641,7 @@
         "target": "6.2",
         "targetEncoded": true,
         "words": "has first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree",
-        "note": "Textual gap: the permit exception speaks of a permit to Cut Down; section 6.5 refers to Tree-damaging Activity done under a permit."
+        "note": "The permit must be obtained before the act. Textual gap: the exception speaks of a permit to Cut Down; section 6.5 refers to Tree-damaging Activity done under a permit."
       },
       {
         "kind": "exception",
@@ -562,7 +708,8 @@
       "K501-2.1-TREE",
       "K501-2.1-PRIVATE-LANDS",
       "K501-2.1-BOULEVARD",
-      "K501-2.1-CITY-LANDS"
+      "K501-2.1-CITY-LANDS",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -579,10 +726,17 @@
     "overrides": [
       {
         "kind": "exception",
-        "target": "4.1",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
         "words": "The provisions of Section 4.1 shall not apply",
         "note": "Section 5.1 takes the listed trees out of both Section 4.1 prohibitions, for a Person on their own Private Lands only. It does not reach Section 9.2 or Schedule \"A\"."
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
+        "words": "The provisions of Section 4.1 shall not apply",
+        "note": ""
       }
     ],
     "quote": "Hazardous and present an immediate danger to the safety of Persons or are likely to damage City Lands or Private Lands, as determined by a Tree Risk Assessor",
@@ -609,8 +763,15 @@
     "overrides": [
       {
         "kind": "exception",
-        "target": "4.1",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
+        "words": "The provisions of Section 4.1 shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
         "words": "The provisions of Section 4.1 shall not apply",
         "note": ""
       }
@@ -639,8 +800,15 @@
     "overrides": [
       {
         "kind": "exception",
-        "target": "4.1",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
+        "words": "The provisions of Section 4.1 shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
         "words": "The provisions of Section 4.1 shall not apply",
         "note": ""
       }
@@ -668,8 +836,15 @@
     "overrides": [
       {
         "kind": "exception",
-        "target": "4.1",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
+        "words": "The provisions of Section 4.1 shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
         "words": "The provisions of Section 4.1 shall not apply",
         "note": ""
       }
@@ -680,7 +855,8 @@
     "defLinks": [
       "K501-2.1-PERSON",
       "K501-2.1-PRIVATE-LANDS",
-      "K501-2.1-TREE"
+      "K501-2.1-TREE",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -697,8 +873,15 @@
     "overrides": [
       {
         "kind": "exception",
-        "target": "4.1",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
+        "words": "The provisions of Section 4.1 shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
         "words": "The provisions of Section 4.1 shall not apply",
         "note": ""
       }
@@ -711,7 +894,8 @@
       "K501-2.1-PRIVATE-LANDS",
       "K501-2.1-TREE",
       "K501-2.1-APPROVING-OFFICER",
-      "K501-2.1-CUT-DOWN"
+      "K501-2.1-CUT-DOWN",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -727,8 +911,15 @@
     "overrides": [
       {
         "kind": "exception",
-        "target": "4.1",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
+        "words": "The provisions of Section 4.1 shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
         "words": "The provisions of Section 4.1 shall not apply",
         "note": ""
       }
@@ -741,7 +932,8 @@
       "K501-2.1-PRIVATE-LANDS",
       "K501-2.1-TREE",
       "K501-2.1-APPROVING-OFFICER",
-      "K501-2.1-CUT-DOWN"
+      "K501-2.1-CUT-DOWN",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -750,15 +942,22 @@
     "section": "5.1",
     "kind": "exemption",
     "actor": "a Person on their own Private Lands",
-    "statement": "Section 4.1 does not apply to a Tree in a watercourse where the Person holds a permit to Cut Down the Tree under the City's Watercourses Regulations Bylaw.",
+    "statement": "Section 4.1 does not apply to a Tree in a watercourse where a Person (not necessarily the owner) has obtained a permit to Cut Down the Tree under the City's Watercourses Regulations Bylaw.",
     "conditions": [
       "The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands."
     ],
     "overrides": [
       {
         "kind": "exception",
-        "target": "4.1",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
+        "words": "The provisions of Section 4.1 shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
         "words": "The provisions of Section 4.1 shall not apply",
         "note": ""
       }
@@ -770,7 +969,8 @@
       "K501-2.1-PERSON",
       "K501-2.1-PRIVATE-LANDS",
       "K501-2.1-TREE",
-      "K501-2.1-CUT-DOWN"
+      "K501-2.1-CUT-DOWN",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -786,8 +986,15 @@
     "overrides": [
       {
         "kind": "exception",
-        "target": "4.1",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
+        "words": "The provisions of Section 4.1 shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
         "words": "The provisions of Section 4.1 shall not apply",
         "note": ""
       }
@@ -807,17 +1014,53 @@
     "section": "5.2",
     "kind": "exemption",
     "actor": "the City",
-    "statement": "The bylaw does not apply to City work on City Lands, to public works or services installed, repaired or maintained by or under the City's authority, or to the City's Cutting Down or removal of part of a Hazardous Tree under this bylaw.",
+    "statement": "The bylaw does not apply to City work on City Lands, to public works or services installed, repaired or maintained by or under the City's authority, or to the City's Cutting Down or removal of part of a Hazardous Tree under this bylaw. For a proposed Cutting Down of a Tree or Tree-damaging Activity, the exemption applies only if the Director has first reviewed and approved the work.",
     "conditions": [
-      "The work is carried out by or under the authority of the City."
+      "The work is carried out by or under the authority of the City.",
+      "Where the work is a proposed Cutting Down of a Tree or a Tree-damaging Activity, the Director has first reviewed and approved it."
     ],
     "overrides": [
       {
         "kind": "exception",
-        "target": "this bylaw",
-        "targetEncoded": false,
+        "target": "4.1(a)",
+        "targetEncoded": true,
         "words": "The provisions of this bylaw shall not apply",
-        "note": "Whole-bylaw exemption for City work, subject to the Director review proviso in K501-5.2-B."
+        "note": "Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). Edges reach the encoded prohibitions it disapplies."
+      },
+      {
+        "kind": "exception",
+        "target": "4.1(b)",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "9.2",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "9.3",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "12.1",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
+      },
+      {
+        "kind": "exception",
+        "target": "SchA(1)",
+        "targetEncoded": true,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": ""
       }
     ],
     "quote": "The provisions of this bylaw shall not apply to work carried out by or under the authority of the City on City Lands",
@@ -836,8 +1079,10 @@
     "section": "5.2",
     "kind": "duty",
     "actor": "the City",
-    "statement": "Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the Director must first review and approve the proposed work.",
-    "conditions": [],
+    "statement": "Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the City must not proceed until the Director has reviewed and approved the proposed work.",
+    "conditions": [
+      "The City proposes to Cut Down a Tree or carry out a Tree-damaging Activity."
+    ],
     "overrides": [],
     "quote": "whenever it is proposed by the City to Cut Down a Tree or carry out a Tree-damaging Activity, the proposed work shall first be reviewed and approved by the Director",
     "formula": null,
@@ -997,20 +1242,12 @@
     "section": "6.4",
     "kind": "power",
     "actor": "the Director",
-    "statement": "The Director may, in their discretion, refuse a Tree Cutting Permit for any reason, including where the Trees are on slopes of 30% or greater; are within a riparian area (as defined in the Riparian Areas Regulation), unless a development permit under the City's Riparian Areas Regulation Development Permit Area Guidelines authorizes development there that requires Trees to be Cut Down; are within a 7.5 m buffer abutting an established neighbourhood; or where large stands would be clear-cut with significant visual or wildlife-habitat impact.",
+    "statement": "The Director may, in their discretion, refuse a Tree Cutting Permit for any reason, including where the Trees are on slopes of 30% or greater; are within a riparian area (as defined in the Riparian Areas Regulation), unless a development permit under the City's Riparian Areas Regulation Development Permit Area Guidelines authorizes development there that requires Trees to be Cut Down; are within a 7.5 m buffer abutting an established neighbourhood; or where large stands of Trees will be clear-cut, creating a significant visual impact or affecting wildlife habitat.",
     "conditions": [
       "The listed grounds are examples; the Director may refuse for any reason.",
-      "A refusal under this section can be reconsidered by Council under Division Eight."
+      "Ground (b) does not apply where a development permit has been issued under the City's Riparian Areas Regulation Development Permit Area Guidelines authorizing development in the riparian area that requires Trees to be Cut Down."
     ],
-    "overrides": [
-      {
-        "kind": "exception",
-        "target": "the riparian-area refusal ground in paragraph 6.4(b)",
-        "targetEncoded": false,
-        "words": "unless a development permit has been issued under the City’s Riparian Areas Regulation Development Permit Area Guidelines",
-        "note": "Carve-out inside paragraph (b) only; the general power to refuse for any reason remains."
-      }
-    ],
+    "overrides": [],
     "quote": "refuse to issue a Tree Cutting Permit for any reason",
     "formula": null,
     "amounts": [],
@@ -1018,7 +1255,8 @@
       "K501-2.1-DIRECTOR",
       "K501-2.1-TREE-CUTTING-PERMIT",
       "K501-2.1-TREE",
-      "K501-2.1-CUT-DOWN"
+      "K501-2.1-CUT-DOWN",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -1026,7 +1264,7 @@
     "provision": "6.5",
     "section": "6.5",
     "kind": "prohibition",
-    "actor": "a holder of a Tree Cutting Permit",
+    "actor": "any Person who Cuts Down a Tree identified in an issued Tree Cutting Permit or undertakes Tree-damaging Activity under it",
     "statement": "Where a Tree Cutting Permit is issued, the Trees it identifies may be Cut Down, and any Tree-damaging Activity undertaken, only strictly in accordance with the permit.",
     "conditions": [
       "The Director has issued a Tree Cutting Permit."
@@ -1073,7 +1311,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "A Division Seven notice is validly given if delivered by personal service, or by registered mail to the owner's most recent address on the current assessment roll.",
-    "conditions": [],
+    "conditions": [
+      "The notice is delivered by personal service, or by registered mail to the owner's most recent address on the current assessment roll."
+    ],
     "overrides": [
       {
         "kind": "deeming",
@@ -1095,14 +1335,16 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "A Division Seven notice sent by registered mail is received five business days after posting.",
-    "conditions": [],
+    "conditions": [
+      "The Division Seven notice is sent by registered mail."
+    ],
     "overrides": [
       {
         "kind": "deeming",
         "target": "date of receipt of a mailed Division Seven notice",
         "targetEncoded": false,
         "words": "it shall be deemed to be received five (5) business days after the date of posting",
-        "note": "Fixes the receipt date that starts the 21-day period and the 14-day reconsideration period."
+        "note": "Fixes the receipt date that starts the 14-day reconsideration period in 8.2(a). The 21-day period in 7.1 runs from delivery; the text does not say whether deemed receipt fixes delivery."
       }
     ],
     "quote": "If the notice is sent by registered mail, it shall be deemed to be received five (5) business days after the date of posting.",
@@ -1148,7 +1390,8 @@
     "amounts": [],
     "defLinks": [
       "K501-2.1-PERSON",
-      "K501-2.1-DIRECTOR"
+      "K501-2.1-DIRECTOR",
+      "K501-2.1-CITY"
     ]
   },
   {
@@ -1193,7 +1436,9 @@
     "kind": "duty",
     "actor": "the Corporate Officer",
     "statement": "On receiving a written request, the Corporate Officer must schedule the time, date and place for Council to hear it.",
-    "conditions": [],
+    "conditions": [
+      "The Corporate Officer has received a written request for reconsideration."
+    ],
     "overrides": [],
     "quote": "the Corporate Officer shall schedule the time, date, and place for Council to hear the matter.",
     "formula": null,
@@ -1270,7 +1515,7 @@
     "section": "9.2",
     "kind": "prohibition",
     "actor": "any Person",
-    "statement": "No Person may Cut Down, plant, prune or spray any Tree, or undertake any Tree-damaging Activity, on a Boulevard. The Division Five exemptions do not apply to this prohibition.",
+    "statement": "No Person may Cut Down, plant, prune or spray any Tree, or undertake any Tree-damaging Activity, on a Boulevard. The section 5.1 exemptions do not apply to this prohibition; section 5.2 (City work) does.",
     "conditions": [],
     "overrides": [],
     "quote": "No Person shall Cut Down, plant, prune, or spray any Tree or undertake any Tree-damaging Activity on any Boulevard.",
@@ -1308,36 +1553,33 @@
     "id": "K501-9.3-B",
     "provision": "9.3",
     "section": "9.3",
-    "kind": "permission",
-    "actor": "any Person",
+    "kind": "duty",
+    "actor": "any Person requesting Boulevard tree work",
     "statement": "Any request for Boulevard tree work must be made to the Parks, Recreation, and Cultural Services Department, which evaluates it and takes any appropriate action.",
     "conditions": [],
     "overrides": [],
     "quote": "Any requests in this regard shall be made to the Parks, Recreation, and Cultural Services Department",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [
+      "K501-2.1-BOULEVARD",
+      "K501-2.1-TREE",
+      "K501-2.1-CUT-DOWN",
+      "K501-2.1-TREE-DAMAGING-ACTIVITY"
+    ]
   },
   {
     "id": "K501-9.4-A",
     "provision": "9.4",
     "section": "9.4",
-    "kind": "applicationGate",
+    "kind": "prohibition",
     "actor": "the City",
-    "statement": "Where the City is asked under 9.3 to Cut Down a Tree that the City did not plant, that self-seeded, or that straddles the property line, the work may proceed only after a cost-sharing agreement between the City and the owner of the adjacent Private Lands.",
+    "statement": "Where the City is asked under 9.3 to Cut Down a Tree that the City did not plant, that self-seeded, or that straddles the property line, the City must not undertake the work before a cost-sharing agreement between the City and the owner of the adjacent Private Lands is entered into.",
     "conditions": [
       "The City has been asked to Cut Down the Tree under section 9.3.",
       "The Tree was not planted by the City, self-seeded, or straddles the property line."
     ],
-    "overrides": [
-      {
-        "kind": "subjectTo",
-        "target": "9.3",
-        "targetEncoded": true,
-        "words": "any work shall be undertaken only after the entering into of a cost-sharing agreement",
-        "note": "Gates the Department's 9.3 work on the listed trees."
-      }
-    ],
+    "overrides": [],
     "quote": "any work shall be undertaken only after the entering into of a cost-sharing agreement between the City and the owner of adjacent Private Lands",
     "formula": null,
     "amounts": [],
@@ -1354,7 +1596,7 @@
     "section": "9.4",
     "kind": "definition",
     "actor": "the bylaw",
-    "statement": "Under a 9.4 cost-sharing agreement, the City and the adjacent owner each pay a portion of the Actual Cost, calculated by the City according to the percentages of the Tree on the Boulevard and on the Private Lands.",
+    "statement": "Under a 9.4 cost-sharing agreement, the City and the adjacent owner each pay a portion of the Actual Cost, calculated by the City taking into account the percentages of the Tree on the Boulevard and on the Private Lands.",
     "conditions": [],
     "overrides": [],
     "quote": "Such costs shall be calculated by the City taking into account the percentages of the Tree on the Boulevard and on Private Lands, respectively.",
@@ -1374,10 +1616,30 @@
     "section": "9.4",
     "kind": "power",
     "actor": "the City",
-    "statement": "If the property line must be located exactly, the City may obtain a survey, and the City bears its cost.",
-    "conditions": [],
+    "statement": "If the City must determine the exact location of the property line, it may obtain a survey.",
+    "conditions": [
+      "The City is required to determine the exact location of the property line."
+    ],
     "overrides": [],
-    "quote": "the City may obtain a survey, and the City will bear the cost of such survey.",
+    "quote": "in which case, the City may obtain a survey",
+    "formula": null,
+    "amounts": [],
+    "defLinks": [
+      "K501-2.1-CITY"
+    ]
+  },
+  {
+    "id": "K501-9.4-D",
+    "provision": "9.4",
+    "section": "9.4",
+    "kind": "duty",
+    "actor": "the City",
+    "statement": "The City bears the cost of a survey it obtains under 9.4.",
+    "conditions": [
+      "The City has obtained a survey to locate the property line."
+    ],
+    "overrides": [],
+    "quote": "the City will bear the cost of such survey.",
     "formula": null,
     "amounts": [],
     "defLinks": [
@@ -1412,7 +1674,7 @@
     "section": "10.1",
     "kind": "duty",
     "actor": "a Person whose contravention results in a Tree being Cut Down",
-    "statement": "In addition to any other penalty, a Person whose contravention of the bylaw contributes to or results in a Tree on Private Lands being Cut Down must, within 21 days of written notice from the Director, plant Replacement Trees on those Private Lands and maintain them for one year.",
+    "statement": "In addition to any other penalty, a Person whose contravention of the bylaw \"attributes to\" (read as contributes to) or results in a Tree on Private Lands being Cut Down must, within 21 days of written notice from the Director, plant Replacement Trees on those Private Lands and maintain them for one year.",
     "conditions": [
       "The Tree Cut Down was on Private Lands.",
       "The Director has given written notice; the 21 days run from receipt."
@@ -1436,7 +1698,7 @@
     "section": "10.1",
     "kind": "duty",
     "actor": "a Person whose contravention results in a Tree being Cut Down",
-    "statement": "In addition to any other penalty, a Person whose contravention of the bylaw contributes to or results in a Tree on City Lands being Cut Down must, within 21 days of written notice from the Director, pay the City the Replacement Cost Amount, to be used to plant and maintain Replacement Trees on the City Lands affected.",
+    "statement": "In addition to any other penalty, a Person whose contravention of the bylaw \"attributes to\" (read as contributes to) or results in a Tree on City Lands being Cut Down must, within 21 days of written notice from the Director, pay the City the Replacement Cost Amount, to be used to plant and maintain Replacement Trees on the City Lands affected.",
     "conditions": [
       "The Tree Cut Down was on City Lands.",
       "The Director has given written notice; the 21 days run from receipt."
@@ -1562,7 +1824,9 @@
     "kind": "definition",
     "actor": "the bylaw",
     "statement": "Where Trees are Cut Down or subjected to Tree-damaging Activity without authorization under the bylaw, or are not replaced or maintained as required, a separate offence is committed for each Tree.",
-    "conditions": [],
+    "conditions": [
+      "One or more Trees are Cut Down or subjected to Tree-damaging Activity other than as authorized by this bylaw, or one or more Trees are not replaced or maintained as required by this bylaw."
+    ],
     "overrides": [],
     "quote": "a separate offence is committed in respect of each Tree.",
     "formula": null,
@@ -1629,7 +1893,9 @@
     "kind": "prohibition",
     "actor": "any Person",
     "statement": "No Person may Cut Down a Tree or cause any Tree-damaging Activity on Boulevards or other City Lands.",
-    "conditions": [],
+    "conditions": [
+      "The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or construction or development activity is taking place adjacent to it (Schedule \"A\" opening sentence)."
+    ],
     "overrides": [],
     "quote": "No Person shall Cut Down a Tree or cause any Tree-damaging Activity on Boulevards or other City Lands.",
     "formula": null,
@@ -1651,7 +1917,7 @@
     "actor": "a Person undertaking construction adjacent to a Tree",
     "statement": "A Person undertaking construction next to a Tree must carry out tree protection measures under Schedule \"A\" at their own expense, and must provide security for the Tree's Replacement Cost Amount and removal costs in case the Tree dies from construction-related activities.",
     "conditions": [
-      "The Tree is on a Boulevard or other City Lands, per the Schedule's opening sentence."
+      "The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or construction or development activity is taking place adjacent to it (Schedule \"A\" opening sentence)."
     ],
     "overrides": [],
     "quote": "Any Person undertaking construction adjacent to a Tree will be required to undertake Tree protection measures",
@@ -1671,6 +1937,7 @@
     "actor": "a Person undertaking construction",
     "statement": "Where a Tree can be relocated with the Director's prior written consent, the Person undertaking construction must pay all costs of relocating it successfully and maintaining it for one year, and must post security with the City for those costs.",
     "conditions": [
+      "The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or construction or development activity is taking place adjacent to it (Schedule \"A\" opening sentence).",
       "The Director has given prior written consent to relocation."
     ],
     "overrides": [],
@@ -1692,7 +1959,9 @@
     "actor": "the City",
     "statement": "If all attempts to protect, relocate or maintain the Trees fail, the City will use the security to plant and maintain Replacement Trees.",
     "conditions": [
-      "All attempts to protect, relocate or maintain the Trees have failed."
+      "The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or construction or development activity is taking place adjacent to it (Schedule \"A\" opening sentence).",
+      "All attempts to protect, relocate or maintain the Trees have failed.",
+      "Security has been provided under this Schedule."
     ],
     "overrides": [],
     "quote": "the City will use the security provided in order to undertake Replacement Tree planting and maintenance",
@@ -1709,11 +1978,11 @@
     "provision": "SchA(5)",
     "section": "SchA",
     "kind": "duty",
-    "actor": "a Person undertaking construction",
-    "statement": "Before a Building Permit is issued, open mesh see-through fencing must be erected around the Tree at the drip line. The basic setback is 30 cm from the base of the Tree for each 2.5 cm of dbh, as shown in the Schedule's table, which runs from 2.5 cm (30 cm setback) to 80 cm or 30 inches and over (9.0 m setback).",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
+    "statement": "Before a Building Permit is issued, open mesh see-through fencing must be erected around the Tree at the drip line. The basic setback is 30 cm from the base of the Tree for each 2.5 cm of dbh, as shown in the Schedule's table, which runs from 2.5 cm (30 cm setback) to 80 cm or 30 inches and over (9.0 m setback). Marked gap: three metric rows of the printed table (18 cm, 23 cm, 80 cm) do not follow the stated 30-cm-per-2.5-cm rule, and the open-ended last row conflicts with the rule for larger trees.",
     "conditions": [
-      "The fencing must be up before the Building Permit is issued.",
-      "Three metric rows of the table (18 cm, 23 cm, 80 cm) do not follow the stated 30-cm-per-2.5-cm rule; see KamTrees501Logic."
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).",
+      "The fencing must be up before the Building Permit is issued."
     ],
     "overrides": [],
     "quote": "The basic requirement is for a setback of thirty centimetres (30 cm) (twelve inches [12”]) from the base of the Tree for each two and one half centimetres (2.5 cm) (one inch [1”]) of tree diameter",
@@ -1730,9 +1999,11 @@
     "provision": "SchA(6)",
     "section": "SchA",
     "kind": "prohibition",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "Heavy equipment must not be driven over the area within the drip line.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence)."
+    ],
     "overrides": [],
     "quote": "No heavy equipment shall be driven over the area within the drip line",
     "formula": null,
@@ -1746,9 +2017,11 @@
     "provision": "SchA(7)",
     "section": "SchA",
     "kind": "prohibition",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "Soil, construction materials and excavated materials must not be stockpiled within the drip line.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence)."
+    ],
     "overrides": [],
     "quote": "Stockpiling of soil, construction materials, or excavated materials shall not be permitted within the drip line.",
     "formula": null,
@@ -1762,9 +2035,11 @@
     "provision": "SchA(8)",
     "section": "SchA",
     "kind": "prohibition",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "No utility or service line, including a temporary line, may interfere with the Trees.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence)."
+    ],
     "overrides": [],
     "quote": "No utility or service lines, including temporary lines, shall be allowed to interfere with the Trees.",
     "formula": null,
@@ -1778,9 +2053,11 @@
     "provision": "SchA(9)",
     "section": "SchA",
     "kind": "prohibition",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "The Trees must not be used to support signs, lights, cables, fencing or any other structure.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence)."
+    ],
     "overrides": [],
     "quote": "The Trees shall not be used to support signs, lights, cables, fencing, or any other structures.",
     "formula": null,
@@ -1794,9 +2071,12 @@
     "provision": "SchA(10)",
     "section": "SchA",
     "kind": "duty",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "Necessary precautions must be taken to protect Trees close enough to construction works to put their health at risk, for example from heat, liquid contaminants, concrete, asphalt or paint.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).",
+      "The Trees' proximity would expose them to construction works that would jeopardize their health."
+    ],
     "overrides": [],
     "quote": "Necessary precautions shall be taken to protect the Trees",
     "formula": null,
@@ -1810,9 +2090,12 @@
     "provision": "SchA(11)",
     "section": "SchA",
     "kind": "duty",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "Where excavation is needed, or grades cannot be kept close to the Trees, hydro-excavation, pushing or pulling of services, or hand excavation must be used to protect them.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).",
+      "Excavation is necessary, or existing grades cannot be maintained in close proximity to the Trees."
+    ],
     "overrides": [],
     "quote": "hydro-excavating, pushing/pulling of services, or hand excavating shall be carried out to protect the Trees.",
     "formula": null,
@@ -1826,9 +2109,12 @@
     "provision": "SchA(12)",
     "section": "SchA",
     "kind": "duty",
-    "actor": "a Person undertaking construction",
-    "statement": "Where tunnelling is used, backfilling must leave no air pockets.",
-    "conditions": [],
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
+    "statement": "Where tunnelling has been used, extreme care must be taken in backfilling to ensure no air pockets remain.",
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).",
+      "Tunnelling has been used."
+    ],
     "overrides": [],
     "quote": "Where tunnelling has been used, extreme care must be taken when backfilling to ensure that no air pockets remain.",
     "formula": null,
@@ -1840,9 +2126,12 @@
     "provision": "SchA(13)",
     "section": "SchA",
     "kind": "duty",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "Roots over 25 mm in diameter that are cut or left exposed must be cut with straight edges.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).",
+      "Tree roots over 25 mm in diameter are cut or left exposed."
+    ],
     "overrides": [],
     "quote": "they shall be cut to have straight edges to minimize root injury.",
     "formula": null,
@@ -1856,9 +2145,12 @@
     "provision": "SchA(14)",
     "section": "SchA",
     "kind": "duty",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "Trenches near Trees must be backfilled with high-quality topsoil or a soil mixture the City approves.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).",
+      "Trenches near Trees are being backfilled."
+    ],
     "overrides": [],
     "quote": "a high-quality top soil or soil mixture that is approved by the City must be used to promote the growth of roots.",
     "formula": null,
@@ -1873,9 +2165,12 @@
     "provision": "SchA(15)",
     "section": "SchA",
     "kind": "duty",
-    "actor": "a Person undertaking construction",
+    "actor": "a Person undertaking construction (inferred; the bullet is passive)",
     "statement": "Trees to be retained must be watered in June, July, August and September, subject to applicable watering guidelines and restrictions.",
-    "conditions": [],
+    "conditions": [
+      "Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).",
+      "The Tree is to be retained."
+    ],
     "overrides": [],
     "quote": "All Trees that are to be retained shall be kept watered during the months of June, July, August, and September",
     "formula": null,

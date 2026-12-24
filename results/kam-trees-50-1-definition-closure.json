@@ -1,5 +1,5 @@
 {
-  "count": 25,
+  "count": 32,
   "encodedInBlock": [
     {
       "term": "actual cost",
@@ -89,33 +89,58 @@
   "encodedEarlier": [],
   "gaps": [
     {
-      "term": "Council / Corporate Officer",
-      "definedAt": "Community Charter; section 1.2 of the bylaw",
-      "reason": "Provincial definitions, outside this municipal slice."
+      "term": "Council",
+      "definedAt": "Community Charter (via section 1.2)",
+      "reason": "Provincial definition, outside this slice."
+    },
+    {
+      "term": "Corporate Officer",
+      "definedAt": "Community Charter (via section 1.2)",
+      "reason": "Provincial definition, outside this slice."
+    },
+    {
+      "term": "owner",
+      "definedAt": "Community Charter (via section 1.2)",
+      "reason": "Provincial definition, outside this slice."
+    },
+    {
+      "term": "assessment roll",
+      "definedAt": "Assessment Act (via section 1.2)",
+      "reason": "Provincial definition, outside this slice."
     },
     {
       "term": "highway",
       "definedAt": "Community Charter Schedule",
-      "reason": "Used inside \"Boulevard\"; provincial definition not encoded."
+      "reason": "Used inside \"Boulevard\"; not encoded."
     },
     {
       "term": "managed forest land",
       "definedAt": "Assessment Act",
-      "reason": "Cross-referenced by 5.1(b); provincial definition not encoded."
+      "reason": "Cross-referenced by 5.1(b); not encoded."
+    },
+    {
+      "term": "watercourse",
+      "definedAt": "Watercourses Regulations Bylaw (not cited by number)",
+      "reason": "Not encoded."
     },
     {
       "term": "riparian area",
       "definedAt": "Riparian Areas Regulation",
-      "reason": "Cross-referenced by 6.4(b); provincial definition not encoded."
+      "reason": "Cross-referenced by 6.4(b); not encoded."
     },
     {
       "term": "zoned Residential",
-      "definedAt": "Zoning Bylaw No. 55",
-      "reason": "Zoning classes are a separate block (kam-zoning-55); not encoded."
+      "definedAt": "the City's Zoning Bylaw (number not stated in this bylaw)",
+      "reason": "Not encoded."
     },
     {
-      "term": "Development Permit / Building Permit",
-      "definedAt": "Local Government Act; Building Regulation Bylaw No. 11-84",
+      "term": "Development Permit",
+      "definedAt": "Local Government Act",
+      "reason": "Outside this slice."
+    },
+    {
+      "term": "Building Permit",
+      "definedAt": "the City's building bylaw (number not stated in this bylaw)",
       "reason": "Outside this slice."
     }
   ],
@@ -129,8 +154,8 @@
       "reason": "Ticket fine amounts are not encoded."
     },
     {
-      "term": "Urban/Wildland Interface Policy; Watercourses Regulations Bylaw",
-      "reason": "Referenced instruments not encoded."
+      "term": "Urban/Wildland Interface Policy",
+      "reason": "Referenced instrument not encoded."
     },
     {
       "term": "established neighbourhood; large stands; significant visual impact",

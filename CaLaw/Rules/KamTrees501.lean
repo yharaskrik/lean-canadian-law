@@ -20,7 +20,7 @@ def rule_K501_2 : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Tree Protection Bylaw No. 24-35, 1998, and all its amendments are repealed; this bylaw replaces it.",
+    statement := "Tree Protection Bylaw No. 24-35, 1998, and all its amendments are repealed. A repeal is carried as kind definition by convention; the rule shape has no repeal kind.",
     conditions := [],
     overrides := [
     ],
@@ -51,7 +51,7 @@ def rule_K501_1_2 : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "A word or expression this bylaw does not define has its meaning under the Local Government Act, the Community Charter, the Interpretation Act, or successor legislation.",
-    conditions := [],
+    conditions := ["The word or expression is not defined in this bylaw."],
     overrides := [
     ],
     quote := "Unless otherwise defined herein, all words or expressions used in this bylaw shall have the same meaning as defined in the Local Government Act, the Community Charter, the Interpretation Act, or any successor legislation",
@@ -112,7 +112,7 @@ def rule_K501_2_1_ACTUAL_COST : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Actual Cost means, for work done by the City or its agents under this bylaw, all direct costs of the work plus 15% of those direct costs for administration and indirect costs.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "the value of all direct costs of work, including, without limitation, wages, contracted services, materials, and supplies plus an additional 15% of the value of such direct costs",
@@ -127,7 +127,7 @@ def rule_K501_2_1_APPROVING_OFFICER : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Approving Officer means the Person appointed by Council under the Land Titles Act, and includes that Person's deputy.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means the Person duly appointed by Council in accordance with the Land Titles Act and includes that Person’s deputy",
@@ -142,7 +142,7 @@ def rule_K501_2_1_BOULEVARD : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Boulevard means the part of a highway between the curb line or lateral line of a roadway and the adjoining property or roadway, including curbs, sidewalks, slopes, ditches, flat lands and cycle paths.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means that portion of a highway between the curb line or the lateral line of a roadway and the adjoining property or roadway",
@@ -157,7 +157,7 @@ def rule_K501_2_1_CERTIFIED_ARBORIST : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Certified Arborist means a Person certified by the International Society of Arboriculture or the National Arborist Association, or certified as an Arborist Technician by the Industry Training Authority of BC.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means a Person certified by the International Society of Arboriculture and/or the National Arborist Association",
@@ -172,7 +172,7 @@ def rule_K501_2_1_CITY : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "City means the City of Kamloops.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "“CITY” means the City of Kamloops.",
@@ -187,7 +187,7 @@ def rule_K501_2_1_CITY_COUNCIL : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "City Council means the municipal Council of the City of Kamloops.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "“CITY COUNCIL” means the municipal Council of the City of Kamloops.",
@@ -202,7 +202,7 @@ def rule_K501_2_1_CITY_LANDS : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "City Lands means all land within the City's boundaries that is under the City's care, management or jurisdiction, or vested in, owned or held by the City.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means all areas or lands within the municipal boundaries of the City of Kamloops that are under the care, management, or jurisdiction of the City of Kamloops",
@@ -217,7 +217,7 @@ def rule_K501_2_1_CUT_DOWN : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Cut Down or Cutting means to cut down, kill or remove a Tree by any means, including pulling up, pushing, pulling over or otherwise felling it.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means to cut down, kill, or remove a Tree by any means and includes to pull up, push, pull over, or otherwise fall a Tree",
@@ -232,7 +232,7 @@ def rule_K501_2_1_DIRECTOR : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Director means the City's Parks, Recreation, and Cultural Services Director and any duly authorized delegate.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means the Person appointed by the City as the Parks, Recreation, and Cultural Services Director and any duly authorized delegate",
@@ -247,13 +247,13 @@ def rule_K501_2_1_HAZARDOUS_TREE : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Hazardous Tree means a Tree that the Director, taking into account a Certified Arborist's information, has determined is a hazard to the safety of Persons on City Lands, or is damaging or interfering with, or likely to damage or interfere with, City improvements, roads, sidewalks, pathways or utility infrastructure, or private utility infrastructure on, over or under a Boulevard or City Lands.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "the Director, taking into account information provided by a Certified Arborist, has determined to be a hazard to the safety of Persons on city Lands",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-TREE", "K501-2.1-DIRECTOR", "K501-2.1-CERTIFIED-ARBORIST", "K501-2.1-PERSON", "K501-2.1-CITY-LANDS", "K501-2.1-BOULEVARD"] }
+    defLinks := ["K501-2.1-TREE", "K501-2.1-DIRECTOR", "K501-2.1-CERTIFIED-ARBORIST", "K501-2.1-PERSON", "K501-2.1-CITY-LANDS", "K501-2.1-BOULEVARD", "K501-2.1-CITY"] }
 
 def rule_K501_2_1_PERSON : Rule :=
   { id := "K501-2.1-PERSON",
@@ -262,7 +262,7 @@ def rule_K501_2_1_PERSON : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Person includes a natural person, company, corporation, partnership, firm, association, society or party, and their personal or other legal representatives.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "includes a natural Person, a company, corporation, partnership, firm, association, society, or party",
@@ -277,7 +277,7 @@ def rule_K501_2_1_PRIVATE_LANDS : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Private Lands means all land within the City's boundaries that is not City Lands.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means all lands within the municipal boundaries of the City of Kamloops that are not City Lands.",
@@ -292,7 +292,7 @@ def rule_K501_2_1_REPLACEMENT_COST_AMOUNT : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Replacement Cost Amount means the Actual Cost of planting Replacement Trees, as the Director determines under the Guide for Plant Appraisal (9th edition or its replacement), plus the Director's estimate of the Actual Cost of maintaining them for one year.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "the estimated Actual Cost of maintaining the Replacement Trees for a period of one (1) year, as determined by the Director.",
@@ -307,7 +307,7 @@ def rule_K501_2_1_REPLACEMENT_TREES : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Replacement Trees means two replacement Trees for each Tree Cut Down in contravention, planted as close as viably possible to the same location, of a species and size the Director determines, and generally of the largest stock that can viably be planted.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means two (2) replacement Trees for each Tree that is Cut Down in contravention",
@@ -322,7 +322,7 @@ def rule_K501_2_1_TREE : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Tree means a member of any coniferous or deciduous species with one or more self-supporting trunks or stems, including its roots, branches, trunk or stems, crown, or any part of it.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means a member of any coniferous or deciduous species having one or more self-supporting trunks/stems",
@@ -337,13 +337,13 @@ def rule_K501_2_1_TREE_CUTTING_PERMIT : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Tree Cutting Permit means a permit issued under Division Six by the Parks, Recreation, and Cultural Services Department allowing the Cutting, removal and replacement of Trees under the permit's conditions.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means a Tree Cutting Permit issued pursuant to Division Six of this bylaw",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-CUT-DOWN", "K501-2.1-TREE"] }
+    defLinks := ["K501-2.1-CUT-DOWN", "K501-2.1-TREE", "K501-2.1-CITY"] }
 
 def rule_K501_2_1_TREE_DAMAGING_ACTIVITY : Rule :=
   { id := "K501-2.1-TREE-DAMAGING-ACTIVITY",
@@ -351,8 +351,8 @@ def rule_K501_2_1_TREE_DAMAGING_ACTIVITY : Rule :=
     sectionLabel := "2.1",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Tree-damaging Activity means any activity that causes a Tree to die, or to decline so that it will die sooner than it otherwise would, including girdling, ringing, poisoning or damaging the trunk; excessive or non-ANSI A300 pruning, crown raising or topping; and, inside a Tree Protection Zone, cutting, damaging or undermining roots, placing fill, materials, asphalt or harmful substances, operating heavy equipment over roots, building or placing a structure, removing soil, and blasting (inside or outside the zone) that damages roots or disturbs soil in the zone. The list is not exhaustive.",
-    conditions := [],
+    statement := "Tree-damaging Activity means any activity that causes a Tree to die, or to decline so that it will die sooner than it otherwise would, including girdling, ringing, poisoning or damaging the trunk; removing bark, denting or gouging; excessive pruning, crown raising or topping, or pruning not in accordance with ANSI A300; and, inside a Tree Protection Zone, cutting, damaging or undermining roots, placing fill, materials, asphalt or harmful substances, operating heavy equipment over roots, building or placing a structure, removing soil, and blasting (inside or outside the zone) that damages roots or disturbs soil in the zone. The list is not exhaustive.",
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means any activity or action that causes a Tree to die or to decline in health to the extent that it will die sooner than it would have had the activity or action not occurred",
@@ -367,7 +367,7 @@ def rule_K501_2_1_TREE_PROTECTION_ZONE : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Tree Protection Zone means the area around a Tree, including at least the canopy and root zone, as the Director determines. The bylaw sets no formula for it; Schedule \"A\" separately sets a construction fencing setback.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means the area around a Tree, including, but not limited to, the area occupied by the canopy and root zone and is to be determined by the Director.",
@@ -382,7 +382,7 @@ def rule_K501_2_1_TREE_RISK_ASSESSOR : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Tree Risk Assessor means a Certified Arborist with a current Tree Risk Assessment Qualification from the International Society of Arboriculture.",
-    conditions := [],
+    conditions := ["Unless the context otherwise requires."],
     overrides := [
     ],
     quote := "means a Certified Arborist who has obtained a current Tree Risk Assessment Qualification from the International Society of Arboriculture.",
@@ -411,10 +411,17 @@ def rule_K501_4_1_a : Rule :=
     sectionLabel := "4.1",
     kind := .prohibition,
     actor := "any Person",
-    statement := "No Person may Cut Down a Tree or permit a Tree to be Cut Down, unless the Person is exempt under Division Five for that Tree, holds a Tree Cutting Permit that specifically permits the Cutting and strictly complies with it and the bylaw, or is complying with a Director's Division Seven requirement to Cut Down a Hazardous Tree.",
-    conditions := ["The Tree is on any land in the City; the prohibition is not limited to Private Lands."],
+    statement := "No Person may Cut Down a Tree, on any land in the City, or permit a Tree to be Cut Down, unless the Person is exempt under Division Five for that Tree, holds a Tree Cutting Permit that specifically permits the Cutting and strictly complies with it and the bylaw, or is complying with a Director's Division Seven requirement to Cut Down a Hazardous Tree.",
+    conditions := ["Exception (i): the Person is not specifically exempt under Division Five with respect to the Tree.", "Exception (ii): the Person has not first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or does not strictly comply with all its terms and conditions and the bylaw.", "Exception (iii): the Person is not complying with a requirement of the Director to Cut Down a Hazardous Tree under Division Seven."],
     overrides := [
-      { kind := .exception, target := "5.1", targetEncoded := false, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "Division Five comprises sections 5.1 and 5.2; the one phrase carries an edge to each." },
+      { kind := .exception, target := "5.1(a)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "Division Five comprises 5.1(a)-(h) and 5.2; the one phrase carries an edge to each encoded paragraph." },
+      { kind := .exception, target := "5.1(b)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(c)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(d)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(e)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(f)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(g)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(h)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
       { kind := .exception, target := "5.2", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
       { kind := .exception, target := "6.2", targetEncoded := true, words := "has first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree", note := "The permit must be obtained first, and the Person must strictly comply with all its terms and the bylaw." },
       { kind := .exception, target := "7.1", targetEncoded := true, words := "is complying with a requirement of the Director to Cut Down a Hazardous Tree in accordance with Division Seven of this bylaw", note := "Only compliance with a Director's Division Seven requirement qualifies." },
@@ -430,12 +437,19 @@ def rule_K501_4_1_b : Rule :=
     sectionLabel := "4.1",
     kind := .prohibition,
     actor := "any Person",
-    statement := "No Person may undertake a Tree-damaging Activity or permit one to occur, unless the Person is exempt under Division Five for that Tree, holds and strictly complies with a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or is complying with a Director's Division Seven requirement to Cut Down a Hazardous Tree. The permit exception, read literally, names only a permit to Cut Down a Tree; it does not mention a permit for a Tree-damaging Activity, although section 6.5 contemplates one.",
-    conditions := [],
+    statement := "No Person may undertake a Tree-damaging Activity or permit one to occur, unless the Person is exempt under Division Five for that Tree, has first obtained, and strictly complies with, a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or is complying with a Director's Division Seven requirement to Cut Down a Hazardous Tree. The permit exception, read literally, names only a permit to Cut Down a Tree; it does not mention a permit for a Tree-damaging Activity, although section 6.5 contemplates one.",
+    conditions := ["Exception (i): the Person is not specifically exempt under Division Five with respect to the Tree.", "Exception (ii): the Person has not first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or does not strictly comply with all its terms and conditions and the bylaw.", "Exception (iii): the Person is not complying with a requirement of the Director to Cut Down a Hazardous Tree under Division Seven."],
     overrides := [
-      { kind := .exception, target := "5.1", targetEncoded := false, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "The 4.1 exceptions qualify both paragraphs (a) and (b)." },
+      { kind := .exception, target := "5.1(a)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "Division Five comprises 5.1(a)-(h) and 5.2; the one phrase carries an edge to each encoded paragraph." },
+      { kind := .exception, target := "5.1(b)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(c)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(d)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(e)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(f)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(g)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
+      { kind := .exception, target := "5.1(h)", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
       { kind := .exception, target := "5.2", targetEncoded := true, words := "is specifically exempt from these prohibitions in accordance with Division Five of this bylaw", note := "" },
-      { kind := .exception, target := "6.2", targetEncoded := true, words := "has first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree", note := "Textual gap: the permit exception speaks of a permit to Cut Down; section 6.5 refers to Tree-damaging Activity done under a permit." },
+      { kind := .exception, target := "6.2", targetEncoded := true, words := "has first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree", note := "The permit must be obtained before the act. Textual gap: the exception speaks of a permit to Cut Down; section 6.5 refers to Tree-damaging Activity done under a permit." },
       { kind := .exception, target := "7.1", targetEncoded := true, words := "is complying with a requirement of the Director to Cut Down a Hazardous Tree in accordance with Division Seven of this bylaw", note := "" },
     ],
     quote := "undertake any Tree-damaging Activity or permit any Tree-damaging Activity to occur",
@@ -472,7 +486,7 @@ def rule_K501_4_3 : Rule :=
     quote := "No Person shall cause or allow roots from a Tree located on Private Lands to damage or interfere with City improvements",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-PERSON", "K501-2.1-TREE", "K501-2.1-PRIVATE-LANDS", "K501-2.1-BOULEVARD", "K501-2.1-CITY-LANDS"] }
+    defLinks := ["K501-2.1-PERSON", "K501-2.1-TREE", "K501-2.1-PRIVATE-LANDS", "K501-2.1-BOULEVARD", "K501-2.1-CITY-LANDS", "K501-2.1-CITY"] }
 
 def rule_K501_5_1_a : Rule :=
   { id := "K501-5.1-a",
@@ -483,7 +497,8 @@ def rule_K501_5_1_a : Rule :=
     statement := "Section 4.1 does not apply to a Tree that a Tree Risk Assessor has determined is hazardous and presents an immediate danger to the safety of Persons, or is likely to damage City Lands or Private Lands.",
     conditions := ["The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands.", "The determination is made by a Tree Risk Assessor, not the Director."],
     overrides := [
-      { kind := .exception, target := "4.1", targetEncoded := false, words := "The provisions of Section 4.1 shall not apply", note := "Section 5.1 takes the listed trees out of both Section 4.1 prohibitions, for a Person on their own Private Lands only. It does not reach Section 9.2 or Schedule \"A\"." },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "Section 5.1 takes the listed trees out of both Section 4.1 prohibitions, for a Person on their own Private Lands only. It does not reach Section 9.2 or Schedule \"A\"." },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
     ],
     quote := "Hazardous and present an immediate danger to the safety of Persons or are likely to damage City Lands or Private Lands, as determined by a Tree Risk Assessor",
     formula := none,
@@ -499,7 +514,8 @@ def rule_K501_5_1_b : Rule :=
     statement := "Section 4.1 does not apply to a Tree on land defined as \"managed forest land\" in the Assessment Act.",
     conditions := ["The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands."],
     overrides := [
-      { kind := .exception, target := "4.1", targetEncoded := false, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
     ],
     quote := "Located on lands defined as “managed forest land” in the Assessment Act",
     formula := none,
@@ -515,7 +531,8 @@ def rule_K501_5_1_c : Rule :=
     statement := "Section 4.1 does not apply to a Tree that is both less than 5 m tall and less than 10 cm in diameter.",
     conditions := ["The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands.", "Both limits must be met.", "The bylaw does not say where diameter is measured for this paragraph; the dbh footnote is in Schedule \"A\"."],
     overrides := [
-      { kind := .exception, target := "4.1", targetEncoded := false, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
     ],
     quote := "Less than five metres (5 m) in height and less than ten centimetres (10 cm) in diameter",
     formula := none,
@@ -531,12 +548,13 @@ def rule_K501_5_1_d : Rule :=
     statement := "Section 4.1 does not apply to a Tree on a parcel of less than 2 hectares that is zoned Residential under the City's Zoning Bylaw.",
     conditions := ["The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands.", "Both the size limit and the Residential zoning must be met."],
     overrides := [
-      { kind := .exception, target := "4.1", targetEncoded := false, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
     ],
     quote := "Located on parcels of land less than two hectares (2 ha) in size and zoned Residential in accordance with the City’s Zoning Bylaw",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-TREE"] }
+    defLinks := ["K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-TREE", "K501-2.1-CITY"] }
 
 def rule_K501_5_1_e : Rule :=
   { id := "K501-5.1-e",
@@ -547,12 +565,13 @@ def rule_K501_5_1_e : Rule :=
     statement := "Section 4.1 does not apply to a Tree on land under development with subdivision approval from the Approving Officer, or a Development Permit or Building Permit issued by the City, to the extent the approved work requires Trees to be Cut Down.",
     conditions := ["The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands.", "The exemption extends only to the Trees whose Cutting the approved work requires."],
     overrides := [
-      { kind := .exception, target := "4.1", targetEncoded := false, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
     ],
     quote := "to the extent that in order to be carried out, the approved subdivision, development, or building requires Trees to be Cut Down",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-TREE", "K501-2.1-APPROVING-OFFICER", "K501-2.1-CUT-DOWN"] }
+    defLinks := ["K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-TREE", "K501-2.1-APPROVING-OFFICER", "K501-2.1-CUT-DOWN", "K501-2.1-CITY"] }
 
 def rule_K501_5_1_f : Rule :=
   { id := "K501-5.1-f",
@@ -563,12 +582,13 @@ def rule_K501_5_1_f : Rule :=
     statement := "Section 4.1 does not apply to a Tree that the Approving Officer or the Building and Engineering Development Manager has requested be Cut Down under the City's Urban/Wildland Interface Policy.",
     conditions := ["The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands."],
     overrides := [
-      { kind := .exception, target := "4.1", targetEncoded := false, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
     ],
     quote := "Requested to be Cut Down by the Approving Officer or the Building and Engineering Development Manager in accordance with the City's Urban/Wildland Interface Policy",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-TREE", "K501-2.1-APPROVING-OFFICER", "K501-2.1-CUT-DOWN"] }
+    defLinks := ["K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-TREE", "K501-2.1-APPROVING-OFFICER", "K501-2.1-CUT-DOWN", "K501-2.1-CITY"] }
 
 def rule_K501_5_1_g : Rule :=
   { id := "K501-5.1-g",
@@ -576,15 +596,16 @@ def rule_K501_5_1_g : Rule :=
     sectionLabel := "5.1",
     kind := .exemption,
     actor := "a Person on their own Private Lands",
-    statement := "Section 4.1 does not apply to a Tree in a watercourse where the Person holds a permit to Cut Down the Tree under the City's Watercourses Regulations Bylaw.",
+    statement := "Section 4.1 does not apply to a Tree in a watercourse where a Person (not necessarily the owner) has obtained a permit to Cut Down the Tree under the City's Watercourses Regulations Bylaw.",
     conditions := ["The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands."],
     overrides := [
-      { kind := .exception, target := "4.1", targetEncoded := false, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
     ],
     quote := "Located in a watercourse where a Person has obtained a permit to Cut Down the Tree(s) in accordance with the City’s Watercourses Regulations Bylaw",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-TREE", "K501-2.1-CUT-DOWN"] }
+    defLinks := ["K501-2.1-PERSON", "K501-2.1-PRIVATE-LANDS", "K501-2.1-TREE", "K501-2.1-CUT-DOWN", "K501-2.1-CITY"] }
 
 def rule_K501_5_1_h : Rule :=
   { id := "K501-5.1-h",
@@ -595,7 +616,8 @@ def rule_K501_5_1_h : Rule :=
     statement := "Section 4.1 does not apply to Russian olive (Elaeagnus angustifolia), Siberian elm (Ulmus pumila) or Tree of Heaven (Ailanthus altissima).",
     conditions := ["The Person is on their own Private Lands, and the Tree (including its limbs) is on those Private Lands."],
     overrides := [
-      { kind := .exception, target := "4.1", targetEncoded := false, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of Section 4.1 shall not apply", note := "" },
     ],
     quote := "Any of the following invasive species",
     formula := none,
@@ -608,10 +630,15 @@ def rule_K501_5_2_A : Rule :=
     sectionLabel := "5.2",
     kind := .exemption,
     actor := "the City",
-    statement := "The bylaw does not apply to City work on City Lands, to public works or services installed, repaired or maintained by or under the City's authority, or to the City's Cutting Down or removal of part of a Hazardous Tree under this bylaw.",
-    conditions := ["The work is carried out by or under the authority of the City."],
+    statement := "The bylaw does not apply to City work on City Lands, to public works or services installed, repaired or maintained by or under the City's authority, or to the City's Cutting Down or removal of part of a Hazardous Tree under this bylaw. For a proposed Cutting Down of a Tree or Tree-damaging Activity, the exemption applies only if the Director has first reviewed and approved the work.",
+    conditions := ["The work is carried out by or under the authority of the City.", "Where the work is a proposed Cutting Down of a Tree or a Tree-damaging Activity, the Director has first reviewed and approved it."],
     overrides := [
-      { kind := .exception, target := "this bylaw", targetEncoded := false, words := "The provisions of this bylaw shall not apply", note := "Whole-bylaw exemption for City work, subject to the Director review proviso in K501-5.2-B." },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). Edges reach the encoded prohibitions it disapplies." },
+      { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
+      { kind := .exception, target := "9.2", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
+      { kind := .exception, target := "9.3", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
+      { kind := .exception, target := "12.1", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
+      { kind := .exception, target := "SchA(1)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
     ],
     quote := "The provisions of this bylaw shall not apply to work carried out by or under the authority of the City on City Lands",
     formula := none,
@@ -624,8 +651,8 @@ def rule_K501_5_2_B : Rule :=
     sectionLabel := "5.2",
     kind := .duty,
     actor := "the City",
-    statement := "Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the Director must first review and approve the proposed work.",
-    conditions := [],
+    statement := "Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the City must not proceed until the Director has reviewed and approved the proposed work.",
+    conditions := ["The City proposes to Cut Down a Tree or carry out a Tree-damaging Activity."],
     overrides := [
     ],
     quote := "whenever it is proposed by the City to Cut Down a Tree or carry out a Tree-damaging Activity, the proposed work shall first be reviewed and approved by the Director",
@@ -745,22 +772,21 @@ def rule_K501_6_4 : Rule :=
     sectionLabel := "6.4",
     kind := .power,
     actor := "the Director",
-    statement := "The Director may, in their discretion, refuse a Tree Cutting Permit for any reason, including where the Trees are on slopes of 30% or greater; are within a riparian area (as defined in the Riparian Areas Regulation), unless a development permit under the City's Riparian Areas Regulation Development Permit Area Guidelines authorizes development there that requires Trees to be Cut Down; are within a 7.5 m buffer abutting an established neighbourhood; or where large stands would be clear-cut with significant visual or wildlife-habitat impact.",
-    conditions := ["The listed grounds are examples; the Director may refuse for any reason.", "A refusal under this section can be reconsidered by Council under Division Eight."],
+    statement := "The Director may, in their discretion, refuse a Tree Cutting Permit for any reason, including where the Trees are on slopes of 30% or greater; are within a riparian area (as defined in the Riparian Areas Regulation), unless a development permit under the City's Riparian Areas Regulation Development Permit Area Guidelines authorizes development there that requires Trees to be Cut Down; are within a 7.5 m buffer abutting an established neighbourhood; or where large stands of Trees will be clear-cut, creating a significant visual impact or affecting wildlife habitat.",
+    conditions := ["The listed grounds are examples; the Director may refuse for any reason.", "Ground (b) does not apply where a development permit has been issued under the City's Riparian Areas Regulation Development Permit Area Guidelines authorizing development in the riparian area that requires Trees to be Cut Down."],
     overrides := [
-      { kind := .exception, target := "the riparian-area refusal ground in paragraph 6.4(b)", targetEncoded := false, words := "unless a development permit has been issued under the City’s Riparian Areas Regulation Development Permit Area Guidelines", note := "Carve-out inside paragraph (b) only; the general power to refuse for any reason remains." },
     ],
     quote := "refuse to issue a Tree Cutting Permit for any reason",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-DIRECTOR", "K501-2.1-TREE-CUTTING-PERMIT", "K501-2.1-TREE", "K501-2.1-CUT-DOWN"] }
+    defLinks := ["K501-2.1-DIRECTOR", "K501-2.1-TREE-CUTTING-PERMIT", "K501-2.1-TREE", "K501-2.1-CUT-DOWN", "K501-2.1-CITY"] }
 
 def rule_K501_6_5 : Rule :=
   { id := "K501-6.5",
     provision := "6.5",
     sectionLabel := "6.5",
     kind := .prohibition,
-    actor := "a holder of a Tree Cutting Permit",
+    actor := "any Person who Cuts Down a Tree identified in an issued Tree Cutting Permit or undertakes Tree-damaging Activity under it",
     statement := "Where a Tree Cutting Permit is issued, the Trees it identifies may be Cut Down, and any Tree-damaging Activity undertaken, only strictly in accordance with the permit.",
     conditions := ["The Director has issued a Tree Cutting Permit."],
     overrides := [
@@ -792,7 +818,7 @@ def rule_K501_7_1_B : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "A Division Seven notice is validly given if delivered by personal service, or by registered mail to the owner's most recent address on the current assessment roll.",
-    conditions := [],
+    conditions := ["The notice is delivered by personal service, or by registered mail to the owner's most recent address on the current assessment roll."],
     overrides := [
       { kind := .deeming, target := "valid service of a Division Seven notice", targetEncoded := false, words := "A notice under this division shall be deemed to be validly given", note := "Deems service valid by either method." },
     ],
@@ -808,9 +834,9 @@ def rule_K501_7_1_C : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "A Division Seven notice sent by registered mail is received five business days after posting.",
-    conditions := [],
+    conditions := ["The Division Seven notice is sent by registered mail."],
     overrides := [
-      { kind := .deeming, target := "date of receipt of a mailed Division Seven notice", targetEncoded := false, words := "it shall be deemed to be received five (5) business days after the date of posting", note := "Fixes the receipt date that starts the 21-day period and the 14-day reconsideration period." },
+      { kind := .deeming, target := "date of receipt of a mailed Division Seven notice", targetEncoded := false, words := "it shall be deemed to be received five (5) business days after the date of posting", note := "Fixes the receipt date that starts the 14-day reconsideration period in 8.2(a). The 21-day period in 7.1 runs from delivery; the text does not say whether deemed receipt fixes delivery." },
     ],
     quote := "If the notice is sent by registered mail, it shall be deemed to be received five (5) business days after the date of posting.",
     formula := none,
@@ -845,7 +871,7 @@ def rule_K501_8_1 : Rule :=
     quote := "may request that Council reconsider the decision by submitting a written request for reconsideration",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-PERSON", "K501-2.1-DIRECTOR"] }
+    defLinks := ["K501-2.1-PERSON", "K501-2.1-DIRECTOR", "K501-2.1-CITY"] }
 
 def rule_K501_8_2_a : Rule :=
   { id := "K501-8.2-a",
@@ -884,7 +910,7 @@ def rule_K501_8_3 : Rule :=
     kind := .duty,
     actor := "the Corporate Officer",
     statement := "On receiving a written request, the Corporate Officer must schedule the time, date and place for Council to hear it.",
-    conditions := [],
+    conditions := ["The Corporate Officer has received a written request for reconsideration."],
     overrides := [
     ],
     quote := "the Corporate Officer shall schedule the time, date, and place for Council to hear the matter.",
@@ -958,7 +984,7 @@ def rule_K501_9_2 : Rule :=
     sectionLabel := "9.2",
     kind := .prohibition,
     actor := "any Person",
-    statement := "No Person may Cut Down, plant, prune or spray any Tree, or undertake any Tree-damaging Activity, on a Boulevard. The Division Five exemptions do not apply to this prohibition.",
+    statement := "No Person may Cut Down, plant, prune or spray any Tree, or undertake any Tree-damaging Activity, on a Boulevard. The section 5.1 exemptions do not apply to this prohibition; section 5.2 (City work) does.",
     conditions := [],
     overrides := [
     ],
@@ -986,8 +1012,8 @@ def rule_K501_9_3_B : Rule :=
   { id := "K501-9.3-B",
     provision := "9.3",
     sectionLabel := "9.3",
-    kind := .permission,
-    actor := "any Person",
+    kind := .duty,
+    actor := "any Person requesting Boulevard tree work",
     statement := "Any request for Boulevard tree work must be made to the Parks, Recreation, and Cultural Services Department, which evaluates it and takes any appropriate action.",
     conditions := [],
     overrides := [
@@ -995,18 +1021,17 @@ def rule_K501_9_3_B : Rule :=
     quote := "Any requests in this regard shall be made to the Parks, Recreation, and Cultural Services Department",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["K501-2.1-BOULEVARD", "K501-2.1-TREE", "K501-2.1-CUT-DOWN", "K501-2.1-TREE-DAMAGING-ACTIVITY"] }
 
 def rule_K501_9_4_A : Rule :=
   { id := "K501-9.4-A",
     provision := "9.4",
     sectionLabel := "9.4",
-    kind := .applicationGate,
+    kind := .prohibition,
     actor := "the City",
-    statement := "Where the City is asked under 9.3 to Cut Down a Tree that the City did not plant, that self-seeded, or that straddles the property line, the work may proceed only after a cost-sharing agreement between the City and the owner of the adjacent Private Lands.",
+    statement := "Where the City is asked under 9.3 to Cut Down a Tree that the City did not plant, that self-seeded, or that straddles the property line, the City must not undertake the work before a cost-sharing agreement between the City and the owner of the adjacent Private Lands is entered into.",
     conditions := ["The City has been asked to Cut Down the Tree under section 9.3.", "The Tree was not planted by the City, self-seeded, or straddles the property line."],
     overrides := [
-      { kind := .subjectTo, target := "9.3", targetEncoded := true, words := "any work shall be undertaken only after the entering into of a cost-sharing agreement", note := "Gates the Department's 9.3 work on the listed trees." },
     ],
     quote := "any work shall be undertaken only after the entering into of a cost-sharing agreement between the City and the owner of adjacent Private Lands",
     formula := none,
@@ -1019,7 +1044,7 @@ def rule_K501_9_4_B : Rule :=
     sectionLabel := "9.4",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Under a 9.4 cost-sharing agreement, the City and the adjacent owner each pay a portion of the Actual Cost, calculated by the City according to the percentages of the Tree on the Boulevard and on the Private Lands.",
+    statement := "Under a 9.4 cost-sharing agreement, the City and the adjacent owner each pay a portion of the Actual Cost, calculated by the City taking into account the percentages of the Tree on the Boulevard and on the Private Lands.",
     conditions := [],
     overrides := [
     ],
@@ -1034,11 +1059,26 @@ def rule_K501_9_4_C : Rule :=
     sectionLabel := "9.4",
     kind := .power,
     actor := "the City",
-    statement := "If the property line must be located exactly, the City may obtain a survey, and the City bears its cost.",
-    conditions := [],
+    statement := "If the City must determine the exact location of the property line, it may obtain a survey.",
+    conditions := ["The City is required to determine the exact location of the property line."],
     overrides := [
     ],
-    quote := "the City may obtain a survey, and the City will bear the cost of such survey.",
+    quote := "in which case, the City may obtain a survey",
+    formula := none,
+    amounts := [],
+    defLinks := ["K501-2.1-CITY"] }
+
+def rule_K501_9_4_D : Rule :=
+  { id := "K501-9.4-D",
+    provision := "9.4",
+    sectionLabel := "9.4",
+    kind := .duty,
+    actor := "the City",
+    statement := "The City bears the cost of a survey it obtains under 9.4.",
+    conditions := ["The City has obtained a survey to locate the property line."],
+    overrides := [
+    ],
+    quote := "the City will bear the cost of such survey.",
     formula := none,
     amounts := [],
     defLinks := ["K501-2.1-CITY"] }
@@ -1064,7 +1104,7 @@ def rule_K501_10_1_a : Rule :=
     sectionLabel := "10.1",
     kind := .duty,
     actor := "a Person whose contravention results in a Tree being Cut Down",
-    statement := "In addition to any other penalty, a Person whose contravention of the bylaw contributes to or results in a Tree on Private Lands being Cut Down must, within 21 days of written notice from the Director, plant Replacement Trees on those Private Lands and maintain them for one year.",
+    statement := "In addition to any other penalty, a Person whose contravention of the bylaw \"attributes to\" (read as contributes to) or results in a Tree on Private Lands being Cut Down must, within 21 days of written notice from the Director, plant Replacement Trees on those Private Lands and maintain them for one year.",
     conditions := ["The Tree Cut Down was on Private Lands.", "The Director has given written notice; the 21 days run from receipt."],
     overrides := [
     ],
@@ -1079,7 +1119,7 @@ def rule_K501_10_1_b : Rule :=
     sectionLabel := "10.1",
     kind := .duty,
     actor := "a Person whose contravention results in a Tree being Cut Down",
-    statement := "In addition to any other penalty, a Person whose contravention of the bylaw contributes to or results in a Tree on City Lands being Cut Down must, within 21 days of written notice from the Director, pay the City the Replacement Cost Amount, to be used to plant and maintain Replacement Trees on the City Lands affected.",
+    statement := "In addition to any other penalty, a Person whose contravention of the bylaw \"attributes to\" (read as contributes to) or results in a Tree on City Lands being Cut Down must, within 21 days of written notice from the Director, pay the City the Replacement Cost Amount, to be used to plant and maintain Replacement Trees on the City Lands affected.",
     conditions := ["The Tree Cut Down was on City Lands.", "The Director has given written notice; the 21 days run from receipt."],
     overrides := [
     ],
@@ -1158,7 +1198,7 @@ def rule_K501_12_4 : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Where Trees are Cut Down or subjected to Tree-damaging Activity without authorization under the bylaw, or are not replaced or maintained as required, a separate offence is committed for each Tree.",
-    conditions := [],
+    conditions := ["One or more Trees are Cut Down or subjected to Tree-damaging Activity other than as authorized by this bylaw, or one or more Trees are not replaced or maintained as required by this bylaw."],
     overrides := [
     ],
     quote := "a separate offence is committed in respect of each Tree.",
@@ -1218,7 +1258,7 @@ def rule_K501_SchA_1 : Rule :=
     kind := .prohibition,
     actor := "any Person",
     statement := "No Person may Cut Down a Tree or cause any Tree-damaging Activity on Boulevards or other City Lands.",
-    conditions := [],
+    conditions := ["The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or construction or development activity is taking place adjacent to it (Schedule \"A\" opening sentence)."],
     overrides := [
     ],
     quote := "No Person shall Cut Down a Tree or cause any Tree-damaging Activity on Boulevards or other City Lands.",
@@ -1233,7 +1273,7 @@ def rule_K501_SchA_2 : Rule :=
     kind := .duty,
     actor := "a Person undertaking construction adjacent to a Tree",
     statement := "A Person undertaking construction next to a Tree must carry out tree protection measures under Schedule \"A\" at their own expense, and must provide security for the Tree's Replacement Cost Amount and removal costs in case the Tree dies from construction-related activities.",
-    conditions := ["The Tree is on a Boulevard or other City Lands, per the Schedule's opening sentence."],
+    conditions := ["The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or construction or development activity is taking place adjacent to it (Schedule \"A\" opening sentence)."],
     overrides := [
     ],
     quote := "Any Person undertaking construction adjacent to a Tree will be required to undertake Tree protection measures",
@@ -1248,7 +1288,7 @@ def rule_K501_SchA_3 : Rule :=
     kind := .duty,
     actor := "a Person undertaking construction",
     statement := "Where a Tree can be relocated with the Director's prior written consent, the Person undertaking construction must pay all costs of relocating it successfully and maintaining it for one year, and must post security with the City for those costs.",
-    conditions := ["The Director has given prior written consent to relocation."],
+    conditions := ["The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or construction or development activity is taking place adjacent to it (Schedule \"A\" opening sentence).", "The Director has given prior written consent to relocation."],
     overrides := [
     ],
     quote := "the Person undertaking construction must pay for all costs to successfully relocate such Trees",
@@ -1263,7 +1303,7 @@ def rule_K501_SchA_4 : Rule :=
     kind := .power,
     actor := "the City",
     statement := "If all attempts to protect, relocate or maintain the Trees fail, the City will use the security to plant and maintain Replacement Trees.",
-    conditions := ["All attempts to protect, relocate or maintain the Trees have failed."],
+    conditions := ["The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or construction or development activity is taking place adjacent to it (Schedule \"A\" opening sentence).", "All attempts to protect, relocate or maintain the Trees have failed.", "Security has been provided under this Schedule."],
     overrides := [
     ],
     quote := "the City will use the security provided in order to undertake Replacement Tree planting and maintenance",
@@ -1276,9 +1316,9 @@ def rule_K501_SchA_5 : Rule :=
     provision := "SchA(5)",
     sectionLabel := "SchA",
     kind := .duty,
-    actor := "a Person undertaking construction",
-    statement := "Before a Building Permit is issued, open mesh see-through fencing must be erected around the Tree at the drip line. The basic setback is 30 cm from the base of the Tree for each 2.5 cm of dbh, as shown in the Schedule's table, which runs from 2.5 cm (30 cm setback) to 80 cm or 30 inches and over (9.0 m setback).",
-    conditions := ["The fencing must be up before the Building Permit is issued.", "Three metric rows of the table (18 cm, 23 cm, 80 cm) do not follow the stated 30-cm-per-2.5-cm rule; see KamTrees501Logic."],
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
+    statement := "Before a Building Permit is issued, open mesh see-through fencing must be erected around the Tree at the drip line. The basic setback is 30 cm from the base of the Tree for each 2.5 cm of dbh, as shown in the Schedule's table, which runs from 2.5 cm (30 cm setback) to 80 cm or 30 inches and over (9.0 m setback). Marked gap: three metric rows of the printed table (18 cm, 23 cm, 80 cm) do not follow the stated 30-cm-per-2.5-cm rule, and the open-ended last row conflicts with the rule for larger trees.",
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).", "The fencing must be up before the Building Permit is issued."],
     overrides := [
     ],
     quote := "The basic requirement is for a setback of thirty centimetres (30 cm) (twelve inches [12”]) from the base of the Tree for each two and one half centimetres (2.5 cm) (one inch [1”]) of tree diameter",
@@ -1291,9 +1331,9 @@ def rule_K501_SchA_6 : Rule :=
     provision := "SchA(6)",
     sectionLabel := "SchA",
     kind := .prohibition,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "Heavy equipment must not be driven over the area within the drip line.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence)."],
     overrides := [
     ],
     quote := "No heavy equipment shall be driven over the area within the drip line",
@@ -1306,9 +1346,9 @@ def rule_K501_SchA_7 : Rule :=
     provision := "SchA(7)",
     sectionLabel := "SchA",
     kind := .prohibition,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "Soil, construction materials and excavated materials must not be stockpiled within the drip line.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence)."],
     overrides := [
     ],
     quote := "Stockpiling of soil, construction materials, or excavated materials shall not be permitted within the drip line.",
@@ -1321,9 +1361,9 @@ def rule_K501_SchA_8 : Rule :=
     provision := "SchA(8)",
     sectionLabel := "SchA",
     kind := .prohibition,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "No utility or service line, including a temporary line, may interfere with the Trees.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence)."],
     overrides := [
     ],
     quote := "No utility or service lines, including temporary lines, shall be allowed to interfere with the Trees.",
@@ -1336,9 +1376,9 @@ def rule_K501_SchA_9 : Rule :=
     provision := "SchA(9)",
     sectionLabel := "SchA",
     kind := .prohibition,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "The Trees must not be used to support signs, lights, cables, fencing or any other structure.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence)."],
     overrides := [
     ],
     quote := "The Trees shall not be used to support signs, lights, cables, fencing, or any other structures.",
@@ -1351,9 +1391,9 @@ def rule_K501_SchA_10 : Rule :=
     provision := "SchA(10)",
     sectionLabel := "SchA",
     kind := .duty,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "Necessary precautions must be taken to protect Trees close enough to construction works to put their health at risk, for example from heat, liquid contaminants, concrete, asphalt or paint.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).", "The Trees' proximity would expose them to construction works that would jeopardize their health."],
     overrides := [
     ],
     quote := "Necessary precautions shall be taken to protect the Trees",
@@ -1366,9 +1406,9 @@ def rule_K501_SchA_11 : Rule :=
     provision := "SchA(11)",
     sectionLabel := "SchA",
     kind := .duty,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "Where excavation is needed, or grades cannot be kept close to the Trees, hydro-excavation, pushing or pulling of services, or hand excavation must be used to protect them.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).", "Excavation is necessary, or existing grades cannot be maintained in close proximity to the Trees."],
     overrides := [
     ],
     quote := "hydro-excavating, pushing/pulling of services, or hand excavating shall be carried out to protect the Trees.",
@@ -1381,9 +1421,9 @@ def rule_K501_SchA_12 : Rule :=
     provision := "SchA(12)",
     sectionLabel := "SchA",
     kind := .duty,
-    actor := "a Person undertaking construction",
-    statement := "Where tunnelling is used, backfilling must leave no air pockets.",
-    conditions := [],
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
+    statement := "Where tunnelling has been used, extreme care must be taken in backfilling to ensure no air pockets remain.",
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).", "Tunnelling has been used."],
     overrides := [
     ],
     quote := "Where tunnelling has been used, extreme care must be taken when backfilling to ensure that no air pockets remain.",
@@ -1396,9 +1436,9 @@ def rule_K501_SchA_13 : Rule :=
     provision := "SchA(13)",
     sectionLabel := "SchA",
     kind := .duty,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "Roots over 25 mm in diameter that are cut or left exposed must be cut with straight edges.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).", "Tree roots over 25 mm in diameter are cut or left exposed."],
     overrides := [
     ],
     quote := "they shall be cut to have straight edges to minimize root injury.",
@@ -1411,9 +1451,9 @@ def rule_K501_SchA_14 : Rule :=
     provision := "SchA(14)",
     sectionLabel := "SchA",
     kind := .duty,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "Trenches near Trees must be backfilled with high-quality topsoil or a soil mixture the City approves.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).", "Trenches near Trees are being backfilled."],
     overrides := [
     ],
     quote := "a high-quality top soil or soil mixture that is approved by the City must be used to promote the growth of roots.",
@@ -1426,9 +1466,9 @@ def rule_K501_SchA_15 : Rule :=
     provision := "SchA(15)",
     sectionLabel := "SchA",
     kind := .duty,
-    actor := "a Person undertaking construction",
+    actor := "a Person undertaking construction (inferred; the bullet is passive)",
     statement := "Trees to be retained must be watered in June, July, August and September, subject to applicable watering guidelines and restrictions.",
-    conditions := [],
+    conditions := ["Trees are to be protected on a construction site (Schedule \"A\" second heading sentence).", "The Tree is to be retained."],
     overrides := [
     ],
     quote := "All Trees that are to be retained shall be kept watered during the months of June, July, August, and September",
@@ -1436,7 +1476,7 @@ def rule_K501_SchA_15 : Rule :=
     amounts := [],
     defLinks := ["K501-2.1-TREE"] }
 
-def rules : List Rule := [rule_K501_2, rule_K501_1_1, rule_K501_1_2, rule_K501_1_3, rule_K501_1_4, rule_K501_1_5, rule_K501_2_1_ACTUAL_COST, rule_K501_2_1_APPROVING_OFFICER, rule_K501_2_1_BOULEVARD, rule_K501_2_1_CERTIFIED_ARBORIST, rule_K501_2_1_CITY, rule_K501_2_1_CITY_COUNCIL, rule_K501_2_1_CITY_LANDS, rule_K501_2_1_CUT_DOWN, rule_K501_2_1_DIRECTOR, rule_K501_2_1_HAZARDOUS_TREE, rule_K501_2_1_PERSON, rule_K501_2_1_PRIVATE_LANDS, rule_K501_2_1_REPLACEMENT_COST_AMOUNT, rule_K501_2_1_REPLACEMENT_TREES, rule_K501_2_1_TREE, rule_K501_2_1_TREE_CUTTING_PERMIT, rule_K501_2_1_TREE_DAMAGING_ACTIVITY, rule_K501_2_1_TREE_PROTECTION_ZONE, rule_K501_2_1_TREE_RISK_ASSESSOR, rule_K501_3_1, rule_K501_4_1_a, rule_K501_4_1_b, rule_K501_4_2, rule_K501_4_3, rule_K501_5_1_a, rule_K501_5_1_b, rule_K501_5_1_c, rule_K501_5_1_d, rule_K501_5_1_e, rule_K501_5_1_f, rule_K501_5_1_g, rule_K501_5_1_h, rule_K501_5_2_A, rule_K501_5_2_B, rule_K501_6_1_a, rule_K501_6_1_b, rule_K501_6_1_c, rule_K501_6_2, rule_K501_6_3_a, rule_K501_6_3_b, rule_K501_6_3_c, rule_K501_6_4, rule_K501_6_5, rule_K501_7_1_A, rule_K501_7_1_B, rule_K501_7_1_C, rule_K501_7_2, rule_K501_8_1, rule_K501_8_2_a, rule_K501_8_2_b, rule_K501_8_3, rule_K501_8_4_A, rule_K501_8_4_B, rule_K501_8_5, rule_K501_9_1, rule_K501_9_2, rule_K501_9_3_A, rule_K501_9_3_B, rule_K501_9_4_A, rule_K501_9_4_B, rule_K501_9_4_C, rule_K501_9_5, rule_K501_10_1_a, rule_K501_10_1_b, rule_K501_11_1, rule_K501_12_1, rule_K501_12_2, rule_K501_12_3, rule_K501_12_4, rule_K501_12_5, rule_K501_SchA_DRIP_LINE, rule_K501_SchA_DBH, rule_K501_SchA_1, rule_K501_SchA_2, rule_K501_SchA_3, rule_K501_SchA_4, rule_K501_SchA_5, rule_K501_SchA_6, rule_K501_SchA_7, rule_K501_SchA_8, rule_K501_SchA_9, rule_K501_SchA_10, rule_K501_SchA_11, rule_K501_SchA_12, rule_K501_SchA_13, rule_K501_SchA_14, rule_K501_SchA_15]
+def rules : List Rule := [rule_K501_2, rule_K501_1_1, rule_K501_1_2, rule_K501_1_3, rule_K501_1_4, rule_K501_1_5, rule_K501_2_1_ACTUAL_COST, rule_K501_2_1_APPROVING_OFFICER, rule_K501_2_1_BOULEVARD, rule_K501_2_1_CERTIFIED_ARBORIST, rule_K501_2_1_CITY, rule_K501_2_1_CITY_COUNCIL, rule_K501_2_1_CITY_LANDS, rule_K501_2_1_CUT_DOWN, rule_K501_2_1_DIRECTOR, rule_K501_2_1_HAZARDOUS_TREE, rule_K501_2_1_PERSON, rule_K501_2_1_PRIVATE_LANDS, rule_K501_2_1_REPLACEMENT_COST_AMOUNT, rule_K501_2_1_REPLACEMENT_TREES, rule_K501_2_1_TREE, rule_K501_2_1_TREE_CUTTING_PERMIT, rule_K501_2_1_TREE_DAMAGING_ACTIVITY, rule_K501_2_1_TREE_PROTECTION_ZONE, rule_K501_2_1_TREE_RISK_ASSESSOR, rule_K501_3_1, rule_K501_4_1_a, rule_K501_4_1_b, rule_K501_4_2, rule_K501_4_3, rule_K501_5_1_a, rule_K501_5_1_b, rule_K501_5_1_c, rule_K501_5_1_d, rule_K501_5_1_e, rule_K501_5_1_f, rule_K501_5_1_g, rule_K501_5_1_h, rule_K501_5_2_A, rule_K501_5_2_B, rule_K501_6_1_a, rule_K501_6_1_b, rule_K501_6_1_c, rule_K501_6_2, rule_K501_6_3_a, rule_K501_6_3_b, rule_K501_6_3_c, rule_K501_6_4, rule_K501_6_5, rule_K501_7_1_A, rule_K501_7_1_B, rule_K501_7_1_C, rule_K501_7_2, rule_K501_8_1, rule_K501_8_2_a, rule_K501_8_2_b, rule_K501_8_3, rule_K501_8_4_A, rule_K501_8_4_B, rule_K501_8_5, rule_K501_9_1, rule_K501_9_2, rule_K501_9_3_A, rule_K501_9_3_B, rule_K501_9_4_A, rule_K501_9_4_B, rule_K501_9_4_C, rule_K501_9_4_D, rule_K501_9_5, rule_K501_10_1_a, rule_K501_10_1_b, rule_K501_11_1, rule_K501_12_1, rule_K501_12_2, rule_K501_12_3, rule_K501_12_4, rule_K501_12_5, rule_K501_SchA_DRIP_LINE, rule_K501_SchA_DBH, rule_K501_SchA_1, rule_K501_SchA_2, rule_K501_SchA_3, rule_K501_SchA_4, rule_K501_SchA_5, rule_K501_SchA_6, rule_K501_SchA_7, rule_K501_SchA_8, rule_K501_SchA_9, rule_K501_SchA_10, rule_K501_SchA_11, rule_K501_SchA_12, rule_K501_SchA_13, rule_K501_SchA_14, rule_K501_SchA_15]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -1453,17 +1493,18 @@ def setbackTableImperial : List (Nat × Nat) := [(1, 1), (2, 2), (3, 3), (4, 4),
 /-- The last row is printed as open-ended ("30” +"). -/
 def setbackTableLastRowOpenEnded : Bool := true
 
-theorem golden_cutting_prohibition_has_three_exception_routes : (rule_K501_4_1_a.kind == .prohibition && rule_K501_4_1_a.overrides.length == 4) = true := by decide
-theorem golden_division_five_exempts_only_section_4_1 : (rules.filter (fun r => r.sectionLabel == "5.1")).all (fun r => r.kind == .exemption && r.overrides.all (fun o => o.target == "4.1")) = true := by decide
+theorem golden_cutting_prohibition_exception_routes : (rule_K501_4_1_a.kind == .prohibition && rule_K501_4_1_a.overrides.length == 11 && rule_K501_4_1_b.overrides.length == 11) = true := by decide
+theorem golden_division_five_edges_resolve : (rule_K501_4_1_a.overrides.filter (fun o => o.target != "6.2" && o.target != "7.1")).all (fun o => o.targetEncoded) = true := by decide
+theorem golden_section_5_1_exempts_only_section_4_1 : (rules.filter (fun r => r.sectionLabel == "5.1")).all (fun r => r.kind == .exemption && r.overrides.all (fun o => (o.target == "4.1(a)" || o.target == "4.1(b)") && o.targetEncoded)) = true := by decide
 theorem golden_eight_owner_exemptions : (rules.filter (fun r => r.sectionLabel == "5.1")).length = 8 := by decide
-theorem golden_boulevard_prohibition_has_no_exception_edges : (rule_K501_9_2.kind == .prohibition && rule_K501_9_2.overrides.isEmpty) = true := by decide
+theorem golden_boulevard_prohibition_reached_only_by_city_work : (rules.filter (fun r => r.overrides.any (fun o => o.target == "9.2"))).map (·.id) = ["K501-5.2-A"] := by decide
 theorem golden_reconsideration_window_and_hazard_notice : (rule_K501_8_1.kind == .permission && rule_K501_7_1_A.kind == .duty && rule_K501_7_1_C.kind == .definition) = true := by decide
 theorem golden_penalty_is_deemed_offence : (rule_K501_12_2.kind == .penalty && rule_K501_12_2.overrides.length == 1) = true := by decide
-theorem combo_4_1_a_excepts_division_five : edgeExists rules "K501-4.1-a" "5.1" .exception = true := by decide
+theorem combo_4_1_a_excepts_small_residential_parcels : edgeExists rules "K501-4.1-a" "5.1(d)" .exception = true := by decide
 theorem combo_4_1_a_excepts_permit : edgeExists rules "K501-4.1-a" "6.2" .exception = true := by decide
 theorem combo_4_1_b_excepts_hazard_order : edgeExists rules "K501-4.1-b" "7.1" .exception = true := by decide
-theorem combo_5_1_d_exempts_4_1 : edgeExists rules "K501-5.1-d" "4.1" .exception = true := by decide
+theorem combo_5_1_d_exempts_4_1_a : edgeExists rules "K501-5.1-d" "4.1(a)" .exception = true := by decide
+theorem combo_5_2_disapplies_boulevard_prohibition : edgeExists rules "K501-5.2-A" "9.2" .exception = true := by decide
 theorem combo_6_1_b_waives_fee : edgeExists rules "K501-6.1-b" "6.1(a)" .exception = true := by decide
-theorem combo_9_4_gates_9_3 : edgeExists rules "K501-9.4-A" "9.3" .subjectTo = true := by decide
 
 end CaLaw.Rules.KamTrees501

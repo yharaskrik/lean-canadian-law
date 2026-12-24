@@ -231,13 +231,20 @@ theorem reconsideration_rule_names_6_4_and_7_1 :
 
 /-! ## Agreement between the lift and the encoding -/
 
-/-- The four exception routes the lift uses are exactly the edges encoded on
-    Section 4.1(a). -/
+/-- The exception routes the lift uses are exactly the edges encoded on
+    Section 4.1(a): the eight Section 5.1 paragraphs and 5.2 (Division Five),
+    the permit (6.2) and the hazard requirement (7.1). -/
 theorem lift_matches_section_4_1_edges :
-    (rule_K501_4_1_a.overrides.map (·.target)) = ["5.1", "5.2", "6.2", "7.1"] := by decide
+    (rule_K501_4_1_a.overrides.map (·.target)) =
+      ["5.1(a)", "5.1(b)", "5.1(c)", "5.1(d)", "5.1(e)", "5.1(f)", "5.1(g)", "5.1(h)",
+       "5.2", "6.2", "7.1"] := by decide
 
-/-- The Boulevard prohibition carries no exception edge, which is why the lift
-    lets only City work through. -/
-theorem lift_matches_boulevard_rule : rule_K501_9_2.overrides = [] := by decide
+/-- The only encoded rule that reaches the Boulevard prohibition is the
+    Section 5.2 City-work exemption, which is why the lift lets only City work
+    through on a Boulevard. -/
+theorem lift_matches_boulevard_rule :
+    rule_K501_9_2.overrides = [] ∧
+    (rules.filter (fun r => r.overrides.any (fun o => o.target == "9.2"))).map (·.id) = ["K501-5.2-A"] := by
+  decide
 
 end CaLaw.Rules.KamTrees501
