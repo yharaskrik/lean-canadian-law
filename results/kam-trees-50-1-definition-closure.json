@@ -30,7 +30,7 @@
       "ruleId": "K501-2.1-CITY-LANDS"
     },
     {
-      "term": "cut down",
+      "term": "cut down (alias: cutting)",
       "ruleId": "K501-2.1-CUT-DOWN"
     },
     {
@@ -66,7 +66,7 @@
       "ruleId": "K501-2.1-TREE-CUTTING-PERMIT"
     },
     {
-      "term": "tree damaging activity",
+      "term": "tree-damaging activity",
       "ruleId": "K501-2.1-TREE-DAMAGING-ACTIVITY"
     },
     {
@@ -161,5 +161,36 @@
       "term": "established neighbourhood; large stands; significant visual impact",
       "reason": "Open-textured refusal grounds stay prose."
     }
-  ]
+  ],
+  "instrumentDependencies": [
+    {
+      "instrument": "Guide for Plant Appraisal (9th edition or as replaced)",
+      "usedBy": "Replacement Cost Amount"
+    },
+    {
+      "instrument": "ANSI A300 Standards for Tree Care Operations (most recent edition)",
+      "usedBy": "Tree-damaging Activity (b)"
+    },
+    {
+      "instrument": "Land Titles Act (appointment of the Approving Officer)",
+      "usedBy": "Approving Officer"
+    },
+    {
+      "instrument": "Riparian Areas Regulation Development Permit Area Guidelines",
+      "usedBy": "6.4(b)"
+    },
+    {
+      "instrument": "Community Charter Part 3, Division 12 (remedial action requirements)",
+      "usedBy": "7.2"
+    },
+    {
+      "instrument": "Community Charter s. 263.1 (additional sentencing powers)",
+      "usedBy": "12.5"
+    },
+    {
+      "instrument": "Small Claims Act (monetary limit)",
+      "usedBy": "12.5(b)"
+    }
+  ],
+  "attributionNote": "Terms marked \"via section 1.2\" are candidates: section 1.2 names the Local Government Act, the Community Charter and the Interpretation Act as fallbacks, but which of them defines each term was not checked against those Acts."
 }

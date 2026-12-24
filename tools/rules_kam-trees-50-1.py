@@ -9,7 +9,10 @@ parsed from the pinned PDF's text layer (pdftotext -layout).
 # Drafter: Anthropic Claude (claude-opus-5-5), rule drafter, 2026-12-23.
 # Reader: a separate Claude subagent with only this data file, the source text
 #   and docs/rule-shape.md; same model family as the drafter. See
-#   verifications/kam-trees-50-1/second-reading.md.
+#   verifications/kam-trees-50-1/second-reading.md. A second, independent
+#   reading by GPT-6.3 Astra (via Codex), a different model family, is in
+#   verifications/kam-trees-50-1/second-reading-gpt-6.3-astra.md; the drafter's
+#   rulings on it are appended to that file.
 # Source: City of Kamloops, "Consolidated Bylaw No. 50-1" (Tree Protection
 #   Bylaw No. 50-1, 2017, consolidated with Bylaws 50-2 and 44-13), fetched
 #   2026-12-23 from https://kamloops.civicweb.net/document/8156 ;
@@ -59,15 +62,20 @@ DRIP, DBH = 'K501-SchA-DRIP-LINE', 'K501-SchA-DBH'
 
 SCHA_OPEN = ('The Tree is on a Boulevard or other City Lands, and a potentially Tree-damaging Activity or '
              'construction or development activity is taking place adjacent to it (Schedule "A" opening sentence).')
-SCHA_SITE = 'Trees are to be protected on a construction site (Schedule "A" second heading sentence).'
+SCHA_SITE = ('Trees are to be protected on a construction site (Schedule "A" second heading sentence). '
+             'The text does not settle whether this part keeps the opening sentence\'s limit to Trees on '
+             'Boulevards or other City Lands, or applies to private construction sites as well.')
 EX41 = 'The provisions of Section 4.1 shall not apply'
 EX41_NOTE = ('Section 5.1 takes the listed trees out of both Section 4.1 prohibitions, for a Person '
              'on their own Private Lands only. It does not reach Section 9.2 or Schedule "A".')
 
 DATA = [
-    # Enacting clauses. Sections 1 (citation) and 3 (division list) are not operative.
+    # Enacting clauses. Sections 1 (citation) and 3 (division list) are left out by
+    # scope decision: neither imposes, permits or changes anything. The repeal in
+    # section 2 is carried as kind definition by convention (the rule shape has no
+    # repeal kind).
     R('K501-2', '2', 'definition', 'the bylaw',
-      'Tree Protection Bylaw No. 24-35, 1998, and all its amendments are repealed. A repeal is carried as kind definition by convention; the rule shape has no repeal kind.',
+      'Tree Protection Bylaw No. 24-35, 1998, and all its amendments are repealed.',
       'City of Kamloops Tree Protection Bylaw No. 24-35, 1998, and all amendments thereto, are hereby repealed.'),
     # Division One - Interpretation
     R('K501-1.1', '1.1', 'definition', 'the bylaw',
@@ -108,7 +116,7 @@ DATA = [
       '“CITY COUNCIL” means the municipal Council of the City of Kamloops.'),
     D('CITY LANDS', 'CITY-LANDS',
       'City Lands means all land within the City\'s boundaries that is under the City\'s care, management or jurisdiction, or vested in, owned or held by the City.',
-      'means all areas or lands within the municipal boundaries of the City of Kamloops that are under the care, management, or jurisdiction of the City of Kamloops'),
+      'means all areas or lands within the municipal boundaries of the City of Kamloops that are under the care, management, or jurisdiction of the City of Kamloops', d=(CITY,)),
     D('CUT DOWN', 'CUT-DOWN',
       'Cut Down or Cutting means to cut down, kill or remove a Tree by any means, including pulling up, pushing, pulling over or otherwise felling it.',
       'means to cut down, kill, or remove a Tree by any means and includes to pull up, push, pull over, or otherwise fall a Tree', d=(TREE,)),
@@ -120,10 +128,10 @@ DATA = [
       'the Director, taking into account information provided by a Certified Arborist, has determined to be a hazard to the safety of Persons on city Lands',
       d=(TREE, DIR, ARB, PERSON, CL, BLVD, CITY)),
     D('PERSON', 'PERSON',
-      'Person includes a natural person, company, corporation, partnership, firm, association, society or party, and their personal or other legal representatives.',
+      'Person includes a natural person, company, corporation, partnership, firm, association, society or party, and the personal or other legal representatives of a Person to whom the context can apply according to law.',
       'includes a natural Person, a company, corporation, partnership, firm, association, society, or party'),
     D('PRIVATE LANDS', 'PRIVATE-LANDS', 'Private Lands means all land within the City\'s boundaries that is not City Lands.',
-      'means all lands within the municipal boundaries of the City of Kamloops that are not City Lands.', d=(CL,)),
+      'means all lands within the municipal boundaries of the City of Kamloops that are not City Lands.', d=(CL, CITY)),
     D('REPLACEMENT COST AMOUNT', 'REPLACEMENT-COST-AMOUNT',
       'Replacement Cost Amount means the Actual Cost of planting Replacement Trees, as the Director determines under the Guide for Plant Appraisal (9th edition or its replacement), plus the Director\'s estimate of the Actual Cost of maintaining them for one year.',
       'the estimated Actual Cost of maintaining the Replacement Trees for a period of one (1) year, as determined by the Director.',
@@ -138,11 +146,12 @@ DATA = [
       'Tree Cutting Permit means a permit issued under Division Six by the Parks, Recreation, and Cultural Services Department allowing the Cutting, removal and replacement of Trees under the permit\'s conditions.',
       'means a Tree Cutting Permit issued pursuant to Division Six of this bylaw', d=(CUT, TREE, CITY)),
     D('TREE-DAMAGING ACTIVITY', 'TREE-DAMAGING-ACTIVITY',
-      'Tree-damaging Activity means any activity that causes a Tree to die, or to decline so that it will die sooner than it otherwise would, including girdling, ringing, poisoning or damaging the trunk; removing bark, denting or gouging; excessive pruning, crown raising or topping, or pruning not in accordance with ANSI A300; and, inside a Tree Protection Zone, cutting, damaging or undermining roots, placing fill, materials, asphalt or harmful substances, operating heavy equipment over roots, building or placing a structure, removing soil, and blasting (inside or outside the zone) that damages roots or disturbs soil in the zone. The list is not exhaustive.',
+      'Tree-damaging Activity means any activity that causes a Tree to die, or to decline so that it will die sooner than it otherwise would, including girdling, ringing, poisoning or damaging the trunk; removing bark, denting or gouging; excessive pruning, crown raising or topping, or pruning not in accordance with the Standards for Tree Care Operations in the most recent edition of ANSI A300, as amended or replaced from time to time; and, inside a Tree Protection Zone, cutting, damaging or undermining roots, placing fill, building materials or asphalt, depositing concrete washout or other liquid or chemical substances harmful to a Tree, operating trucks, backhoes, excavators or other heavy equipment over the roots, constructing or placing a building or structure, removing soil, and blasting (inside or outside the zone) so as to damage roots or disturb soil in the zone. The list is not exhaustive.',
       'means any activity or action that causes a Tree to die or to decline in health to the extent that it will die sooner than it would have had the activity or action not occurred',
       d=(TREE, TPZ)),
     D('TREE PROTECTION ZONE', 'TREE-PROTECTION-ZONE',
-      'Tree Protection Zone means the area around a Tree, including at least the canopy and root zone, as the Director determines. The bylaw sets no formula for it; Schedule "A" separately sets a construction fencing setback.',
+      # The bylaw sets no formula for the zone; Schedule "A" separately sets a construction fencing setback.
+      'Tree Protection Zone means the area around a Tree, including at least the canopy and root zone, as the Director determines.',
       'means the area around a Tree, including, but not limited to, the area occupied by the canopy and root zone and is to be determined by the Director.',
       d=(TREE, DIR)),
     D('TREE RISK ASSESSOR', 'TREE-RISK-ASSESSOR',
@@ -170,7 +179,7 @@ DATA = [
           'Only compliance with a Director\'s Division Seven requirement qualifies.')),
       d=(PERSON, CUT, TREE, TCP, DIR, HAZ)),
     R('K501-4.1-b', '4.1(b)', 'prohibition', 'any Person',
-      'No Person may undertake a Tree-damaging Activity or permit one to occur, unless the Person is exempt under Division Five for that Tree, has first obtained, and strictly complies with, a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or is complying with a Director\'s Division Seven requirement to Cut Down a Hazardous Tree. The permit exception, read literally, names only a permit to Cut Down a Tree; it does not mention a permit for a Tree-damaging Activity, although section 6.5 contemplates one.',
+      'No Person may undertake a Tree-damaging Activity or permit one to occur, unless the Person is exempt under Division Five for that Tree, has first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree and strictly complies with all its terms and conditions and the provisions of this bylaw, or is complying with a Director\'s Division Seven requirement to Cut Down a Hazardous Tree.',
       'undertake any Tree-damaging Activity or permit any Tree-damaging Activity to occur',
       c=('Exception (i): the Person is not specifically exempt under Division Five with respect to the Tree.',
          'Exception (ii): the Person has not first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree, or does not strictly comply with all its terms and conditions and the bylaw.',
@@ -180,7 +189,7 @@ DATA = [
          *[('exception', f'5.1({x})', 'is specifically exempt from these prohibitions in accordance with Division Five of this bylaw', '') for x in 'bcdefgh'],
          ('exception', '5.2', 'is specifically exempt from these prohibitions in accordance with Division Five of this bylaw', ''),
          ('exception', '6.2', 'has first obtained a Tree Cutting Permit that specifically permits the Person to Cut Down a Tree',
-          'The permit must be obtained before the act. Textual gap: the exception speaks of a permit to Cut Down; section 6.5 refers to Tree-damaging Activity done under a permit.'),
+          'The permit must be obtained before the act. Textual gap: read literally, the exception names only a permit to Cut Down a Tree; it does not mention a permit for a Tree-damaging Activity, although section 6.5 contemplates one.'),
          ('exception', '7.1', 'is complying with a requirement of the Director to Cut Down a Hazardous Tree in accordance with Division Seven of this bylaw', '')),
       d=(PERSON, TDA, TCP, CUT, TREE, DIR, HAZ)),
     R('K501-4.2', '4.2', 'prohibition', 'any Person',
@@ -203,42 +212,54 @@ DATA = [
     for p, s, q, extra, dl in [
         ('a', 'Section 4.1 does not apply to a Tree that a Tree Risk Assessor has determined is hazardous and presents an immediate danger to the safety of Persons, or is likely to damage City Lands or Private Lands.',
          'Hazardous and present an immediate danger to the safety of Persons or are likely to damage City Lands or Private Lands, as determined by a Tree Risk Assessor',
-         ('The determination is made by a Tree Risk Assessor, not the Director.',), (TRA, CL)),
+         ('A Tree Risk Assessor has determined that the Tree is hazardous and presents an immediate danger to the safety of Persons, or is likely to damage City Lands or Private Lands.',), (TRA, CL)),
         ('b', 'Section 4.1 does not apply to a Tree on land defined as "managed forest land" in the Assessment Act.',
-         'Located on lands defined as “managed forest land” in the Assessment Act', (), ()),
+         'Located on lands defined as “managed forest land” in the Assessment Act',
+         ('The Tree is on land that is "managed forest land" as defined in the Assessment Act.',), ()),
         ('c', 'Section 4.1 does not apply to a Tree that is both less than 5 m tall and less than 10 cm in diameter.',
          'Less than five metres (5 m) in height and less than ten centimetres (10 cm) in diameter',
-         ('Both limits must be met.', 'The bylaw does not say where diameter is measured for this paragraph; the dbh footnote is in Schedule "A".'), ()),
+         ('The Tree is less than 5 m in height and less than 10 cm in diameter; both limits are strict and both must be met.', 'The bylaw does not say where diameter is measured for this paragraph; the dbh footnote is in Schedule "A".'), ()),
         ('d', 'Section 4.1 does not apply to a Tree on a parcel of less than 2 hectares that is zoned Residential under the City\'s Zoning Bylaw.',
          'Located on parcels of land less than two hectares (2 ha) in size and zoned Residential in accordance with the City’s Zoning Bylaw',
-         ('Both the size limit and the Residential zoning must be met.',), (CITY,)),
-        ('e', 'Section 4.1 does not apply to a Tree on land under development with subdivision approval from the Approving Officer, or a Development Permit or Building Permit issued by the City, to the extent the approved work requires Trees to be Cut Down.',
+         ('The Tree is on a parcel of less than 2 hectares that is zoned Residential under the City\'s Zoning Bylaw; both must be met.',), (CITY,)),
+        ('e', 'Section 4.1 does not apply to a Tree on land undergoing development for which the Approving Officer has given preliminary or final subdivision approval, or the City has issued a Development Permit or Building Permit, to the extent the approved work requires Trees to be Cut Down.',
          'to the extent that in order to be carried out, the approved subdivision, development, or building requires Trees to be Cut Down',
-         ('The exemption extends only to the Trees whose Cutting the approved work requires.',), (AO, CUT, CITY)),
+         ('The land is undergoing development under a preliminary or final subdivision approval by the Approving Officer, or a Development Permit or Building Permit issued by the City.',
+          'The exemption extends only to the Trees whose Cutting the approved subdivision, development or building requires in order to be carried out.'), (AO, CUT, CITY)),
         ('f', 'Section 4.1 does not apply to a Tree that the Approving Officer or the Building and Engineering Development Manager has requested be Cut Down under the City\'s Urban/Wildland Interface Policy.',
          'Requested to be Cut Down by the Approving Officer or the Building and Engineering Development Manager in accordance with the City\'s Urban/Wildland Interface Policy',
-         (), (AO, CUT, CITY)),
+         ('The Approving Officer or the Building and Engineering Development Manager has requested that the Tree be Cut Down in accordance with the City\'s Urban/Wildland Interface Policy.',), (AO, CUT, CITY)),
         ('g', 'Section 4.1 does not apply to a Tree in a watercourse where a Person (not necessarily the owner) has obtained a permit to Cut Down the Tree under the City\'s Watercourses Regulations Bylaw.',
          'Located in a watercourse where a Person has obtained a permit to Cut Down the Tree(s) in accordance with the City’s Watercourses Regulations Bylaw',
-         (), (CUT, CITY)),
+         ('The Tree is located in a watercourse, and a Person has obtained a permit under the City\'s Watercourses Regulations Bylaw to Cut Down it.',), (CUT, CITY)),
         ('h', 'Section 4.1 does not apply to Russian olive (Elaeagnus angustifolia), Siberian elm (Ulmus pumila) or Tree of Heaven (Ailanthus altissima).',
-         'Any of the following invasive species', (), ()),
+         'Any of the following invasive species',
+         ('The Tree is a Russian olive (Elaeagnus angustifolia), a Siberian elm (Ulmus pumila) or a Tree of Heaven (Ailanthus altissima).',), ()),
     ]
 ] + [
-    R('K501-5.2-A', '5.2', 'exemption', 'the City',
-      'The bylaw does not apply to City work on City Lands, to public works or services installed, repaired or maintained by or under the City\'s authority, or to the City\'s Cutting Down or removal of part of a Hazardous Tree under this bylaw. For a proposed Cutting Down of a Tree or Tree-damaging Activity, the exemption applies only if the Director has first reviewed and approved the work.',
+    R('K501-5.2-A', '5.2', 'exemption', 'the City, or any Person carrying out work under the authority of the City',
+      'The bylaw does not apply to work carried out by or under the authority of the City on City Lands, to the installation, repair or maintenance of any public works or service carried out by or under the authority of the City, or to the Cutting Down or removal of a portion of a Hazardous Tree carried out by or under the authority of the City in accordance with this bylaw. Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the proposed work must first be reviewed and approved by the Director (K501-5.2-B).',
       'The provisions of this bylaw shall not apply to work carried out by or under the authority of the City on City Lands',
       c=('The work is carried out by or under the authority of the City.',
-         'Where the work is a proposed Cutting Down of a Tree or a Tree-damaging Activity, the Director has first reviewed and approved it.'),
+         'The work is one of: (1) work on City Lands; (2) the installation, repair or maintenance of a public works or service; or (3) the Cutting Down or removal of a portion of a Hazardous Tree in accordance with this bylaw.',
+         'Where the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the Director has first reviewed and approved the proposed work.'),
       o=(('exception', 'this bylaw', 'The provisions of this bylaw shall not apply',
           'Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). It disapplies every provision of the bylaw; the edges that follow name the main encoded provisions it reaches (prohibitions, and the 9.3 power and duty), not all of them.'),
          ('exception', '4.1(a)', 'The provisions of this bylaw shall not apply', ''),
-         *[('exception', t, 'The provisions of this bylaw shall not apply', '') for t in ('4.1(b)', '9.2', '9.3', '12.1', 'SchA(1)')]),
-      d=(CITY, CL, CUT, HAZ)),
-    R('K501-5.2-B', '5.2', 'prohibition', 'the City',
-      'Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the City must not proceed until the Director has reviewed and approved the proposed work.',
+         *[('exception', t, 'The provisions of this bylaw shall not apply', '') for t in (
+             '4.1(b)', '4.2', '4.3', '9.2', '9.3')],
+         ('exception', '9.4', 'The provisions of this bylaw shall not apply',
+          'Read literally, the whole-bylaw exemption also reaches 9.4. But 9.4 governs City work requested under 9.3, so a literal reading would leave 9.4 with no work to govern. The text does not resolve this; the edge records the literal reach.'),
+         *[('exception', t, 'The provisions of this bylaw shall not apply', '') for t in (
+             '9.5', '10.1(a)', '10.1(b)', '11.1', '12.1')],
+         *[('exception', f'SchA({n})', 'The provisions of this bylaw shall not apply', '') for n in range(1, 16)]),
+      d=(CITY, CL, CUT, HAZ, TREE, TDA, DIR)),
+    R('K501-5.2-B', '5.2', 'applicationGate', 'the Director (review and approval); the City as proposer',
+      'Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the proposed work must first be reviewed and approved by the Director. The section 5.2 exemption reaches that work only after this review and approval. The text does not say that approval must be given.',
       'whenever it is proposed by the City to Cut Down a Tree or carry out a Tree-damaging Activity, the proposed work shall first be reviewed and approved by the Director',
       c=('The City proposes to Cut Down a Tree or carry out a Tree-damaging Activity.',),
+      o=(('exception', '5.2', 'provided that whenever it is proposed by the City to Cut Down a Tree or carry out a Tree-damaging Activity',
+          'Proviso to the City-work exemption, K501-5.2-A: proposed Cutting or Tree-damaging Activity is exempt only after Director review and approval.'),),
       d=(CITY, CUT, TREE, TDA, DIR)),
     # Division Six - Tree Cutting Permits
     R('K501-6.1-a', '6.1(a)', 'duty', 'an applicant for a Tree Cutting Permit',
@@ -249,6 +270,7 @@ DATA = [
     R('K501-6.1-b', '6.1(b)', 'exemption', 'an applicant for a Tree Cutting Permit',
       'No Tree Cutting Permit fee is charged for Hazardous Trees under Division Seven.',
       'There shall be no Tree Cutting Permit fee charged in respect of Hazardous Trees pursuant to Division Seven of this bylaw.',
+      c=('The permit is in respect of a Hazardous Tree.', 'The Hazardous Tree is dealt with pursuant to Division Seven.'),
       o=(('exception', '6.1(a)', 'There shall be no Tree Cutting Permit fee charged',
           'Removes the 6.1(a) fee for Division Seven Hazardous Trees; the application duty itself stands.'),),
       d=(TCP, HAZ)),
@@ -262,25 +284,26 @@ DATA = [
     R('K501-6.3-a', '6.3(a)', 'power', 'the Director', 'In considering an application, the Director may inspect the site where the Trees are located.',
       'inspect the site upon which the Trees are located', c=('The Director is considering a Tree Cutting Permit application.',), d=(DIR, TREE, TCP)),
     R('K501-6.3-b', '6.3(b)', 'power', 'the Director',
-      'In considering an application, the Director may require more information at the applicant\'s cost, including a site plan, a Tree location plan, a contour plan, a geotechnical report on the removal\'s impact, or a report by a Certified Arborist, landscape architect, professional forester or other qualified professional.',
+      'In considering an application, the Director may require more information at the applicant\'s cost, including a site plan, a Tree location plan, a contour plan, a geotechnical report identifying the impact of the proposed Tree removal, or a report by a Certified Arborist, landscape architect, professional forester or other qualified professional identifying the impact of the proposed Tree Cutting or removal.',
       'require the applicant to submit more information at the applicant\'s cost',
       c=('The Director is considering a Tree Cutting Permit application.', 'The listed items are examples; the list is not exhaustive.'),
-      d=(DIR, ARB, TREE, TCP)),
+      d=(DIR, ARB, TREE, TCP, CUT)),
     R('K501-6.3-c', '6.3(c)', 'power', 'the Director', 'In considering an application, the Director may refer it to other City departments or government agencies for input.',
       'refer the application to other City departments or government agencies for their input', c=('The Director is considering a Tree Cutting Permit application.',), d=(DIR, CITY, TCP)),
     R('K501-6.4', '6.4', 'power', 'the Director',
       'The Director may, in their discretion, refuse a Tree Cutting Permit for any reason, including where the Trees are on slopes of 30% or greater; are within a riparian area (as defined in the Riparian Areas Regulation), unless a development permit under the City\'s Riparian Areas Regulation Development Permit Area Guidelines authorizes development there that requires Trees to be Cut Down; are within a 7.5 m buffer abutting an established neighbourhood; or where large stands of Trees will be clear-cut, creating a significant visual impact or affecting wildlife habitat.',
       'refuse to issue a Tree Cutting Permit for any reason',
-      c=('The listed grounds are examples; the Director may refuse for any reason.',
+      c=('The Director is considering a Tree Cutting Permit application.',
+         'The listed grounds are examples; the Director may refuse for any reason.',
          'Ground (b) does not apply where a development permit has been issued under the City\'s Riparian Areas Regulation Development Permit Area Guidelines authorizing development in the riparian area that requires Trees to be Cut Down.'),
       d=(DIR, TCP, TREE, CUT, CITY)),
-    R('K501-6.5', '6.5', 'prohibition', 'any Person who Cuts Down a Tree identified in an issued Tree Cutting Permit or undertakes Tree-damaging Activity under it',
+    R('K501-6.5', '6.5', 'prohibition', 'any Person',
       'Where a Tree Cutting Permit is issued, the Trees it identifies may be Cut Down, and any Tree-damaging Activity undertaken, only strictly in accordance with the permit.',
       'may only be Cut Down strictly in accordance with the Tree Cutting Permit',
       c=('The Director has issued a Tree Cutting Permit.',), d=(DIR, TCP, TREE, CUT, TDA)),
     # Division Seven - Removal of Hazardous Trees
     R('K501-7.1-A', '7.1', 'duty', 'the Director',
-      'If the Director determines a Tree on Private Lands is a Hazardous Tree, the Director must forthwith notify the owner in writing and require the owner to have it Cut Down, or the hazardous portion removed, within 21 days of delivery of the notice.',
+      'If the Director determines a Tree on Private Lands is a Hazardous Tree, the Director must forthwith notify the owner in writing of that condition and require the owner to have the Hazardous Tree Cut Down, or a portion of it removed, within 21 days from the date of delivery of the notice.',
       'the Director shall forthwith notify the owner of the Private Lands in writing of such condition and require that the owner have such Hazardous Tree Cut Down',
       c=('The Tree is growing or standing on Private Lands.', 'The Director has determined it is a Hazardous Tree.'),
       d=(DIR, TREE, PL, HAZ, CUT)),
@@ -299,7 +322,7 @@ DATA = [
           'it shall be deemed to be received five (5) business days after the date of posting',
           'Fixes the receipt date that starts the 14-day reconsideration period in 8.2(a). The 21-day period in 7.1 runs from delivery; the text does not say whether deemed receipt fixes delivery.'),)),
     R('K501-7.2', '7.2', 'power', 'the Director',
-      'If the owner does not Cut Down or remove the Hazardous Tree within the 7.1 period, the Director may, without further notice, ask City Council to impose a remedial action requirement under Part 3, Division 12 of the Community Charter, which may require the owner to do the work and let the City do it at the owner\'s cost if the owner does not comply.',
+      'If the owner does not Cut Down, or remove a portion of, the Hazardous Tree as required within the 7.1 period, the Director may, without further notice, ask City Council to impose a remedial action requirement under Part 3, Division 12 of the Community Charter. Without limiting that requirement, it may require the owner to Cut Down or remove a portion of the Hazardous Tree and permit the City to do so at the owner\'s cost if the owner does not comply by the date specified for compliance in the requirement, a date distinct from the 21-day period in 7.1.',
       'may, without further notice to the owner, request that City Council impose a remedial action requirement',
       c=('The owner has not complied within the period in section 7.1.',), d=(DIR, COUNCIL, CUT, HAZ, CITY)),
     # Division Eight - Reconsideration
@@ -307,10 +330,12 @@ DATA = [
       'A Person subject to the Director\'s decision under section 6.4 (refusal of a permit) or section 7.1 (hazardous tree notice) may ask Council to reconsider it by a written request to the Corporate Officer under section 8.2.',
       'may request that Council reconsider the decision by submitting a written request for reconsideration',
       c=('The decision was made under section 6.4 or section 7.1. Decisions under section 6.2, including permit conditions, are not listed.',),
+      o=(('subjectTo', '8.2(a)', 'in accordance with Section 8.2 of this bylaw', 'The request must meet the 8.2(a) form and time limit.'),
+         ('subjectTo', '8.2(b)', 'in accordance with Section 8.2 of this bylaw', 'The request must include the 8.2(b) particulars.')),
       d=(PERSON, DIR, CITY)),
     R('K501-8.2-a', '8.2(a)', 'duty', 'a Person requesting reconsideration',
       'A request must be in writing to the Corporate Officer within 14 days of the owner\'s receipt of the 7.1 notice, or within 14 days of receiving notice that the Director is refusing a permit under 6.4.',
-      'be submitted in writing to the Corporate Officer within fourteen (14) days', d=(DIR, TCP)),
+      'be submitted in writing to the Corporate Officer within fourteen (14) days', d=(PERSON, DIR, TCP)),
     R('K501-8.2-b', '8.2(b)', 'duty', 'a Person requesting reconsideration',
       'A request must include the applicant\'s delivery address, the particulars of the Trees involved, and the reason for seeking reconsideration.',
       'include the address for delivery of the Person applying for reconsideration', d=(PERSON, TREE, DIR)),
@@ -319,12 +344,14 @@ DATA = [
       'the Corporate Officer shall schedule the time, date, and place for Council to hear the matter.',
       c=('The Corporate Officer has received a written request for reconsideration.',)),
     R('K501-8.4-A', '8.4', 'permission', 'the applicant', 'At the hearing, the applicant may address Council.',
-      'the applicant may address Council'),
+      'the applicant may address Council', c=('A reconsideration hearing is being held.',)),
     R('K501-8.4-B', '8.4', 'power', 'Council',
       'At the hearing, Council may question the applicant and may have the Director present to be questioned by Council and the applicant.',
-      'Council may question the applicant and have the Director present to be questioned by Council and the applicant.', d=(DIR,)),
+      'Council may question the applicant and have the Director present to be questioned by Council and the applicant.',
+      c=('A reconsideration hearing is being held.',), d=(DIR,)),
     R('K501-8.5', '8.5', 'power', 'Council', 'On reconsideration, Council may confirm, set aside or alter the Director\'s decision as it considers appropriate.',
-      'Council may confirm, set aside, or alter the decision as it may deem appropriate in the circumstances.', d=(DIR,)),
+      'Council may confirm, set aside, or alter the decision as it may deem appropriate in the circumstances.',
+      c=('Council is reconsidering a decision made by the Director.',), d=(DIR,)),
     # Division Nine - Boulevard Trees
     R('K501-9.1', '9.1', 'duty', 'the owner or occupant of Private Lands adjoining a Boulevard',
       'The owner or occupant of Private Lands adjoining a Boulevard must water the Trees on that adjoining Boulevard.',
@@ -349,10 +376,10 @@ DATA = [
       o=(('exception', '9.3', 'any work shall be undertaken only after the entering into of a cost-sharing agreement',
           'Restricts the Department\'s 9.3 power for the listed trees until a cost-sharing agreement exists.'),),
       d=(CITY, CUT, TREE, PL)),
-    R('K501-9.4-B', '9.4', 'definition', 'the bylaw',
-      'Under a 9.4 cost-sharing agreement, the City and the adjacent owner each pay a portion of the Actual Cost, calculated by the City taking into account the percentages of the Tree on the Boulevard and on the Private Lands.',
+    R('K501-9.4-B', '9.4', 'duty', 'the City',
+      'Under a 9.4 cost-sharing agreement, the City and the adjacent owner each pay a portion of the Actual Cost. The City must calculate those portions taking into account the percentages of the Tree on the Boulevard and on the Private Lands, respectively.',
       'Such costs shall be calculated by the City taking into account the percentages of the Tree on the Boulevard and on Private Lands, respectively.',
-      d=(AC, CITY, TREE, BLVD, PL)),
+      c=('A 9.4 cost-sharing agreement applies to the work.',), d=(AC, CITY, TREE, BLVD, PL)),
     R('K501-9.4-C', '9.4', 'power', 'the City',
       'If the City must determine the exact location of the property line, it may obtain a survey.',
       'in which case, the City may obtain a survey',
@@ -364,22 +391,33 @@ DATA = [
     R('K501-9.5', '9.5', 'duty', 'a Person carrying out work on Private Lands adjoining a Boulevard or City Lands',
       'Trees on a Boulevard or other City Lands that are near, or may be affected by, excavation or construction of a building, structure, street or utility works on adjacent Private Lands must be protected under the Tree Protection Guidelines in Schedule "A".',
       'shall be protected in accordance with the Tree Protection Guidelines as set out in Schedule “A”.',
-      c=('The excavation or construction is on Private Lands adjacent to the Boulevard or City Lands.',
+      c=('The Tree is located on a Boulevard or otherwise on City Lands.',
+         'The Tree is near to, or may be affected by, excavation or construction of a building, structure, street or utility works occurring on adjacent Private Lands.',
          'The section is in the passive voice; the bearer of the duty is read from Schedule "A", which places the protection measures on the Person undertaking construction.'),
       d=(TREE, BLVD, CL, PL)),
     # Division Ten - Replacement Trees
-    R('K501-10.1-a', '10.1(a)', 'duty', 'a Person whose contravention results in a Tree being Cut Down',
-      'In addition to any other penalty, a Person whose contravention of the bylaw "attributes to" (read as contributes to) or results in a Tree on Private Lands being Cut Down must, within 21 days of written notice from the Director, plant Replacement Trees on those Private Lands and maintain them for one year.',
+    R('K501-10.1-a', '10.1(a)', 'duty', 'a Person who commits an act, or permits an act or thing to be done, in contravention of this bylaw',
+      'In addition to any other offence or penalty, a Person who commits an act, or permits an act or thing to be done, in contravention of this bylaw that "attributes to" or results in a Tree on Private Lands being Cut Down must, within 21 days of written notice from the Director, plant Replacement Trees on those Private Lands and maintain them for one year.',
       'plant Replacement Trees on those Private Lands',
-      c=('The Tree Cut Down was on Private Lands.', 'The Director has given written notice; the 21 days run from receipt.'),
+      c=('The Person committed an act, or permitted an act or thing to be done, in contravention of this bylaw.',
+         'The contravention "attributes to" or results in a Tree being Cut Down. The source says "attributes to"; the intended sense (perhaps "contributes to") is not settled here.',
+         'The Tree Cut Down was on Private Lands.', 'The Director has given written notice; the 21 days run from receipt.'),
       d=(PERSON, TREE, CUT, DIR, PL, RT)),
-    R('K501-10.1-b', '10.1(b)', 'duty', 'a Person whose contravention results in a Tree being Cut Down',
-      'In addition to any other penalty, a Person whose contravention of the bylaw "attributes to" (read as contributes to) or results in a Tree on City Lands being Cut Down must, within 21 days of written notice from the Director, pay the City the Replacement Cost Amount, to be used to plant and maintain Replacement Trees on the City Lands affected.',
+    R('K501-10.1-b', '10.1(b)', 'duty', 'a Person who commits an act, or permits an act or thing to be done, in contravention of this bylaw',
+      'In addition to any other offence or penalty, a Person who commits an act, or permits an act or thing to be done, in contravention of this bylaw that "attributes to" or results in a Tree on City Lands being Cut Down must, within 21 days of written notice from the Director, pay the City the Replacement Cost Amount, to be used to plant and maintain Replacement Trees on the City Lands affected.',
       'pay the Replacement Cost Amount to the City',
-      c=('The Tree Cut Down was on City Lands.', 'The Director has given written notice; the 21 days run from receipt.'),
+      c=('The Person committed an act, or permitted an act or thing to be done, in contravention of this bylaw.',
+         'The contravention "attributes to" or results in a Tree being Cut Down. The source says "attributes to"; the intended sense (perhaps "contributes to") is not settled here.',
+         'The Tree Cut Down was on City Lands.', 'The Director has given written notice; the 21 days run from receipt.'),
       d=(PERSON, TREE, CUT, DIR, CL, RCA, RT, CITY)),
+    R('K501-10.1-b-USE', '10.1(b)', 'duty', 'the City',
+      'The City must use a Replacement Cost Amount paid under 10.1(b) to plant and maintain Replacement Trees on the City Lands affected.',
+      'to be used by the City to plant and maintain Replacement Trees on the City Lands affected.',
+      c=('A Replacement Cost Amount has been paid to the City under 10.1(b).',
+         'Read as a duty from "to be used by the City"; the text has no "shall".'),
+      d=(CITY, RCA, RT, CL)),
     # Division Eleven - Root Damage or Interference
-    R('K501-11.1', '11.1', 'duty', 'a Person who causes or allows root damage from a Tree on Private Lands',
+    R('K501-11.1', '11.1', 'duty', 'a Person who causes or allows roots from a Tree on Private Lands to damage or interfere with the listed infrastructure',
       'In addition to any other penalty, a Person who causes or allows roots from a Tree on Private Lands to damage or interfere with City improvements, roads, sidewalks, pathways or utility infrastructure, or private utility infrastructure on, over or under a Boulevard or City Lands, so that the Director deems repair necessary, must pay the City\'s Actual Cost of repair within 21 days of written notice from the Director. A Tree is on Private Lands if 50% or more of its trunk is.',
       'pay the City for its Actual Cost of repairing the damage or interference caused by the roots',
       c=('The Director deems it necessary to repair the damage or interference.', 'The Director has given written notice; the 21 days run from receipt.'),
@@ -392,15 +430,17 @@ DATA = [
       'No Person may do any act, or permit any act or thing to be done, in contravention of this bylaw.',
       'No Person shall do any act or permit any act or thing to be done in contravention of this bylaw.', d=(PERSON,)),
     R('K501-12.2', '12.2', 'penalty', 'any Person who contravenes the bylaw',
-      'A Person who violates the bylaw, permits a contravention, or fails to do what the bylaw requires commits an offence and is liable to a fine under Municipal Ticket Utilization Bylaw No. 43-6, 2003; or a fine or penalty under the Community Charter of at least $1,000 and at most $10,000, plus prosecution costs and any other Community Charter order, including those referred to in 12.5; or any combination of these.',
+      'A Person who violates the bylaw, permits a contravention, or fails to do what the bylaw requires commits an offence and is liable to: (a) a fine under Municipal Ticket Utilization Bylaw No. 43-6, 2003; (b) a fine and/or penalty under the Community Charter of at least $1,000 and at most $10,000, plus prosecution costs and any other Community Charter order, including those referred to in 12.5; or (c) any combination of these.',
       'shall be deemed to have committed an offence against this bylaw',
-      c=('The ticket fine amounts are in Bylaw No. 43-6 and are not encoded here.',
-         'The court fine range is from $1,000 to $10,000 for each offence.'),
+      c=('The Person violated a provision of this bylaw, permitted an act or thing to be done in contravention of it, or failed to do an act or thing it requires.',
+         'The ticket fine amounts are in Bylaw No. 43-6 and are not encoded here.',
+         'The court fine range under (b) is from $1,000 to $10,000 for each offence.'),
       o=(('deeming', 'commission of an offence', 'shall be deemed to have committed an offence against this bylaw',
           'Any contravention, permission of a contravention, or failure to act is an offence.'),),
       d=(PERSON,)),
     R('K501-12.3', '12.3', 'definition', 'the bylaw', 'Each day an offence continues is a separate offence.',
       'Each day that an offence against this bylaw continues shall be deemed a separate and distinct offence.',
+      c=('The offence continues on the day counted.',),
       o=(('deeming', 'number of offences', 'shall be deemed a separate and distinct offence', 'Daily count.'),)),
     R('K501-12.4', '12.4', 'definition', 'the bylaw',
       'Where Trees are Cut Down or subjected to Tree-damaging Activity without authorization under the bylaw, or are not replaced or maintained as required, a separate offence is committed for each Tree.',
@@ -408,7 +448,7 @@ DATA = [
       c=('One or more Trees are Cut Down or subjected to Tree-damaging Activity other than as authorized by this bylaw, or one or more Trees are not replaced or maintained as required by this bylaw.',),
       d=(TREE, CUT, TDA)),
     R('K501-12.5', '12.5', 'power', 'the City',
-      'In addition to any other penalty, the City may seek court orders under Community Charter section 263.1 to require a Person convicted under the bylaw to take action the court considers appropriate to remedy the harm, or to pay the City compensation up to the Small Claims Act limit for damage or loss the City sustained because of the offence.',
+      'In addition to any other offence or penalty, the City may seek court orders making a Person convicted of an offence against this bylaw subject to the additional sentencing powers in Community Charter section 263.1, including, without limiting those powers, orders requiring the Person to take action the court considers appropriate to remedy the harm that resulted from the offence, or to pay the City compensation, up to the Small Claims Act limit, for damage or loss the City sustained because of the offence.',
       'the City may seek court order(s) to make a Person convicted of an offence against this bylaw subject to the additional sentencing powers',
       c=('The Person has been convicted of an offence against this bylaw.',), d=(CITY, PERSON)),
     # Schedule "A" - Tree Protection Guidelines. The bullets are unnumbered in the source;
@@ -430,16 +470,16 @@ DATA = [
         ('K501-SchA-2', 'SchA(2)', 'duty', 'a Person undertaking construction adjacent to a Tree',
          'A Person undertaking construction next to a Tree must carry out tree protection measures under Schedule "A" at their own expense, and must provide security for the Tree\'s Replacement Cost Amount and removal costs in case the Tree dies from construction-related activities.',
          'Any Person undertaking construction adjacent to a Tree will be required to undertake Tree protection measures',
-         (), (PERSON, TREE, RCA)),
+         (), (PERSON, TREE, RCA, BLVD, CL, TDA)),
         ('K501-SchA-3', 'SchA(3)', 'duty', 'a Person undertaking construction',
          'Where a Tree can be relocated with the Director\'s prior written consent, the Person undertaking construction must pay all costs of relocating it successfully and maintaining it for one year, and must post security with the City for those costs.',
          'the Person undertaking construction must pay for all costs to successfully relocate such Trees',
-         ('The Director has given prior written consent to relocation.',), (PERSON, TREE, DIR, CITY)),
-        ('K501-SchA-4', 'SchA(4)', 'power', 'the City',
+         ('The Tree can be relocated.', 'The Director has given prior written consent to relocation.'), (PERSON, TREE, DIR, CITY, BLVD, CL, TDA)),
+        ('K501-SchA-4', 'SchA(4)', 'duty', 'the City',
          'If all attempts to protect, relocate or maintain the Trees fail, the City will use the security to plant and maintain Replacement Trees.',
          'the City will use the security provided in order to undertake Replacement Tree planting and maintenance',
          ('All attempts to protect, relocate or maintain the Trees have failed.', 'Security has been provided under this Schedule.'),
-         (CITY, TREE, RT)),
+         (CITY, TREE, RT, BLVD, CL, TDA)),
     ]
 ] + [
     R(i, p, k, 'a Person undertaking construction (inferred; the bullet is passive)', s, q, c=(SCHA_SITE,) + extra, d=dl)
@@ -449,9 +489,9 @@ DATA = [
          'The basic requirement is for a setback of thirty centimetres (30 cm) (twelve inches [12”]) from the base of the Tree for each two and one half centimetres (2.5 cm) (one inch [1”]) of tree diameter',
          ('The fencing must be up before the Building Permit is issued.',), (TREE, DRIP, DBH)),
         ('K501-SchA-6', 'SchA(6)', 'prohibition', 'Heavy equipment must not be driven over the area within the drip line.',
-         'No heavy equipment shall be driven over the area within the drip line', (), (DRIP,)),
+         'No heavy equipment shall be driven over the area within the drip line', (), (DRIP, TREE)),
         ('K501-SchA-7', 'SchA(7)', 'prohibition', 'Soil, construction materials and excavated materials must not be stockpiled within the drip line.',
-         'Stockpiling of soil, construction materials, or excavated materials shall not be permitted within the drip line.', (), (DRIP,)),
+         'Stockpiling of soil, construction materials, or excavated materials shall not be permitted within the drip line.', (), (DRIP, TREE)),
         ('K501-SchA-8', 'SchA(8)', 'prohibition', 'No utility or service line, including a temporary line, may interfere with the Trees.',
          'No utility or service lines, including temporary lines, shall be allowed to interfere with the Trees.', (), (TREE,)),
         ('K501-SchA-9', 'SchA(9)', 'prohibition', 'The Trees must not be used to support signs, lights, cables, fencing or any other structure.',
@@ -467,11 +507,11 @@ DATA = [
         ('K501-SchA-12', 'SchA(12)', 'duty',
          'Where tunnelling has been used, extreme care must be taken in backfilling to ensure no air pockets remain.',
          'Where tunnelling has been used, extreme care must be taken when backfilling to ensure that no air pockets remain.',
-         ('Tunnelling has been used.',), ()),
+         ('Tunnelling has been used.',), (TREE,)),
         ('K501-SchA-13', 'SchA(13)', 'duty', 'Roots over 25 mm in diameter that are cut or left exposed must be cut with straight edges.',
          'they shall be cut to have straight edges to minimize root injury.',
          ('Tree roots over 25 mm in diameter are cut or left exposed.',), (TREE,)),
-        ('K501-SchA-14', 'SchA(14)', 'duty', 'Trenches near Trees must be backfilled with high-quality topsoil or a soil mixture the City approves.',
+        ('K501-SchA-14', 'SchA(14)', 'duty', 'When trenches near Trees are backfilled, "a high-quality top soil or soil mixture that is approved by the City" must be used to promote root growth. The text does not settle whether "high-quality" and "approved by the City" qualify both alternatives or only the soil mixture.',
          'a high-quality top soil or soil mixture that is approved by the City must be used to promote the growth of roots.',
          ('Trenches near Trees are being backfilled.',), (TREE, CITY)),
         ('K501-SchA-15', 'SchA(15)', 'duty', 'Trees to be retained must be watered in June, July, August and September, subject to applicable watering guidelines and restrictions.',
@@ -480,7 +520,8 @@ DATA = [
     ]
 ]
 
-_ENC = [{'term': r['id'].split('2.1-')[-1].replace('-', ' ').lower(), 'ruleId': r['id']}
+_TERMS = {CUT: 'cut down (alias: cutting)', TDA: 'tree-damaging activity'}
+_ENC = [{'term': _TERMS.get(r['id'], r['id'].split('2.1-')[-1].replace('-', ' ').lower()), 'ruleId': r['id']}
         for r in DATA if r['provision'] == '2.1'] + [{'term': 'drip line', 'ruleId': DRIP}, {'term': 'dbh', 'ruleId': DBH}]
 _GAPS = [
     {'term': 'Council', 'definedAt': 'Community Charter (via section 1.2)', 'reason': 'Provincial definition, outside this slice.'},
@@ -506,6 +547,19 @@ CLOSURE = {
         {'term': 'Urban/Wildland Interface Policy', 'reason': 'Referenced instrument not encoded.'},
         {'term': 'established neighbourhood; large stands; significant visual impact', 'reason': 'Open-textured refusal grounds stay prose.'},
     ],
+    # Instruments the bylaw depends on beyond single defined terms. The 1.2 fallback
+    # names three Acts; attribution of a particular term to one of them is a candidate,
+    # not verified against those Acts.
+    'instrumentDependencies': [
+        {'instrument': 'Guide for Plant Appraisal (9th edition or as replaced)', 'usedBy': 'Replacement Cost Amount'},
+        {'instrument': 'ANSI A300 Standards for Tree Care Operations (most recent edition)', 'usedBy': 'Tree-damaging Activity (b)'},
+        {'instrument': 'Land Titles Act (appointment of the Approving Officer)', 'usedBy': 'Approving Officer'},
+        {'instrument': 'Riparian Areas Regulation Development Permit Area Guidelines', 'usedBy': '6.4(b)'},
+        {'instrument': 'Community Charter Part 3, Division 12 (remedial action requirements)', 'usedBy': '7.2'},
+        {'instrument': 'Community Charter s. 263.1 (additional sentencing powers)', 'usedBy': '12.5'},
+        {'instrument': 'Small Claims Act (monetary limit)', 'usedBy': '12.5(b)'},
+    ],
+    'attributionNote': 'Terms marked "via section 1.2" are candidates: section 1.2 names the Local Government Act, the Community Charter and the Interpretation Act as fallbacks, but which of them defines each term was not checked against those Acts.',
 }
 
 GOLDEN = [
@@ -529,6 +583,10 @@ COMBOS = [
     ('combo_5_1_d_exempts_4_1_a', 'edgeExists rules "K501-5.1-d" "4.1(a)" .exception = true'),
     ('combo_5_2_disapplies_boulevard_prohibition', 'edgeExists rules "K501-5.2-A" "9.2" .exception = true'),
     ('combo_6_1_b_waives_fee', 'edgeExists rules "K501-6.1-b" "6.1(a)" .exception = true'),
+    ('combo_5_2_proviso_gates_city_work', 'edgeExists rules "K501-5.2-B" "5.2" .exception = true'),
+    ('combo_5_2_disapplies_leaf_and_root_prohibitions', '(edgeExists rules "K501-5.2-A" "4.2" .exception && edgeExists rules "K501-5.2-A" "4.3" .exception) = true'),
+    ('combo_8_1_subject_to_8_2', '(edgeExists rules "K501-8.1" "8.2(a)" .subjectTo && edgeExists rules "K501-8.1" "8.2(b)" .subjectTo) = true'),
+    ('combo_9_4_restricts_9_3', 'edgeExists rules "K501-9.4-A" "9.3" .exception = true'),
 ]
 
 # ---------------------------------------------------------------- source
