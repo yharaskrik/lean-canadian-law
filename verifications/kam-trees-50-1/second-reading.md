@@ -126,3 +126,104 @@ K501-1.1, K501-1.3, K501-1.4, K501-1.5, K501-3.1, K501-4.2, K501-6.1-a, K501-6.1
 - Rules judged fully correct: 31
 - Rules correct except for row 17 alone: 16
 - Rules with at least one finding other than row 17: 46. Check: 31 + 16 + 46 = 93.
+
+## Re-judgement of corrections (2026-12-23)
+
+The same reader, using the same three inputs. The re-read covered:
+- the updated `DATA`, `CLOSURE`, `GOLDEN` and `COMBOS` in `tools/rules_kam-trees-50-1.py`;
+- `results/kam-trees-50-1-rules.json`, which now holds 94 rules (9.4-C was split into 9.4-C and 9.4-D);
+- `src-data/kamloops/50-1.txt`, `docs/rule-shape.md` and `docs/error-patterns.md`.
+
+The mechanical pre-check was run again. Every `quote` and every override `words` string, including the new 9.4-C and 9.4-D quotes, is still a verbatim substring of the source: 0 failures. All new edges resolve (`targetEncoded: true`):
+- 4.1(a) and 4.1(b) to each of 5.1(a)–(h) and to 5.2;
+- each 5.1 paragraph to 4.1(a) and 4.1(b);
+- 5.2-A to 4.1(a), 4.1(b), 9.2, 9.3, 12.1 and SchA(1).
+
+All 65 original findings were re-read against the source and are still sustained as findings on the original encoding.
+
+### Row-by-row verdicts
+
+| Row | Rule id | Field | Verdict | Note |
+|---|---|---|---|---|
+| 1 | K501-9.3-B | kind | applied correctly | Now `duty`. Actor: "any Person requesting Boulevard tree work". |
+| 2 | K501-9.4-A | kind | applied correctly | Now `prohibition` on the City. Its conditions are kept, and the statement says "must not undertake the work before" (lines 420–425). The removal of the 9.3 edge creates new finding N1. |
+| 3 | K501-9.4-C / K501-9.4-D | kind | applied correctly | Split into a `power` ("in which case, the City may obtain a survey") and a `duty` ("the City will bear the cost of such survey."), lines 427–429. 9.4-D's conditions and defLinks are right. |
+| 4 | K501-6.5 | actor | applied correctly | The actor now covers anyone who cuts identified Trees or does the activity under the permit (lines 348–351). |
+| 5 | K501-2 | statement | applied correctly | "Replaces" is dropped, and the convention is recorded. |
+| 6 | K501-2.1-TREE-DAMAGING-ACTIVITY | statement | applied correctly | Para (b) is now worded as in the text, and "removing bark, denting or gouging" is restored (lines 166–172). |
+| 7 | K501-4.1-b | statement | applied correctly | The statement now says "has first obtained", and the 6.2 edge note says "obtained before the act". |
+| 8 | K501-5.1-g | statement | applied correctly | Now "a Person (not necessarily the owner)". |
+| 9 | K501-5.2-A | statement | applied correctly | The proviso is stated. |
+| 10 | K501-5.2-B | statement | applied correctly | Now "the City must not proceed until the Director has reviewed and approved". See new finding N3 on kind. |
+| 11 | K501-6.4 | statement | applied correctly | "significant visual impact or affecting wildlife habitat". |
+| 12 | K501-9.2 | statement | applied correctly | "section 5.2 (City work) does". This is consistent with the new 5.2-A to 9.2 edge. |
+| 13 | K501-9.4-B | statement | applied correctly | "taking into account". |
+| 14 | K501-10.1-a | statement | applied correctly | The text's "attributes to" is now stated, with the reading. |
+| 15 | K501-10.1-b | statement | applied correctly | Same as row 14. |
+| 16 | K501-SchA-12 | statement | applied correctly | The care duty is restored. |
+| 17 | K501-2.1-* (19 rules) | conditions | applied correctly | All 19 now carry "Unless the context otherwise requires." |
+| 18 | K501-1.2 | conditions | applied correctly | |
+| 19 | K501-4.1-a | conditions | applied correctly | The three carve-outs are recorded as negated exceptions, which is the right direction under pattern 121. The territorial note moved into the statement. |
+| 20 | K501-4.1-b | conditions | applied correctly | |
+| 21 | K501-5.2-A | conditions | applied correctly | |
+| 22 | K501-5.2-B | conditions | applied correctly | |
+| 23 | K501-6.4 | conditions | applied correctly | The 8.1 import is gone, and the riparian carve-out is scoped to ground (b). |
+| 24 | K501-7.1-B | conditions | applied correctly | |
+| 25 | K501-7.1-C | conditions | applied correctly | |
+| 26 | K501-8.3 | conditions | applied correctly | |
+| 27 | K501-9.4-C | conditions | applied correctly | |
+| 28 | K501-12.4 | conditions | applied correctly | Both disjunctive triggers are recorded. |
+| 29 | K501-SchA-1 | conditions | applied correctly | |
+| 30 | K501-SchA-3 | conditions | applied correctly | |
+| 31 | K501-SchA-4 | conditions | applied correctly | The chapeau and the security-provided condition are added. |
+| 32 | K501-SchA-5 | conditions | applied correctly | The construction-site trigger is added. The table note moved to the statement as a marked gap, without the file pointer. The added remark that the open-ended "80 cm (30" +)" row conflicts with the rule for larger trees is accurate (line 574). |
+| 33 | K501-SchA-6 | conditions | applied correctly | |
+| 34 | K501-SchA-7 | conditions | applied correctly | |
+| 35 | K501-SchA-8 | conditions | applied correctly | |
+| 36 | K501-SchA-9 | conditions | applied correctly | |
+| 37 | K501-SchA-10 | conditions | applied correctly | |
+| 38 | K501-SchA-11 | conditions | applied correctly | |
+| 39 | K501-SchA-12 | conditions | applied correctly | |
+| 40 | K501-SchA-13 | conditions | applied correctly | |
+| 41 | K501-SchA-14 | conditions | applied correctly | |
+| 42 | K501-SchA-15 | conditions | applied correctly | |
+| 43 | K501-4.1-a | overrides | applied correctly | Edges go to 5.1(a)–(h) and 5.2, all resolving. |
+| 44 | K501-4.1-b | overrides | applied correctly | Same as row 43. |
+| 45 | K501-5.1-a | overrides | applied correctly | Edges go to 4.1(a) and 4.1(b), both resolving. Dropping the bare `4.1` edge was one of the two options offered, so it is acceptable. GOLDEN is updated. |
+| 46 | K501-5.1-b | overrides | applied correctly | As row 45. |
+| 47 | K501-5.1-c | overrides | applied correctly | As row 45. |
+| 48 | K501-5.1-d | overrides | applied correctly | As row 45. |
+| 49 | K501-5.1-e | overrides | applied correctly | As row 45. |
+| 50 | K501-5.1-f | overrides | applied correctly | As row 45. |
+| 51 | K501-5.1-g | overrides | applied correctly | As row 45. |
+| 52 | K501-5.1-h | overrides | applied correctly | As row 45. |
+| 53 | K501-5.2-A | overrides | **applied incorrectly** | The six suggested edges were added and resolve. The suggestion was to keep the "this bylaw" edge as well, but it was removed. The note now says "Edges reach the encoded prohibitions it disapplies". That is not so: "The provisions of this bylaw shall not apply" (line 283) also reaches the encoded prohibitions 4.2, 4.3 and SchA(6)–(9), and the bylaw's other provisions. The encoding now records the City-work exemption as reaching only six rules. Fix: restore the `exception` edge to "this bylaw" (unresolved, as a named whole-bylaw target), or add edges to every encoded prohibition and duty. Then correct the note. |
+| 54 | K501-6.4 | overrides | applied correctly | The self-referential edge is removed, and the carve-out is in the conditions. |
+| 55 | K501-7.1-C | overrides (note) | applied correctly | |
+| 56 | K501-2.1-HAZARDOUS-TREE | defLinks | applied correctly | |
+| 57 | K501-2.1-TREE-CUTTING-PERMIT | defLinks | applied correctly | |
+| 58 | K501-4.3 | defLinks | applied correctly | |
+| 59 | K501-5.1-d | defLinks | applied correctly | |
+| 60 | K501-5.1-e | defLinks | applied correctly | |
+| 61 | K501-5.1-f | defLinks | applied correctly | |
+| 62 | K501-5.1-g | defLinks | applied correctly | |
+| 63 | K501-6.4 | defLinks | applied correctly | |
+| 64 | K501-8.1 | defLinks | applied correctly | |
+| 65 | K501-9.3-B | defLinks | applied correctly | Boulevard, Tree, Cut Down and Tree-damaging Activity are all linked. |
+
+### New findings introduced by, or exposed by, the corrections
+
+| # | Rule id / object | Field | What the source says | Source lines | Suggested correction |
+|---|---|---|---|---|---|
+| N1 | K501-9.4-A | overrides | The provision restricts the 9.3 work: "Where the City has been asked to Cut Down a Tree pursuant to Section 9.3 … any work shall be undertaken only after the entering into of a cost-sharing agreement". 9.3 is encoded in the slice (K501-9.3-A, a `power`). Now that 9.4-A is a `prohibition` with `overrides: []`, it is the case in pattern 124: a prohibition that restricts an encoded power without an `exception` edge. Removing the old `subjectTo` edge was right, but it should have been replaced, not dropped. | 420–425 | Add an `exception` edge from K501-9.4-A to `9.3` with the words "any work shall be undertaken only after the entering into of a cost-sharing agreement". Restore a combo if wanted. |
+| N2 | CLOSURE (`_GAPS`, "assessment roll") | definition closure | The entry routes "assessment roll" to the Assessment Act "(via section 1.2)". Section 1.2 imports meanings only from "the Local Government Act, the Community Charter, the Interpretation Act, or any successor legislation". It does not name the Assessment Act. | 68–70, 361 | Give "assessment roll" as defined in the Assessment Act without "via section 1.2", or say it reaches the bylaw only through a Community Charter or Interpretation Act definition. Do not attribute it to 1.2's list. The count (21 encoded + 11 gaps = 32) is otherwise consistent. |
+| N3 | K501-5.2-B | kind | After the correction (whose wording came from this reader's own suggestion in row 10), the statement is a bar: "the City must not proceed until the Director has reviewed and approved the proposed work". The source reads "the proposed work shall first be reviewed and approved by the Director". A rule whose operative content is "must not … until" is a `prohibition` in form, but the kind is still `duty`. | 287–289 | Change the kind to `prohibition`, keeping the actor (the City) and the condition. Alternatively, keep `duty` and restate it positively: "the City must obtain the Director's review and approval before proceeding". |
+
+### Totals (counted from the two tables above)
+
+- Original findings re-judged: 65. All 65 are still sustained as findings on the original encoding.
+- Applied correctly: 64
+- Applied incorrectly: 1 (row 53)
+- Not applied: 0
+- New findings: 3 (N1 overrides, N2 definition closure, N3 kind)
+- Open after the re-judgement: 4 (row 53, N1, N2, N3)

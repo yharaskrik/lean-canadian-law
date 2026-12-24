@@ -1022,10 +1022,17 @@
     "overrides": [
       {
         "kind": "exception",
+        "target": "this bylaw",
+        "targetEncoded": false,
+        "words": "The provisions of this bylaw shall not apply",
+        "note": "Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). It disapplies every provision of the bylaw; the edges that follow name the main encoded prohibitions it reaches, not all of them."
+      },
+      {
+        "kind": "exception",
         "target": "4.1(a)",
         "targetEncoded": true,
         "words": "The provisions of this bylaw shall not apply",
-        "note": "Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). Edges reach the encoded prohibitions it disapplies."
+        "note": ""
       },
       {
         "kind": "exception",
@@ -1077,7 +1084,7 @@
     "id": "K501-5.2-B",
     "provision": "5.2",
     "section": "5.2",
-    "kind": "duty",
+    "kind": "prohibition",
     "actor": "the City",
     "statement": "Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the City must not proceed until the Director has reviewed and approved the proposed work.",
     "conditions": [
@@ -1579,7 +1586,15 @@
       "The City has been asked to Cut Down the Tree under section 9.3.",
       "The Tree was not planted by the City, self-seeded, or straddles the property line."
     ],
-    "overrides": [],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "9.3",
+        "targetEncoded": true,
+        "words": "any work shall be undertaken only after the entering into of a cost-sharing agreement",
+        "note": "Restricts the Department's 9.3 power for the listed trees until a cost-sharing agreement exists."
+      }
+    ],
     "quote": "any work shall be undertaken only after the entering into of a cost-sharing agreement between the City and the owner of adjacent Private Lands",
     "formula": null,
     "amounts": [],

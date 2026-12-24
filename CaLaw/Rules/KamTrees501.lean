@@ -633,7 +633,8 @@ def rule_K501_5_2_A : Rule :=
     statement := "The bylaw does not apply to City work on City Lands, to public works or services installed, repaired or maintained by or under the City's authority, or to the City's Cutting Down or removal of part of a Hazardous Tree under this bylaw. For a proposed Cutting Down of a Tree or Tree-damaging Activity, the exemption applies only if the Director has first reviewed and approved the work.",
     conditions := ["The work is carried out by or under the authority of the City.", "Where the work is a proposed Cutting Down of a Tree or a Tree-damaging Activity, the Director has first reviewed and approved it."],
     overrides := [
-      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). Edges reach the encoded prohibitions it disapplies." },
+      { kind := .exception, target := "this bylaw", targetEncoded := false, words := "The provisions of this bylaw shall not apply", note := "Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). It disapplies every provision of the bylaw; the edges that follow name the main encoded prohibitions it reaches, not all of them." },
+      { kind := .exception, target := "4.1(a)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
       { kind := .exception, target := "4.1(b)", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
       { kind := .exception, target := "9.2", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
       { kind := .exception, target := "9.3", targetEncoded := true, words := "The provisions of this bylaw shall not apply", note := "" },
@@ -649,7 +650,7 @@ def rule_K501_5_2_B : Rule :=
   { id := "K501-5.2-B",
     provision := "5.2",
     sectionLabel := "5.2",
-    kind := .duty,
+    kind := .prohibition,
     actor := "the City",
     statement := "Whenever the City proposes to Cut Down a Tree or carry out a Tree-damaging Activity, the City must not proceed until the Director has reviewed and approved the proposed work.",
     conditions := ["The City proposes to Cut Down a Tree or carry out a Tree-damaging Activity."],
@@ -1032,6 +1033,7 @@ def rule_K501_9_4_A : Rule :=
     statement := "Where the City is asked under 9.3 to Cut Down a Tree that the City did not plant, that self-seeded, or that straddles the property line, the City must not undertake the work before a cost-sharing agreement between the City and the owner of the adjacent Private Lands is entered into.",
     conditions := ["The City has been asked to Cut Down the Tree under section 9.3.", "The Tree was not planted by the City, self-seeded, or straddles the property line."],
     overrides := [
+      { kind := .exception, target := "9.3", targetEncoded := true, words := "any work shall be undertaken only after the entering into of a cost-sharing agreement", note := "Restricts the Department's 9.3 power for the listed trees until a cost-sharing agreement exists." },
     ],
     quote := "any work shall be undertaken only after the entering into of a cost-sharing agreement between the City and the owner of adjacent Private Lands",
     formula := none,
