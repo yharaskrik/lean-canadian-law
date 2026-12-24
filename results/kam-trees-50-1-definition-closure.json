@@ -1,0 +1,140 @@
+{
+  "count": 25,
+  "encodedInBlock": [
+    {
+      "term": "actual cost",
+      "ruleId": "K501-2.1-ACTUAL-COST"
+    },
+    {
+      "term": "approving officer",
+      "ruleId": "K501-2.1-APPROVING-OFFICER"
+    },
+    {
+      "term": "boulevard",
+      "ruleId": "K501-2.1-BOULEVARD"
+    },
+    {
+      "term": "certified arborist",
+      "ruleId": "K501-2.1-CERTIFIED-ARBORIST"
+    },
+    {
+      "term": "city",
+      "ruleId": "K501-2.1-CITY"
+    },
+    {
+      "term": "city council",
+      "ruleId": "K501-2.1-CITY-COUNCIL"
+    },
+    {
+      "term": "city lands",
+      "ruleId": "K501-2.1-CITY-LANDS"
+    },
+    {
+      "term": "cut down",
+      "ruleId": "K501-2.1-CUT-DOWN"
+    },
+    {
+      "term": "director",
+      "ruleId": "K501-2.1-DIRECTOR"
+    },
+    {
+      "term": "hazardous tree",
+      "ruleId": "K501-2.1-HAZARDOUS-TREE"
+    },
+    {
+      "term": "person",
+      "ruleId": "K501-2.1-PERSON"
+    },
+    {
+      "term": "private lands",
+      "ruleId": "K501-2.1-PRIVATE-LANDS"
+    },
+    {
+      "term": "replacement cost amount",
+      "ruleId": "K501-2.1-REPLACEMENT-COST-AMOUNT"
+    },
+    {
+      "term": "replacement trees",
+      "ruleId": "K501-2.1-REPLACEMENT-TREES"
+    },
+    {
+      "term": "tree",
+      "ruleId": "K501-2.1-TREE"
+    },
+    {
+      "term": "tree cutting permit",
+      "ruleId": "K501-2.1-TREE-CUTTING-PERMIT"
+    },
+    {
+      "term": "tree damaging activity",
+      "ruleId": "K501-2.1-TREE-DAMAGING-ACTIVITY"
+    },
+    {
+      "term": "tree protection zone",
+      "ruleId": "K501-2.1-TREE-PROTECTION-ZONE"
+    },
+    {
+      "term": "tree risk assessor",
+      "ruleId": "K501-2.1-TREE-RISK-ASSESSOR"
+    },
+    {
+      "term": "drip line",
+      "ruleId": "K501-SchA-DRIP-LINE"
+    },
+    {
+      "term": "dbh",
+      "ruleId": "K501-SchA-DBH"
+    }
+  ],
+  "encodedEarlier": [],
+  "gaps": [
+    {
+      "term": "Council / Corporate Officer",
+      "definedAt": "Community Charter; section 1.2 of the bylaw",
+      "reason": "Provincial definitions, outside this municipal slice."
+    },
+    {
+      "term": "highway",
+      "definedAt": "Community Charter Schedule",
+      "reason": "Used inside \"Boulevard\"; provincial definition not encoded."
+    },
+    {
+      "term": "managed forest land",
+      "definedAt": "Assessment Act",
+      "reason": "Cross-referenced by 5.1(b); provincial definition not encoded."
+    },
+    {
+      "term": "riparian area",
+      "definedAt": "Riparian Areas Regulation",
+      "reason": "Cross-referenced by 6.4(b); provincial definition not encoded."
+    },
+    {
+      "term": "zoned Residential",
+      "definedAt": "Zoning Bylaw No. 55",
+      "reason": "Zoning classes are a separate block (kam-zoning-55); not encoded."
+    },
+    {
+      "term": "Development Permit / Building Permit",
+      "definedAt": "Local Government Act; Building Regulation Bylaw No. 11-84",
+      "reason": "Outside this slice."
+    }
+  ],
+  "otherNamedGaps": [
+    {
+      "term": "Fees and Charges Bylaw No. 44-14",
+      "reason": "Permit fee amounts are not encoded."
+    },
+    {
+      "term": "Municipal Ticket Utilization Bylaw No. 43-6",
+      "reason": "Ticket fine amounts are not encoded."
+    },
+    {
+      "term": "Urban/Wildland Interface Policy; Watercourses Regulations Bylaw",
+      "reason": "Referenced instruments not encoded."
+    },
+    {
+      "term": "established neighbourhood; large stands; significant visual impact",
+      "reason": "Open-textured refusal grounds stay prose."
+    }
+  ]
+}
