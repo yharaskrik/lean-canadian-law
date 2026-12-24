@@ -29,7 +29,6 @@ TXT = os.path.join(ROOT, 'src-data/kamloops/50-1.txt')
 PDF_SHA256 = '5a6fe4e0ab610fb9d9ae8906eb52b179e808e4b9fb88c20a8526ab06b5fc6908'
 SLICE = os.path.join(ROOT, 'CaLaw/Rules/KamTrees501.lean')
 OUT = os.path.join(ROOT, 'results/kam-trees-50-1-rules.json')
-CLOSURE_PATH = os.path.join(ROOT, 'results/kam-trees-50-1-definition-closure.json')
 BLOCK = 'kam-trees-50-1'
 NS = 'CaLaw.Rules.KamTrees501'
 KINDS = {'duty', 'prohibition', 'permission', 'power', 'definition', 'exemption',
@@ -754,15 +753,16 @@ def main():
     L += ['', f'end {NS}', '']
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     open(SLICE, 'w').write('\n'.join(L))
-    for path, obj in ((OUT, DATA), (CLOSURE_PATH, CLOSURE)):
-        with open(path, 'w') as f:
-            json.dump(obj, f, ensure_ascii=False, indent=2)
-            f.write('\n')
+    with open(OUT, 'w') as f:
+        json.dump(DATA, f, ensure_ascii=False, indent=2)
+        f.write('\n')
     edges = sum(len(r['overrides']) for r in DATA)
     resolved = sum(e['targetEncoded'] for r in DATA for e in r['overrides'])
     print(f'{BLOCK}: {len(DATA)} rules ({len(defs)} definitions), {edges} override edges '
           f'({resolved} resolved in block, {edges - resolved} marked unencoded), '
           f'{len(labels)} source sections; all quote, override-words and section checks pass')
+    print(f"definition closure: {CLOSURE['count']} terms ({len(CLOSURE['encodedInBlock'])} encoded in block, "
+          f"{len(CLOSURE['encodedEarlier'])} encoded earlier, {len(CLOSURE['gaps'])} gaps)")
 
 
 if __name__ == '__main__':
