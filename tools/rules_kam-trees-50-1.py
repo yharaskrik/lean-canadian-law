@@ -326,7 +326,7 @@ DATA = [
     R('K501-7.2', '7.2', 'power', 'the Director',
       'If the owner does not Cut Down, or remove a portion of, the Hazardous Tree as required within the 7.1 period, the Director may, without further notice, ask City Council to impose a remedial action requirement under Part 3, Division 12 of the Community Charter. Without limiting that requirement, it may require the owner to Cut Down or remove a portion of the Hazardous Tree and permit the City to do so at the owner\'s cost if the owner does not comply by the date specified for compliance in the requirement, a date distinct from the 21-day period in 7.1.',
       'may, without further notice to the owner, request that City Council impose a remedial action requirement',
-      c=('The owner has not complied within the period in section 7.1.',), d=(DIR, COUNCIL, CUT, HAZ, CITY)),
+      c=('The owner has not complied within the period in section 7.1.',), d=(DIR, COUNCIL, CUT, HAZ, CITY, TREE)),
     # Division Eight - Reconsideration
     R('K501-8.1', '8.1', 'permission', 'a Person subject to a section 6.4 or 7.1 decision',
       'A Person subject to the Director\'s decision under section 6.4 (refusal of a permit) or section 7.1 (hazardous tree notice) may ask Council to reconsider it by a written request to the Corporate Officer under section 8.2.',

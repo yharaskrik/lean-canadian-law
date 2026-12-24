@@ -898,7 +898,7 @@ def rule_K501_7_2 : Rule :=
     quote := "may, without further notice to the owner, request that City Council impose a remedial action requirement",
     formula := none,
     amounts := [],
-    defLinks := ["K501-2.1-DIRECTOR", "K501-2.1-CITY-COUNCIL", "K501-2.1-CUT-DOWN", "K501-2.1-HAZARDOUS-TREE", "K501-2.1-CITY"] }
+    defLinks := ["K501-2.1-DIRECTOR", "K501-2.1-CITY-COUNCIL", "K501-2.1-CUT-DOWN", "K501-2.1-HAZARDOUS-TREE", "K501-2.1-CITY", "K501-2.1-TREE"] }
 
 def rule_K501_8_1 : Rule :=
   { id := "K501-8.1",

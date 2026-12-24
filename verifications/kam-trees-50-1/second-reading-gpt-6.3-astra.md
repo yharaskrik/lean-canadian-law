@@ -274,3 +274,16 @@ All 4 open items were accepted and fixed.
 | N8 | `cityProposed` now defaults to true, so approval is required unless a non-City proposal is set explicitly. The tests cover the omitted case (unlawful) separately from the explicit false with public works (exempt). |
 
 Checks: `lake build CaLaw.Rules.KamTrees501Properties` succeeds. Ten deliberately false claims each fail against the rebuilt module: the seven listed above, plus a request on day 0 before personal service on day 10, a Boulevard cut with the proposer omitted, and a refusal request on day 18. These four fixes have not been re-judged by the reader.
+
+## Re-judgement of third-round fixes (2026-12-23)
+
+| item | verdict | note |
+|---|---|---|
+| 49 | resolved | The refusal clock uses actual receipt independently of 7.1 mail service (359–363, 385–388). Receipt on day 3 admits days 3 and 17 and excludes days 2 and 18. Changing only compliance with the Director's requirement switches the 4.1(iii) result (229–231). |
+| N6 | resolved | Both routes enforce receipt through receipt + 14 inclusive (385–388). Personal service on day 10 excludes days 9 and 25 and admits days 10 and 24. |
+| N7 | resolved | The 499 cm, 99 mm owner Tree qualifies under 5.1(c) (245–247, 254–255). Only compliance with the identified permit changes, isolating 6.5 without asserting the 4.1(ii) route (222–225, 348–351). |
+| N8 | resolved | Omission now requires approval. Explicit false permits qualifying public works under City authority without approval (283–289). The true default is a conservative assumption about missing input, not evidence of who proposed the cut. |
+
+No new findings from the third-round changes.
+
+**Totals** — 4 of 4 resolved this round. All 54 original findings and N1–N8 are closed. 0 open across the file.
