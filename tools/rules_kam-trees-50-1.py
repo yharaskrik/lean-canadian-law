@@ -231,7 +231,7 @@ DATA = [
       c=('The work is carried out by or under the authority of the City.',
          'Where the work is a proposed Cutting Down of a Tree or a Tree-damaging Activity, the Director has first reviewed and approved it.'),
       o=(('exception', 'this bylaw', 'The provisions of this bylaw shall not apply',
-          'Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). It disapplies every provision of the bylaw; the edges that follow name the main encoded prohibitions it reaches, not all of them.'),
+          'Whole-bylaw exemption for City work, subject to the Director review proviso (K501-5.2-B). It disapplies every provision of the bylaw; the edges that follow name the main encoded provisions it reaches (prohibitions, and the 9.3 power and duty), not all of them.'),
          ('exception', '4.1(a)', 'The provisions of this bylaw shall not apply', ''),
          *[('exception', t, 'The provisions of this bylaw shall not apply', '') for t in ('4.1(b)', '9.2', '9.3', '12.1', 'SchA(1)')]),
       d=(CITY, CL, CUT, HAZ)),

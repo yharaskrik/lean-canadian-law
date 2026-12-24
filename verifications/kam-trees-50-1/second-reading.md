@@ -227,3 +227,24 @@ All 65 original findings were re-read against the source and are still sustained
 - Not applied: 0
 - New findings: 3 (N1 overrides, N2 definition closure, N3 kind)
 - Open after the re-judgement: 4 (row 53, N1, N2, N3)
+
+## Re-judgement of open items (2026-12-23, second pass)
+
+The same reader checked commit 614bccd0c against `src-data/kamloops/50-1.txt`, `docs/rule-shape.md` and `docs/error-patterns.md`. The generator was re-run in a scratch copy, and its output is byte-identical to the committed `KamTrees501.lean`, `kam-trees-50-1-rules.json` and `kam-trees-50-1-definition-closure.json`. The generator reports 94 rules and 54 edges (46 resolved, 8 unencoded), and all of its quote, words and section checks pass. `lake build CaLaw.Rules.KamTrees501 CaLaw.Rules.KamTrees501Properties` succeeds.
+
+| # | rule | verdict | note |
+|---|---|---|---|
+| 53 | K501-5.2-A | resolved | The `exception` edge to "this bylaw" is back, with `targetEncoded: false`. A whole-bylaw target is allowed as unencoded (rule-shape, Marked gaps 1). Its words, "The provisions of this bylaw shall not apply", are verbatim (line 283). The note now says the six resolved edges are "not all" of what the exemption reaches. That fixes the overclaim. One minor slip: the note calls the six targets "the main encoded prohibitions", but `9.3` resolves to K501-9.3-A (`power`) and K501-9.3-B (`duty`). See N4. |
+| N1 | K501-9.4-A | resolved | An `exception` edge to `9.3` (resolving) has been added. Its words, "any work shall be undertaken only after the entering into of a cost-sharing agreement", are verbatim (lines 422–423). This is the shape pattern 124 asks for. The edge resolves at provision level, so it also reaches K501-9.3-B. The note correctly names the Department's 9.3 power as the target. |
+| N2 | CLOSURE "assessment roll" | resolved | `definedAt` is now "Assessment Act (not among the Acts section 1.2 names)". This matches lines 68–70. The closure still has 21 encoded terms and 11 gaps. |
+| N3 | K501-5.2-B | resolved | The kind is now `prohibition`. The actor (the City), the condition and the "must not proceed until … approved" statement are unchanged and match lines 286–289. No GOLDEN or COMBOS entry depends on this kind. |
+
+New problem created by the fixes:
+
+| # | rule | verdict | note |
+|---|---|---|---|
+| N4 | K501-5.2-A (note on the "this bylaw" edge) | new, minor | The note says the following edges "name the main encoded prohibitions it reaches". Five of the six targets are prohibitions. `9.3` is encoded as a `power` and a `duty`. Suggested fix: "name the main encoded provisions it reaches". |
+
+Totals: 4 open items re-judged. Resolved: 4. Not resolved: 0. New findings: 1 (N4, minor, wording of a note only). Open after this pass: 1 (N4).
+
+Drafter note: N4 was applied as suggested. The note now reads "name the main encoded provisions it reaches (prohibitions, and the 9.3 power and duty), not all of them". Only the note text changed. The generator checks and `lake build CaLaw` pass.
